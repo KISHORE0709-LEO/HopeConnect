@@ -6,7 +6,7 @@ const points = [
 
 const ProblemSection = () => {
   return (
-    <section className="py-20 md:py-28 border-t-2 border-foreground bg-muted">
+    <section className="py-20 md:py-28 bg-muted">
       <div className="container-tight">
         <div className="max-w-3xl">
           <span className="inline-block text-xs uppercase tracking-[0.18em] font-black bg-secondary text-secondary-foreground border-2 border-foreground rounded-full px-3 py-1 shadow-pop-sm mb-5">

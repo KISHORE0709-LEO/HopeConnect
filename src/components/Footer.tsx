@@ -6,7 +6,7 @@ const cols = [
 
 const Footer = () => {
   return (
-    <footer id="about" className="border-t-2 border-foreground py-14 bg-background">
+    <footer id="about" className="py-14 bg-background">
       <div className="container-tight">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10">
           <div className="col-span-2">

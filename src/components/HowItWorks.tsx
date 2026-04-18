@@ -38,7 +38,7 @@ const features: Feature[] = [
 
 const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="py-20 md:py-28 border-t-2 border-foreground bg-background">
+    <section id="how-it-works" className="py-20 md:py-28 bg-background">
       <div className="container-tight">
         <div className="max-w-3xl mb-14 md:mb-16">
           <span className="inline-block text-xs uppercase tracking-[0.18em] font-black bg-secondary text-secondary-foreground border-2 border-foreground rounded-full px-3 py-1 shadow-pop-sm mb-5">
