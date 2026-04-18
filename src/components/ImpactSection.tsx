@@ -63,13 +63,13 @@ const ImpactSection = () => {
 
             <div className="mt-10 grid grid-cols-3 gap-3">
               {[
-                { v: "120k+", l: "People reached" },
-                { v: "450", l: "Partner NGOs" },
-                { v: "18 min", l: "Avg. response" },
+                { v: "120k+", l: "People reached", bg: "bg-primary" },
+                { v: "450", l: "Partner NGOs", bg: "bg-secondary" },
+                { v: "18 min", l: "Avg. response", bg: "bg-primary" },
               ].map((s) => (
-                <div key={s.l} className="bg-card border-2 border-foreground rounded-2xl shadow-pop-sm p-4">
+                <div key={s.l} className={`${s.bg} border-2 border-foreground rounded-2xl shadow-pop-sm p-4`}>
                   <div className="text-2xl md:text-3xl font-black text-foreground">{s.v}</div>
-                  <div className="text-[11px] text-muted-foreground mt-1 uppercase tracking-wider font-bold">{s.l}</div>
+                  <div className="text-[11px] text-foreground/80 mt-1 uppercase tracking-wider font-bold">{s.l}</div>
                 </div>
               ))}
             </div>
