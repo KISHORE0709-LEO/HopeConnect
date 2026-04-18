@@ -20,28 +20,28 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 8%;
 
-    /* Brand — bright professional blue */
-    --primary: 214 100% 56%;             /* vivid bright blue */
-    --primary-foreground: 0 0% 100%;     /* white text on blue */
-    --primary-hover: 214 100% 48%;
-    --primary-glow: 210 100% 70%;
+    /* Brand — soft elegant light blue */
+    --primary: 205 85% 68%;              /* light sky blue */
+    --primary-foreground: 215 60% 15%;   /* deep navy text on blue */
+    --primary-hover: 205 85% 60%;
+    --primary-glow: 200 95% 80%;
 
-    /* Secondary accents */
-    --secondary: 45 95% 60%;             /* warm yellow */
+    /* Secondary accents — warm sunny yellow */
+    --secondary: 45 100% 60%;
     --secondary-foreground: 0 0% 8%;
 
-    --muted: 60 15% 94%;
+    --muted: 48 50% 95%;
     --muted-foreground: 0 0% 35%;
 
-    --accent: 214 90% 94%;
-    --accent-foreground: 214 100% 30%;
+    --accent: 45 100% 88%;               /* soft yellow accent */
+    --accent-foreground: 40 90% 25%;
 
     --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 8%;                   /* black border for lifted look */
     --input: 0 0% 85%;
-    --ring: 214 100% 56%;
+    --ring: 205 85% 68%;
 
     --radius: 0.875rem;
 
@@ -53,12 +53,12 @@
 
     --sidebar-background: 60 30% 97%;
     --sidebar-foreground: 0 0% 8%;
-    --sidebar-primary: 214 100% 56%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 60 15% 94%;
+    --sidebar-primary: 205 85% 68%;
+    --sidebar-primary-foreground: 215 60% 15%;
+    --sidebar-accent: 48 50% 95%;
     --sidebar-accent-foreground: 0 0% 8%;
     --sidebar-border: 0 0% 8%;
-    --sidebar-ring: 214 100% 56%;
+    --sidebar-ring: 205 85% 68%;
   }
 
   .dark {
@@ -68,20 +68,20 @@
     --card-foreground: 60 30% 97%;
     --popover: 0 0% 10%;
     --popover-foreground: 60 30% 97%;
-    --primary: 214 100% 60%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 214 100% 68%;
-    --secondary: 45 95% 60%;
+    --primary: 205 85% 68%;
+    --primary-foreground: 215 60% 15%;
+    --primary-hover: 205 85% 75%;
+    --secondary: 45 100% 60%;
     --secondary-foreground: 0 0% 8%;
     --muted: 0 0% 14%;
     --muted-foreground: 60 10% 70%;
-    --accent: 214 50% 20%;
-    --accent-foreground: 214 90% 80%;
+    --accent: 205 50% 22%;
+    --accent-foreground: 205 90% 85%;
     --destructive: 0 60% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 60 30% 97%;
     --input: 0 0% 18%;
-    --ring: 214 100% 60%;
+    --ring: 205 85% 68%;
   }
 }
 

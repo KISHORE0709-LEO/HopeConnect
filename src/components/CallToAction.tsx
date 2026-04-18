@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 const CallToAction = () => {
   return (
-    <section id="join" className="py-20 md:py-28 border-t-2 border-foreground bg-muted">
+    <section id="join" className="py-20 md:py-28 bg-muted">
       <div className="container-tight">
         <div className="relative rounded-3xl border-2 border-foreground bg-primary p-10 md:p-16 text-center shadow-pop-lg overflow-hidden">
           <div className="absolute -top-10 -right-10 size-40 rounded-full bg-secondary border-2 border-foreground shadow-pop animate-float-slow" />

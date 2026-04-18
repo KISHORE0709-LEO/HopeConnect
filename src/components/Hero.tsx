@@ -157,7 +157,7 @@ const Hero = () => {
         </div>
 
         {/* Marquee trust strip */}
-        <div className="mt-16 relative overflow-hidden border-y-2 border-foreground bg-background py-3">
+        <div className="mt-16 relative overflow-hidden rounded-2xl border-2 border-foreground bg-secondary py-3 shadow-pop">
           <div className="flex animate-marquee whitespace-nowrap">
             {[...Array(2)].map((_, k) => (
               <div key={k} className="flex items-center gap-10 pr-10 text-sm font-bold text-foreground">

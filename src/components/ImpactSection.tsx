@@ -12,7 +12,7 @@ const ImpactSection = () => {
   return (
     <section
       id="impact"
-      className="py-20 md:py-28 border-t-2 border-foreground bg-background"
+      className="py-20 md:py-28 bg-background"
     >
       <div className="container-tight">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
