@@ -36,14 +36,12 @@ const Hero = () => {
               LIVE · AI coordination engine for social impact
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] leading-[1.02] tracking-tight text-foreground font-black">
-              <span className="block">AI-powered</span>
-              <span className="block">
-                coordination for{" "}
-                <span className="relative inline-block">
-                  <span className="relative z-10 px-3 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop">
-                    social impact
-                  </span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] leading-[1.08] tracking-tight text-foreground font-black">
+              <span className="block mb-2">AI-powered</span>
+              <span className="block mb-3">coordination for</span>
+              <span className="inline-block">
+                <span className="relative z-10 inline-block px-4 py-1 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop">
+                  social impact
                 </span>
               </span>
             </h1>
