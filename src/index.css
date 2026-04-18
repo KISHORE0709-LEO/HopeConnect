@@ -1,79 +1,87 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* HopeConnect design system — Google/Vercel-inspired minimal aesthetic.
+/* HopeConnect — bright, premium, lifted aesthetic.
+   Bright green primary with a soft black drop shadow on buttons & cards.
    All colors MUST be HSL. */
 
 @layer base {
   :root {
     /* Surfaces */
-    --background: 45 25% 97%;            /* #f7f6f2 soft off-white */
-    --foreground: 42 14% 14%;            /* #28251d dark warm gray */
+    --background: 60 30% 97%;            /* warm bright off-white */
+    --foreground: 0 0% 8%;               /* near-black */
 
     --card: 0 0% 100%;
-    --card-foreground: 42 14% 14%;
+    --card-foreground: 0 0% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 42 14% 14%;
+    --popover-foreground: 0 0% 8%;
 
-    /* Brand — calm muted teal #01696f */
-    --primary: 184 98% 22%;
-    --primary-foreground: 45 25% 97%;
-    --primary-hover: 184 98% 17%;
+    /* Brand — bright lime green */
+    --primary: 88 75% 52%;               /* vivid lime */
+    --primary-foreground: 0 0% 8%;       /* black text on green */
+    --primary-hover: 88 78% 46%;
+    --primary-glow: 80 90% 65%;
 
-    --secondary: 45 20% 93%;
-    --secondary-foreground: 42 14% 14%;
+    /* Secondary accents */
+    --secondary: 45 95% 60%;             /* warm yellow */
+    --secondary-foreground: 0 0% 8%;
 
-    --muted: 45 18% 94%;
-    --muted-foreground: 42 8% 42%;
+    --muted: 60 15% 94%;
+    --muted-foreground: 0 0% 35%;
 
-    --accent: 184 40% 92%;
-    --accent-foreground: 184 98% 22%;
+    --accent: 88 60% 92%;
+    --accent-foreground: 88 75% 25%;
 
-    --destructive: 0 70% 45%;
+    --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 42 14% 88%;
-    --input: 42 14% 88%;
-    --ring: 184 98% 22%;
+    --border: 0 0% 8%;                   /* black border for lifted look */
+    --input: 0 0% 85%;
+    --ring: 88 75% 52%;
 
-    --radius: 0.5rem;
+    --radius: 0.875rem;
 
-    /* Sidebar (unused but kept consistent) */
-    --sidebar-background: 45 25% 97%;
-    --sidebar-foreground: 42 14% 14%;
-    --sidebar-primary: 184 98% 22%;
-    --sidebar-primary-foreground: 45 25% 97%;
-    --sidebar-accent: 45 20% 93%;
-    --sidebar-accent-foreground: 42 14% 14%;
-    --sidebar-border: 42 14% 88%;
-    --sidebar-ring: 184 98% 22%;
+    /* Lifted shadow tokens */
+    --shadow-pop: 4px 4px 0 0 hsl(0 0% 8%);
+    --shadow-pop-sm: 3px 3px 0 0 hsl(0 0% 8%);
+    --shadow-pop-lg: 6px 6px 0 0 hsl(0 0% 8%);
+    --shadow-soft: 0 12px 40px -10px hsl(0 0% 8% / 0.18);
+
+    --sidebar-background: 60 30% 97%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 88 75% 52%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 60 15% 94%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 8%;
+    --sidebar-ring: 88 75% 52%;
   }
 
   .dark {
-    --background: 42 14% 8%;
-    --foreground: 45 25% 95%;
-    --card: 42 14% 10%;
-    --card-foreground: 45 25% 95%;
-    --popover: 42 14% 10%;
-    --popover-foreground: 45 25% 95%;
-    --primary: 184 70% 55%;
-    --primary-foreground: 42 14% 8%;
-    --primary-hover: 184 70% 60%;
-    --secondary: 42 14% 14%;
-    --secondary-foreground: 45 25% 95%;
-    --muted: 42 14% 14%;
-    --muted-foreground: 45 10% 65%;
-    --accent: 184 30% 18%;
-    --accent-foreground: 184 70% 75%;
+    --background: 0 0% 6%;
+    --foreground: 60 30% 97%;
+    --card: 0 0% 10%;
+    --card-foreground: 60 30% 97%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 60 30% 97%;
+    --primary: 88 75% 52%;
+    --primary-foreground: 0 0% 8%;
+    --primary-hover: 88 78% 60%;
+    --secondary: 45 95% 60%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 60 10% 70%;
+    --accent: 88 30% 18%;
+    --accent-foreground: 88 70% 75%;
     --destructive: 0 60% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 42 14% 18%;
-    --input: 42 14% 18%;
-    --ring: 184 70% 55%;
+    --border: 60 30% 97%;
+    --input: 0 0% 18%;
+    --ring: 88 75% 52%;
   }
 }
 
@@ -95,13 +103,54 @@
   }
 
   h1, h2, h3, h4 {
-    font-weight: 300;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
 }
 
 @layer utilities {
   .container-tight {
     @apply mx-auto w-full max-w-6xl px-6 md:px-8;
+  }
+
+  /* Lifted "pop" shadow used across buttons & cards */
+  .shadow-pop {
+    box-shadow: var(--shadow-pop);
+  }
+  .shadow-pop-sm {
+    box-shadow: var(--shadow-pop-sm);
+  }
+  .shadow-pop-lg {
+    box-shadow: var(--shadow-pop-lg);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Floating + blob animations for hero */
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(3deg); }
+  }
+  @keyframes float-slower {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(14px) translateX(10px); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+  .animate-float-slower { animation: float-slower 9s ease-in-out infinite; }
+  .animate-pulse-ring { animation: pulse-ring 2.4s cubic-bezier(0.4,0,0.2,1) infinite; }
+  .animate-marquee { animation: marquee 30s linear infinite; }
+
+  .text-stroke-black {
+    -webkit-text-stroke: 1px hsl(0 0% 8%);
   }
 }
