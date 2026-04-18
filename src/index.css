@@ -10,14 +10,14 @@
 
 @layer base {
   :root {
-    /* Surfaces */
-    --background: 60 30% 97%;            /* warm bright off-white */
+    /* Surfaces — warm sunny cream */
+    --background: 48 95% 92%;            /* soft yellow cream */
     --foreground: 0 0% 8%;               /* near-black */
 
-    --card: 0 0% 100%;
+    --card: 48 100% 97%;                 /* lighter yellow card */
     --card-foreground: 0 0% 8%;
 
-    --popover: 0 0% 100%;
+    --popover: 48 100% 97%;
     --popover-foreground: 0 0% 8%;
 
     /* Brand — soft elegant light blue */
@@ -30,8 +30,8 @@
     --secondary: 45 100% 60%;
     --secondary-foreground: 0 0% 8%;
 
-    --muted: 48 50% 95%;
-    --muted-foreground: 0 0% 35%;
+    --muted: 45 90% 85%;                 /* warmer yellow muted band */
+    --muted-foreground: 0 0% 25%;
 
     --accent: 45 100% 88%;               /* soft yellow accent */
     --accent-foreground: 40 90% 25%;
@@ -51,7 +51,7 @@
     --shadow-pop-lg: 6px 6px 0 0 hsl(0 0% 8%);
     --shadow-soft: 0 12px 40px -10px hsl(0 0% 8% / 0.18);
 
-    --sidebar-background: 60 30% 97%;
+    --sidebar-background: 48 95% 92%;
     --sidebar-foreground: 0 0% 8%;
     --sidebar-primary: 205 85% 68%;
     --sidebar-primary-foreground: 215 60% 15%;
