@@ -1,20 +1,16 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
-export type UserRole = 'NGO' | 'VOLUNTEER' | 'COMMUNITY';
-
 export interface GoogleUser {
   name: string;
   email: string;
   avatarUrl?: string;
-  role?: UserRole;
 }
 
 interface AuthContextType {
   isLoggedIn: boolean;
   currentUser: GoogleUser | null;
-  userRole: UserRole | null;
-  login: (role: UserRole) => void;
-  loginWithGoogle: (role: UserRole) => Promise<GoogleUser>;
+  login: () => void;
+  loginWithGoogle: (role: string) => Promise<GoogleUser>;
   logout: () => void;
 }
 
@@ -30,28 +26,15 @@ const MOCK_GOOGLE_USERS: Record<string, GoogleUser> = {
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState<GoogleUser | null>(null);
-  const [userRole, setUserRole] = useState<UserRole | null>(null);
 
-  const login = (role: UserRole) => {
-    setIsLoggedIn(true);
-    setUserRole(role);
-    // Set a dummy user if none exists
-    if (!currentUser) {
-      setCurrentUser({
-        name: role === 'NGO' ? "Admin User" : role === 'VOLUNTEER' ? "Volunteer User" : "Community Member",
-        email: "user@example.com"
-      });
-    }
-  };
+  const login = () => setIsLoggedIn(true);
 
-  const loginWithGoogle = (role: UserRole): Promise<GoogleUser> => {
+  const loginWithGoogle = (role: string): Promise<GoogleUser> => {
     return new Promise((resolve) => {
       // Simulate OAuth pop-up delay
       setTimeout(() => {
-        const user = { ...MOCK_GOOGLE_USERS[role], role };
+        const user = MOCK_GOOGLE_USERS[role] ?? MOCK_GOOGLE_USERS["COMMUNITY"];
         setCurrentUser(user);
-        setUserRole(role);
-        setIsLoggedIn(true);
         resolve(user);
       }, 900);
     });
@@ -60,11 +43,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     setIsLoggedIn(false);
     setCurrentUser(null);
-    setUserRole(null);
   };
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, currentUser, userRole, login, loginWithGoogle, logout }}>
+    <AuthContext.Provider value={{ isLoggedIn, currentUser, login, loginWithGoogle, logout }}>
       {children}
     </AuthContext.Provider>
   );

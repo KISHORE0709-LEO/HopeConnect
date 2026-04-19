@@ -136,10 +136,8 @@ const Login = () => {
 
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault();
-        if (selectedRole) {
-            login(selectedRole);
-            navigate("/dashboard");
-        }
+        login();
+        navigate("/dashboard");
     };
 
     // ── Google sign-in ────────────────────────────────────────
@@ -147,8 +145,8 @@ const Login = () => {
         if (!selectedRole) return;
         setGoogleLoading(true);
         try {
-            await loginWithGoogle(selectedRole);
-            navigate("/dashboard");
+            const user = await loginWithGoogle(selectedRole);
+            setGoogleUser(user);
         } finally {
             setGoogleLoading(false);
         }

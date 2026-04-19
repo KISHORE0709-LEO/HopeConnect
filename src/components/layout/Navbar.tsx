@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import {
-    Menu, X, LogOut, Bell, Plus, User,
-    ChevronDown, LayoutDashboard, ClipboardList, HeartHandshake
-} from "lucide-react";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import { Menu, X, User, LogOut, LayoutDashboard, Map as MapIcon, Users, CheckSquare, HeartHandshake } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -11,16 +8,19 @@ import { cn } from "@/lib/utils";
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const [showProfileMenu, setShowProfileMenu] = useState(false);
-    const { isLoggedIn, logout, currentUser, userRole } = useAuth();
+    const { isLoggedIn, logout } = useAuth();
     const navigate = useNavigate();
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8);
+        const onScroll = () => {
+            setScrolled(window.scrollY > 8);
+        };
         onScroll();
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
+
+    const toggleMenu = () => setIsOpen(!isOpen);
 
     const publicLinks = [
         { name: "Home", path: "/" },
@@ -31,12 +31,15 @@ const Navbar = () => {
     ];
 
     const protectedLinks = [
-        { name: "Dashboard", path: "/dashboard", icon: <LayoutDashboard size={18} /> },
-        { name: "Needs", path: "/dashboard/needs", icon: <ClipboardList size={18} /> },
-        { name: "Impact", path: "/dashboard/impact", icon: <HeartHandshake size={18} /> },
+        { name: "Dashboard", path: "/dashboard", icon: <LayoutDashboard size={18} className="mr-2" /> },
+        { name: "Impact", path: "/dashboard/impact", icon: <HeartHandshake size={18} className="mr-2" /> },
+        { name: "Map", path: "/dashboard/map", icon: <MapIcon size={18} className="mr-2" /> },
+        { name: "Matching", path: "/dashboard/matching", icon: <Users size={18} className="mr-2" /> },
+        { name: "Directory", path: "/dashboard/directory", icon: <User size={18} className="mr-2" /> },
+        { name: "Tasks", path: "/dashboard/tasks", icon: <CheckSquare size={18} className="mr-2" /> },
     ];
 
-    const activeLinks = isLoggedIn ? protectedLinks : publicLinks;
+    const activeLinks: { name: string; path: string; icon?: React.ReactNode }[] = isLoggedIn ? protectedLinks : publicLinks;
 
     const handleLogout = () => {
         logout();
@@ -56,142 +59,105 @@ const Navbar = () => {
                     </span>
                 </Link>
 
-                {/* Main Nav (Capsule) */}
+                {/* Capsule nav */}
                 <nav
                     className={cn(
                         "hidden lg:flex items-center gap-1 rounded-full border-2 border-foreground bg-background/90 backdrop-blur px-2 py-1.5 transition-all duration-300",
                         scrolled ? "shadow-pop" : "shadow-pop-sm",
                     )}
                 >
-                    {activeLinks.map((link) => (
-                        <NavLink
-                            key={link.name}
-                            to={link.path}
-                            end={link.path === "/" || link.path === "/dashboard"}
-                            className={({ isActive }) => cn(
-                                "px-4 py-2 text-sm font-bold rounded-full transition-all duration-200 flex items-center gap-2",
-                                isActive
-                                    ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground"
-                                    : "text-foreground hover:bg-accent",
-                            )}
-                        >
-                            {link.name}
-                        </NavLink>
-                    ))}
+                    {activeLinks.map((link) => {
+                        return (
+                            <NavLink
+                                key={link.name}
+                                to={link.path}
+                                end={link.path === "/"}
+                                className={({ isActive }) => cn(
+                                    "px-4 py-2 text-sm font-semibold rounded-full transition-all duration-200 flex items-center whitespace-nowrap",
+                                    isActive
+                                        ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground"
+                                        : "text-foreground hover:bg-accent",
+                                )}
+                            >
+                                {link.icon}
+                                {link.name}
+                            </NavLink>
+                        );
+                    })}
                 </nav>
 
-                {/* Right Side Actions */}
-                <div className="flex items-center gap-3 shrink-0">
+                {/* Auth buttons */}
+                <div className="hidden lg:flex items-center gap-3 shrink-0">
                     {!isLoggedIn ? (
-                        <div className="hidden lg:flex items-center gap-3">
+                        <>
                             <Button variant="outline" className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
                                 <Link to="/login">Sign in</Link>
                             </Button>
                             <Button className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
-                                <Link to="/login">Join Us</Link>
+                                <Link to="/login">Login</Link>
                             </Button>
-                        </div>
+                        </>
                     ) : (
-                        <div className="flex items-center gap-3">
-                            {/* Quick Action Button */}
-                            <button className="hidden sm:flex items-center gap-2 bg-yellow-400 text-foreground px-4 py-2 rounded-full border-2 border-foreground shadow-pop-sm hover:-translate-y-0.5 active:translate-y-0 transition-all font-black text-sm">
-                                <Plus size={18} strokeWidth={3} />
-                                New
+                        <>
+                            <button className="flex items-center justify-center p-2.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background text-foreground hover:bg-accent transition-colors">
+                                <User size={20} />
                             </button>
-
-                            {/* Notifications */}
-                            <button className="relative p-2.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background text-foreground hover:bg-accent transition-all group">
-                                <Bell size={20} />
-                                <span className="absolute top-0 right-0 h-3 w-3 bg-red-500 border-2 border-foreground rounded-full" />
-                            </button>
-
-                            {/* Profile Dropdown */}
-                            <div className="relative">
-                                <button
-                                    onClick={() => setShowProfileMenu(!showProfileMenu)}
-                                    className="flex items-center gap-2 p-1.5 pr-3 rounded-full border-2 border-foreground shadow-pop-sm bg-background hover:bg-accent transition-all"
-                                >
-                                    <div className="h-8 w-8 rounded-full border-2 border-foreground overflow-hidden bg-primary shrink-0">
-                                        {currentUser?.avatarUrl ? (
-                                            <img src={currentUser.avatarUrl} alt="User" className="h-full w-full object-cover" />
-                                        ) : (
-                                            <div className="h-full w-full flex items-center justify-center text-xs font-black text-primary-foreground">
-                                                {currentUser?.name?.slice(0, 2).toUpperCase()}
-                                            </div>
-                                        )}
-                                    </div>
-                                    <ChevronDown size={14} className={cn("text-foreground/60 transition-transform", showProfileMenu && "rotate-180")} />
-                                </button>
-
-                                {showProfileMenu && (
-                                    <div className="absolute right-0 mt-3 w-56 bg-card border-2 border-foreground rounded-2xl shadow-pop p-2 z-[60]">
-                                        <div className="px-3 py-2 border-b-2 border-foreground/10 mb-2">
-                                            <p className="text-sm font-black truncate">{currentUser?.name}</p>
-                                            <p className="text-[10px] font-bold text-foreground/50 uppercase tracking-widest">{userRole || 'User'}</p>
-                                        </div>
-                                        <button className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-bold rounded-xl hover:bg-accent transition-colors">
-                                            <User size={18} /> Profile Settings
-                                        </button>
-                                        <button
-                                            onClick={handleLogout}
-                                            className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-bold rounded-xl hover:bg-red-50 text-red-600 transition-colors"
-                                        >
-                                            <LogOut size={18} /> Logout
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+                            <Button variant="default" className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" onClick={handleLogout}>
+                                <LogOut size={18} className="mr-2" />
+                                Logout
+                            </Button>
+                        </>
                     )}
-
-                    {/* Mobile Menu Toggle */}
-                    <button
-                        type="button"
-                        className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-background border-2 border-foreground shadow-pop-sm text-foreground hover:bg-accent transition-all"
-                        onClick={() => setIsOpen(!isOpen)}
-                    >
-                        {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-                    </button>
                 </div>
+
+                {/* Mobile toggle */}
+                <button
+                    type="button"
+                    className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-background border-2 border-foreground shadow-pop-sm text-foreground hover:bg-accent transition-colors"
+                    aria-label="Toggle menu"
+                    aria-expanded={isOpen}
+                    onClick={toggleMenu}
+                >
+                    {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+                </button>
             </div>
 
             {/* Mobile Menu */}
             {isOpen && (
-                <div className="lg:hidden mx-6 mt-2 rounded-2xl border-2 border-foreground bg-background shadow-pop animate-in slide-in-from-top duration-200">
+                <div className="lg:hidden mx-6 mt-2 rounded-2xl border-2 border-foreground bg-background shadow-pop">
                     <div className="p-4 flex flex-col gap-1">
                         {activeLinks.map((link) => (
                             <NavLink
                                 key={link.name}
                                 to={link.path}
-                                end={link.path === "/" || link.path === "/dashboard"}
+                                end={link.path === "/"}
                                 onClick={() => setIsOpen(false)}
                                 className={({ isActive }) => cn(
-                                    "flex items-center px-4 py-3 text-sm font-bold rounded-xl transition-all",
+                                    "flex items-center px-4 py-3 text-sm font-semibold rounded-lg transition-colors",
                                     isActive ? "bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm" : "text-foreground hover:bg-accent"
                                 )}
                             >
+                                {link.icon}
                                 {link.name}
                             </NavLink>
                         ))}
-                        {!isLoggedIn ? (
-                            <div className="space-y-2 mt-4 pt-4 border-t-2 border-foreground/10">
-                                <Button variant="outline" className="w-full h-12 text-base border-2 border-foreground shadow-pop-sm font-black" asChild>
-                                    <Link to="/login" onClick={() => setIsOpen(false)}>Sign In</Link>
+                        <div className="pt-3 mt-2 border-t-2 border-foreground flex flex-col gap-3">
+                            {!isLoggedIn ? (
+                                <>
+                                    <Button variant="outline" className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
+                                        <Link to="/login" onClick={() => setIsOpen(false)}>Sign in</Link>
+                                    </Button>
+                                    <Button className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
+                                        <Link to="/login" onClick={() => setIsOpen(false)}>Login</Link>
+                                    </Button>
+                                </>
+                            ) : (
+                                <Button className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" onClick={() => { handleLogout(); setIsOpen(false); }}>
+                                    <LogOut size={18} className="mr-2" />
+                                    Logout
                                 </Button>
-                                <Button className="w-full h-12 text-base border-2 border-foreground shadow-pop-sm font-black" asChild>
-                                    <Link to="/login" onClick={() => setIsOpen(false)}>Join Us</Link>
-                                </Button>
-                            </div>
-                        ) : (
-                            <div className="mt-4 pt-4 border-t-2 border-foreground/10">
-                                <button
-                                    onClick={handleLogout}
-                                    className="w-full flex items-center justify-center gap-2 h-12 text-sm font-black rounded-xl bg-red-50 text-red-600 border-2 border-red-200 hover:bg-red-100 transition-all"
-                                >
-                                    <LogOut size={18} /> Logout
-                                </button>
-                            </div>
-                        )}
+                            )}
+                        </div>
                     </div>
                 </div>
             )}
