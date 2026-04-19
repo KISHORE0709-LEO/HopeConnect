@@ -1,21 +1,24 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Home",         href: "#home" },
+  { label: "Home",        href: "#home" },
   { label: "How It Works", href: "#how-it-works" },
-  { label: "Impact",       href: "#impact" },
-  { label: "Join Us",      href: "#join" },
-  { label: "About",        href: "#about" },
+  { label: "Impact",      href: "#impact" },
+  { label: "Join Us",     href: "#join" },
+  { label: "About",       href: "#about" },
 ];
 
 const Navbar = () => {
-  const [open, setOpen]     = useState(false);
-  const [active, setActive] = useState("#home");
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen]         = useState(false);
+  const [active, setActive]     = useState("#home");
 
   useEffect(() => {
     const onScroll = () => {
+      setScrolled(window.scrollY > 8);
       const sections = navItems
         .map((i) => document.querySelector(i.href))
         .filter(Boolean) as HTMLElement[];
@@ -33,61 +36,37 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header style={{ position: "fixed", top: 12, left: 0, right: 0, zIndex: 50 }}>
-
-      {/* ── Desktop ── */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, padding: "0 64px" }} className="hidden md:flex">
-
+    <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+      <div className="container-tight flex items-center justify-between h-16 gap-4">
         {/* Logo */}
-        <a href="#home" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none", flexShrink: 0 }}>
-          <span style={{
-            display: "grid", placeItems: "center",
-            height: 44, width: 44, borderRadius: "50%",
-            background: "hsl(205 85% 68%)", color: "hsl(215 60% 15%)",
-            border: "2px solid hsl(0 0% 8%)", boxShadow: "3px 3px 0 hsl(0 0% 8%)",
-            fontSize: 18, fontWeight: 900,
-          }}>H</span>
-          <span style={{ fontSize: 20, fontWeight: 800, color: "hsl(0 0% 8%)", letterSpacing: "-0.02em" }}>
+        <a href="#home" className="flex items-center gap-2.5 shrink-0">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-sm font-black">
+            H
+          </span>
+          <span className="text-base font-extrabold tracking-tight text-foreground hidden sm:inline">
             HopeConnect
           </span>
         </a>
 
-        {/* ── PILL ── */}
-        <nav style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 4,
-          borderRadius: 9999,
-          border: "3px solid hsl(0 0% 8%)",
-          background: "hsl(48 95% 92%)",
-          boxShadow: "4px 4px 0 0 hsl(0 0% 8%)",
-          padding: "6px 6px",
-        }}>
+        {/* Capsule nav */}
+        <nav
+          className={cn(
+            "hidden md:flex items-center gap-1 rounded-full border-2 border-foreground bg-background/90 backdrop-blur px-2 py-1.5 transition-all duration-300",
+            scrolled ? "shadow-pop" : "shadow-pop-sm",
+          )}
+        >
           {navItems.map((item) => {
             const isActive = active === item.href;
             return (
               <a
                 key={item.label}
                 href={item.href}
-                style={{
-                  padding: "10px 28px",
-                  borderRadius: 9999,
-                  fontWeight: 700,
-                  fontSize: 16,
-                  whiteSpace: "nowrap",
-                  textDecoration: "none",
-                  transition: "all 0.15s",
-                  ...(isActive ? {
-                    background: "hsl(205 85% 68%)",
-                    color: "hsl(215 60% 15%)",
-                    border: "2px solid hsl(0 0% 8%)",
-                    boxShadow: "3px 3px 0 hsl(0 0% 8%)",
-                  } : {
-                    background: "transparent",
-                    color: "hsl(0 0% 8%)",
-                    border: "2px solid transparent",
-                  }),
-                }}
+                className={cn(
+                  "px-4 py-2 text-sm font-semibold rounded-full transition-all duration-200",
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground"
+                    : "text-foreground hover:bg-accent",
+                )}
               >
                 {item.label}
               </a>
@@ -95,65 +74,42 @@ const Navbar = () => {
           })}
         </nav>
 
-        {/* Auth */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
-          <Button variant="outline" size="lg" asChild>
+        {/* Auth buttons */}
+        <div className="hidden md:flex items-center gap-2 shrink-0">
+          <Button variant="outline" size="sm" asChild>
             <a href="#join">Sign in</a>
           </Button>
-          <Button size="lg" asChild>
+          <Button size="sm" asChild>
             <a href="#join">Login</a>
           </Button>
         </div>
+
+        {/* Mobile toggle */}
+        <button
+          type="button"
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-background border-2 border-foreground shadow-pop-sm text-foreground"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
       </div>
 
-      {/* ── Mobile ── */}
-      <div className="md:hidden" style={{ margin: "0 16px" }}>
-        <div style={{
-          display: "flex", alignItems: "center", justifyContent: "space-between",
-          borderRadius: 9999, border: "3px solid hsl(0 0% 8%)",
-          background: "hsl(48 95% 92%)", boxShadow: "4px 4px 0 hsl(0 0% 8%)",
-          padding: "10px 16px",
-        }}>
-          <a href="#home" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none" }}>
-            <span style={{
-              display: "grid", placeItems: "center", height: 36, width: 36,
-              borderRadius: "50%", background: "hsl(205 85% 68%)",
-              border: "2px solid hsl(0 0% 8%)", fontSize: 14, fontWeight: 900,
-            }}>H</span>
-            <span style={{ fontSize: 16, fontWeight: 800, color: "hsl(0 0% 8%)" }}>HopeConnect</span>
-          </a>
-          <button
-            onClick={() => setOpen((v) => !v)}
-            style={{
-              display: "inline-flex", alignItems: "center", justifyContent: "center",
-              height: 40, width: 40, borderRadius: "50%",
-              border: "2px solid hsl(0 0% 8%)", background: "transparent", cursor: "pointer",
-            }}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-
-        {open && (
-          <div style={{
-            marginTop: 8, borderRadius: 16,
-            border: "2px solid hsl(0 0% 8%)", background: "hsl(48 95% 92%)",
-            boxShadow: "4px 4px 0 hsl(0 0% 8%)", padding: 16,
-          }}>
+      {open && (
+        <div className="md:hidden mx-6 rounded-2xl border-2 border-foreground bg-background shadow-pop">
+          <div className="p-4 flex flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                style={{
-                  display: "block", padding: "12px 16px", borderRadius: 8,
-                  fontWeight: 600, fontSize: 16, color: "hsl(0 0% 8%)", textDecoration: "none",
-                }}
+                className="px-4 py-3 text-sm font-semibold text-foreground rounded-lg hover:bg-accent"
               >
                 {item.label}
               </a>
             ))}
-            <div style={{ display: "flex", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "2px solid hsl(0 0% 8%)" }}>
+            <div className="pt-3 mt-2 border-t-2 border-foreground flex gap-2">
               <Button variant="outline" size="sm" className="flex-1" asChild>
                 <a href="#join">Sign in</a>
               </Button>
@@ -162,8 +118,8 @@ const Navbar = () => {
               </Button>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 };
