@@ -25,23 +25,23 @@ const Hero = () => {
           {/* LEFT — copy, centred on mobile, left-aligned on lg */}
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] leading-tight tracking-tight text-foreground font-black">
-              <span className="block mb-4">AI-powered</span>
-              <span className="block mb-5">coordination for</span>
-              <span className="inline-block mt-2">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] leading-[1.05] tracking-tight text-foreground font-black">
+              <span className="block mb-2">AI-powered</span>
+              <span className="block mb-3">coordination for</span>
+              <span className="inline-block">
                 <span className="relative z-10 inline-block px-5 py-2 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop">
                   social impact
                 </span>
               </span>
             </h1>
 
-            <p className="mt-6 text-lg md:text-xl text-foreground/80 w-full sm:w-[80%] lg:w-[65%] max-w-2xl leading-relaxed font-medium">
+            <p className="mt-8 text-lg md:text-xl text-foreground/80 max-w-xl leading-relaxed font-medium">
               HopeConnect turns <strong className="text-foreground font-extrabold">fragmented community data</strong> into{" "}
               <strong className="text-foreground font-extrabold">real-time, actionable intelligence</strong> — so help reaches
               where it's needed most, <strong className="text-foreground font-extrabold">faster and at scale</strong>.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            <div className="mt-10 flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="text-base px-8 py-6" asChild>
                 <a href="#how-it-works">
                   See how it works <ArrowRight className="size-5 ml-1" />
