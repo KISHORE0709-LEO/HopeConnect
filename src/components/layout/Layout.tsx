@@ -6,7 +6,7 @@ export const Layout = () => {
     return (
         <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
             <Navbar />
-            <main className="flex-grow flex flex-col"><Outlet /></main>
+            <main className="flex-grow flex flex-col pt-20"><Outlet /></main>
         </div>
     );
 };
