@@ -37,13 +37,13 @@ const Navbar = () => {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-      <div className="container-tight flex items-center justify-between h-16 gap-4">
+      <div className="container-tight flex items-center justify-between h-20 gap-6">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2.5 shrink-0">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-sm font-black">
+        <a href="#home" className="flex items-center gap-3 shrink-0">
+          <span className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-lg font-black">
             H
           </span>
-          <span className="text-base font-extrabold tracking-tight text-foreground hidden sm:inline">
+          <span className="text-xl font-extrabold tracking-tight text-foreground hidden sm:inline">
             HopeConnect
           </span>
         </a>
@@ -51,7 +51,7 @@ const Navbar = () => {
         {/* Capsule nav */}
         <nav
           className={cn(
-            "hidden md:flex items-center gap-1 rounded-full border-2 border-foreground bg-background/90 backdrop-blur px-2 py-1.5 transition-all duration-300",
+            "hidden md:flex items-center gap-2 rounded-full border-2 border-foreground bg-background/90 backdrop-blur px-3 py-2 transition-all duration-300",
             scrolled ? "shadow-pop" : "shadow-pop-sm",
           )}
         >
@@ -62,7 +62,7 @@ const Navbar = () => {
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "px-4 py-2 text-sm font-semibold rounded-full transition-all duration-200",
+                  "px-5 py-2.5 text-base font-semibold rounded-full transition-all duration-200",
                   isActive
                     ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground"
                     : "text-foreground hover:bg-accent",
@@ -75,11 +75,11 @@ const Navbar = () => {
         </nav>
 
         {/* Auth buttons */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
-          <Button variant="outline" size="sm" asChild>
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <Button variant="outline" size="lg" asChild>
             <a href="#join">Sign in</a>
           </Button>
-          <Button size="sm" asChild>
+          <Button size="lg" asChild>
             <a href="#join">Login</a>
           </Button>
         </div>
@@ -87,12 +87,12 @@ const Navbar = () => {
         {/* Mobile toggle */}
         <button
           type="button"
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-background border-2 border-foreground shadow-pop-sm text-foreground"
+          className="md:hidden inline-flex h-12 w-12 items-center justify-center rounded-full bg-background border-2 border-foreground shadow-pop-sm text-foreground"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
       </div>
 

@@ -10,7 +10,7 @@ const CallToAction = () => {
           <div className="absolute -bottom-16 -left-16 size-56 rounded-full bg-background border-2 border-foreground shadow-pop animate-float-slower" />
 
           <div className="relative">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl text-primary-foreground leading-tight max-w-3xl mx-auto font-black">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl text-primary-foreground leading-tight mx-auto font-black whitespace-nowrap">
               Build the{" "}
               <span className="bg-background text-foreground px-3 rounded-2xl border-2 border-foreground shadow-pop inline-block">
                 coordination layer

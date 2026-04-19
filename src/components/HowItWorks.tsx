@@ -24,7 +24,7 @@ const HowItWorks = () => {
   return (
     <section id="how-it-works" className="py-24 md:py-32 bg-background">
       <div className="container-tight">
-        <div className="max-w-3xl mb-16">
+        <div className="mb-16">
           <span className="inline-block text-xs uppercase tracking-[0.18em] font-black bg-secondary text-secondary-foreground border-2 border-foreground rounded-full px-4 py-1.5 shadow-pop-sm mb-6">
             How it works
           </span>
