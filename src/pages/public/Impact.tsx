@@ -1,11 +1,10 @@
 import React from "react";
 
-import HowItWorks from "@/components/HowItWorks";
-
 const Impact = () => {
     return (
-        <div className="pb-24">
-            <HowItWorks />
+        <div className="container-tight py-12 mx-auto">
+            <h1 className="text-4xl font-bold mb-6">Our Impact</h1>
+            <p className="text-lg text-foreground/80">See the real-world difference we are making in communities.</p>
         </div>
     );
 };
