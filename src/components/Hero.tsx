@@ -21,7 +21,7 @@ const Hero = () => {
       <div className="pointer-events-none absolute top-20 right-10 h-[600px] w-[600px] rounded-full bg-primary/40 blur-[100px] animate-float-slower" />
       <div className="pointer-events-none absolute bottom-10 left-1/3 h-[400px] w-[400px] rounded-full bg-secondary/20 blur-3xl animate-float-slow delay-700" />
 
-      <div className="container-tight relative w-full">
+      <div className="container-tight relative w-full mt-16 md:mt-24">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
           {/* LEFT — copy, centred on mobile, left-aligned on lg */}
