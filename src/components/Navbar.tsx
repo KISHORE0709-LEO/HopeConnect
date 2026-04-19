@@ -4,22 +4,21 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Home", href: "#home" },
+  { label: "Home",        href: "#home" },
   { label: "How It Works", href: "#how-it-works" },
-  { label: "Impact", href: "#impact" },
-  { label: "Join Us", href: "#join" },
-  { label: "About", href: "#about" },
+  { label: "Impact",      href: "#impact" },
+  { label: "Join Us",     href: "#join" },
+  { label: "About",       href: "#about" },
 ];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
+  const [open, setOpen]         = useState(false);
+  const [active, setActive]     = useState("#home");
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
-      // simple active section detection
       const sections = navItems
         .map((i) => document.querySelector(i.href))
         .filter(Boolean) as HTMLElement[];
@@ -37,18 +36,14 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed top-4 inset-x-0 z-50 transition-all duration-300",
-      )}
-    >
-      <div className="container-tight flex items-center justify-between gap-4">
-        {/* Logo — outside capsule */}
-        <a href="#home" className="flex items-center gap-2 shrink-0">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-[14px] font-black">
+    <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+      <div className="container-tight flex items-center justify-between h-16 gap-4">
+        {/* Logo */}
+        <a href="#home" className="flex items-center gap-2.5 shrink-0">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-sm font-black">
             H
           </span>
-          <span className="text-[16px] font-extrabold tracking-tight text-foreground hidden sm:inline">
+          <span className="text-base font-extrabold tracking-tight text-foreground hidden sm:inline">
             HopeConnect
           </span>
         </a>
@@ -67,9 +62,9 @@ const Navbar = () => {
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "relative px-4 py-1.5 text-sm font-semibold rounded-full transition-all duration-200",
+                  "px-4 py-2 text-sm font-semibold rounded-full transition-all duration-200",
                   isActive
-                    ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground -my-px"
+                    ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground"
                     : "text-foreground hover:bg-accent",
                 )}
               >
@@ -79,7 +74,7 @@ const Navbar = () => {
           })}
         </nav>
 
-        {/* Auth — outside capsule */}
+        {/* Auth buttons */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
           <Button variant="outline" size="sm" asChild>
             <a href="#join">Sign in</a>
@@ -102,14 +97,14 @@ const Navbar = () => {
       </div>
 
       {open && (
-        <div className="md:hidden mx-6 mt-3 rounded-2xl border-2 border-foreground bg-background shadow-pop">
-          <div className="p-3 flex flex-col">
+        <div className="md:hidden mx-6 rounded-2xl border-2 border-foreground bg-background shadow-pop">
+          <div className="p-4 flex flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="px-3 py-2.5 text-sm font-semibold text-foreground rounded-lg hover:bg-accent"
+                className="px-4 py-3 text-sm font-semibold text-foreground rounded-lg hover:bg-accent"
               >
                 {item.label}
               </a>
