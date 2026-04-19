@@ -25,8 +25,6 @@ const Navbar = () => {
     const publicLinks = [
         { name: "Home", path: "/" },
         { name: "How It Works", path: "/how-it-works" },
-        { name: "Impact", path: "/impact" },
-        { name: "Join Us", path: "/join-us" },
         { name: "About", path: "/about" },
     ];
 
