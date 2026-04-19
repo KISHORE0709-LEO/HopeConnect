@@ -94,6 +94,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-size: 17px;
   }
 
   body {
@@ -110,7 +111,7 @@
 
 @layer utilities {
   .container-tight {
-    @apply mx-auto w-full max-w-6xl px-6 md:px-8;
+    @apply w-full px-8 md:px-16 xl:px-24;
   }
 
   /* Lifted "pop" shadow used across buttons & cards */

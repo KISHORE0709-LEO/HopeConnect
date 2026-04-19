@@ -10,13 +10,12 @@ const bullets = [
 
 const ImpactSection = () => {
   return (
-    <section
-      id="impact"
-      className="py-20 md:py-28 bg-background"
-    >
+    <section id="impact" className="py-24 md:py-32 bg-background">
       <div className="container-tight">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-6 order-2 lg:order-1">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+
+          {/* LEFT — image */}
+          <div className="order-2 lg:order-1">
             <div className="relative">
               <div className="rounded-3xl overflow-hidden border-2 border-foreground bg-background shadow-pop-lg">
                 <img
@@ -28,48 +27,53 @@ const ImpactSection = () => {
                   className="w-full h-auto"
                 />
               </div>
-              <div className="absolute -bottom-5 -right-5 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop px-5 py-3">
-                <div className="text-2xl font-black leading-none">120k+</div>
-                <div className="text-[11px] font-bold mt-1 uppercase tracking-wider">Lives touched</div>
+              <div className="absolute bottom-5 right-5 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop px-6 py-4">
+                <div className="text-3xl font-black leading-none">120k+</div>
+                <div className="text-xs font-bold mt-1.5 uppercase tracking-wider">Lives touched</div>
               </div>
-              <div className="absolute -top-4 -left-4 bg-secondary border-2 border-foreground rounded-2xl shadow-pop px-4 py-2">
-                <div className="text-xs font-black">★ 4.9 NGO rating</div>
+              <div className="absolute top-5 left-5 bg-secondary border-2 border-foreground rounded-2xl shadow-pop px-5 py-3">
+                <div className="text-sm font-black">★ 4.9 NGO rating</div>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6 order-1 lg:order-2">
-            <span className="inline-block text-xs uppercase tracking-[0.18em] font-black bg-secondary text-secondary-foreground border-2 border-foreground rounded-full px-3 py-1 shadow-pop-sm mb-5">
+          {/* RIGHT — text */}
+          <div className="order-1 lg:order-2">
+            <span className="inline-block text-xs uppercase tracking-[0.18em] font-black bg-secondary text-secondary-foreground border-2 border-foreground rounded-full px-4 py-1.5 shadow-pop-sm mb-6">
               Impact
             </span>
-            <h2 className="text-4xl md:text-5xl text-foreground leading-tight font-black">
-              Help that arrives <span className="bg-primary px-3 rounded-2xl border-2 border-foreground shadow-pop inline-block">faster</span>, smarter, and where it matters most.
+            <h2 className="text-4xl md:text-5xl lg:text-6xl text-foreground leading-tight font-black">
+              Help that arrives{" "}
+              <span className="bg-primary px-3 rounded-2xl border-2 border-foreground shadow-pop inline-block">
+                faster
+              </span>, smarter, and where it matters most.
             </h2>
-            <p className="mt-6 text-muted-foreground text-base md:text-lg leading-relaxed font-medium">
-              By combining <strong className="text-foreground font-extrabold">real-time detection, prediction and optimization</strong>,
+            <p className="mt-6 text-muted-foreground text-lg md:text-xl leading-relaxed font-medium">
+              By combining{" "}
+              <strong className="text-foreground font-extrabold">real-time detection, prediction and optimization</strong>,
               HopeConnect ensures every volunteer hour and every donated resource creates the maximum possible impact.
             </p>
 
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-8 space-y-4">
               {bullets.map((b) => (
-                <li key={b} className="flex items-start gap-3">
-                  <span className="mt-0.5 grid place-items-center size-6 rounded-full bg-primary border-2 border-foreground shadow-pop-sm">
-                    <Check className="size-3.5 text-foreground" strokeWidth={3} />
+                <li key={b} className="flex items-start gap-4">
+                  <span className="mt-0.5 grid place-items-center size-7 rounded-full bg-primary border-2 border-foreground shadow-pop-sm shrink-0">
+                    <Check className="size-4 text-foreground" strokeWidth={3} />
                   </span>
-                  <span className="text-[15px] font-semibold text-foreground">{b}</span>
+                  <span className="text-base font-semibold text-foreground">{b}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-10 grid grid-cols-3 gap-3">
+            <div className="mt-10 grid grid-cols-3 gap-4">
               {[
-                { v: "120k+", l: "People reached", bg: "bg-primary" },
-                { v: "450", l: "Partner NGOs", bg: "bg-secondary" },
-                { v: "18 min", l: "Avg. response", bg: "bg-primary" },
+                { v: "120k+",  l: "People reached", bg: "bg-primary"   },
+                { v: "450",    l: "Partner NGOs",    bg: "bg-secondary" },
+                { v: "18 min", l: "Avg. response",   bg: "bg-primary"   },
               ].map((s) => (
-                <div key={s.l} className={`${s.bg} border-2 border-foreground rounded-2xl shadow-pop-sm p-4`}>
+                <div key={s.l} className={`${s.bg} border-2 border-foreground rounded-2xl shadow-pop-sm p-5`}>
                   <div className="text-2xl md:text-3xl font-black text-foreground">{s.v}</div>
-                  <div className="text-[11px] text-foreground/80 mt-1 uppercase tracking-wider font-bold">{s.l}</div>
+                  <div className="text-xs text-foreground/80 mt-1.5 uppercase tracking-wider font-bold">{s.l}</div>
                 </div>
               ))}
             </div>
