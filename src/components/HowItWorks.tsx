@@ -1,113 +1,182 @@
 import React from "react";
-import {
-  ScanSearch, ShieldCheck, Shuffle, Rocket, BarChart3,
-} from "lucide-react";
+import { ScanSearch, ShieldCheck, Shuffle, Rocket, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// ── Step data ─────────────────────────────────────────────────────────────────
 const steps = [
   {
-    num: "01",
+    num: "01", side: "left" as const,
     icon: ScanSearch,
     title: "Detect & Understand",
-    description: "AI continuously scans community reports, NGO signals, and field data to detect emerging needs in real time.",
+    desc: "AI continuously scans community reports and field data to surface emerging needs in real time.",
     accent: "bg-primary",
-    side: "left",
   },
   {
-    num: "02",
+    num: "02", side: "right" as const,
     icon: ShieldCheck,
     title: "Verify & Prioritize",
-    description: "Every report is cross-validated by volunteers and AI to filter noise, remove duplicates, and rank urgency.",
+    desc: "Every signal is cross-validated by volunteers and AI to remove duplicates and rank urgency.",
     accent: "bg-secondary",
-    side: "right",
   },
   {
-    num: "03",
+    num: "03", side: "left" as const,
     icon: Shuffle,
     title: "Match & Allocate",
-    description: "The AI engine pairs verified needs with the right volunteers and NGO resources based on skill and proximity.",
+    desc: "The engine pairs verified needs with the right volunteers and NGO resources by skill and location.",
     accent: "bg-primary",
-    side: "left",
   },
   {
-    num: "04",
+    num: "04", side: "right" as const,
     icon: Rocket,
     title: "Dispatch & Act",
-    description: "Coordinated dispatch notifications go to field teams, volunteers, and partner NGOs for immediate action.",
+    desc: "Coordinated dispatch notifications go to field teams and partner NGOs for immediate action.",
     accent: "bg-secondary",
-    side: "right",
   },
   {
-    num: "05",
+    num: "05", side: "left" as const,
     icon: BarChart3,
     title: "Impact & Learn",
-    description: "Outcomes are measured and fed back into the model — making every response smarter than the last.",
+    desc: "Outcomes are measured and fed back into the model — making every response smarter.",
     accent: "bg-primary",
-    side: "left",
   },
 ];
 
-// SVG S-curve connector drawn between each pair of steps
-// direction: "right-to-left" or "left-to-right"
-const Connector = ({ dir }: { dir: "ltr" | "rtl" }) => {
-  const w = 340;
-  const h = 80;
-  // ltr: exits right side of left card, curves to left side of right card
-  // rtl: exits left side of right card, curves to right side of left card
+// ── SVG constants ──────────────────────────────────────────────────────────────
+// Grid row height matches the SVG segment spacing
+const ROW_H = 160;   // px per step
+const TOTAL_H = ROW_H * steps.length; // 800
+const SVG_W = 280;
+const LX = 90;    // left rail x
+const RX = 190;   // right rail x
+const R = 62;    // U-turn radius
+const TUBE_W = 34;    // stroke width
+
+// Y-center of each step
+const ys = steps.map((_, i) => ROW_H * i + ROW_H / 2);
+// [80, 240, 400, 560, 720]
+
+// Build the single path string for the serpentine
+function buildSnakePath(): string {
+  let d = `M ${LX} ${ys[0]}`;
+  for (let i = 0; i < steps.length; i++) {
+    const y = ys[i];
+    const isLeft = steps[i].side === "left";
+
+    if (i < steps.length - 1) {
+      const yNext = ys[i + 1];
+      const midY = (y + yNext) / 2;
+
+      if (isLeft) {
+        // going right; U-turn on right
+        d += ` L ${RX} ${y}`;
+        d += ` Q ${RX + R} ${midY} ${RX} ${yNext}`;
+      } else {
+        // going left; U-turn on left
+        d += ` L ${LX} ${y}`;
+        d += ` Q ${LX - R} ${midY} ${LX} ${yNext}`;
+      }
+    } else {
+      // last step — draw the final straight
+      d += isLeft ? ` L ${RX} ${y}` : ` L ${LX} ${y}`;
+    }
+  }
+  return d;
+}
+
+// Arrow polygons placed mid-curve to show flow direction
+function arrowAt(x: number, y: number, dir: "right" | "left" | "down" | "up") {
+  const s = 9;
+  const shapes: Record<string, string> = {
+    right: `${x - s},${y - s * 0.6} ${x + s},${y} ${x - s},${y + s * 0.6}`,
+    left: `${x + s},${y - s * 0.6} ${x - s},${y} ${x + s},${y + s * 0.6}`,
+    down: `${x - s * 0.6},${y - s} ${x},${y + s} ${x + s * 0.6},${y - s}`,
+    up: `${x - s * 0.6},${y + s} ${x},${y - s} ${x + s * 0.6},${y + s}`,
+  };
+  return shapes[dir];
+}
+
+// Connector dot & line inside SVG for each step
+function ConnectorElements() {
+  const items: React.ReactNode[] = [];
+  steps.forEach((step, i) => {
+    const y = ys[i];
+    const isLeft = step.side === "left";
+    const cx = isLeft ? LX : RX;          // attachment point on snake
+    const lineX2 = isLeft ? 8 : SVG_W - 8; // line goes to the edge of the SVG
+
+    items.push(
+      <g key={i}>
+        {/* Thin connector line to card column */}
+        <line
+          x1={cx} y1={y}
+          x2={lineX2} y2={y}
+          stroke="hsl(0 0% 8%)" strokeWidth="1.5"
+          strokeDasharray="4 3"
+        />
+        {/* Circle dot on the snake */}
+        <circle cx={cx} cy={y} r={11}
+          fill="hsl(48 100% 97%)"
+          stroke="hsl(0 0% 8%)" strokeWidth="2.5"
+        />
+        <text x={cx} y={y} textAnchor="middle" dominantBaseline="central"
+          fontSize="9" fontWeight="800" fill="hsl(0 0% 8%)">
+          {step.num}
+        </text>
+      </g>
+    );
+  });
+  return <>{items}</>;
+}
+
+// Directional arrows on the snake
+function Arrows() {
   return (
-    <div className="hidden lg:flex justify-center items-center my-1 select-none">
-      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none" className="overflow-visible">
-        {dir === "ltr" ? (
-          // left card → right card (step 1→2, step 3→4)
-          <path
-            d={`M 0 ${h / 2} C ${w * 0.35} ${h / 2}, ${w * 0.65} ${h / 2}, ${w} ${h / 2}`}
-            stroke="hsl(0 0% 8%)"
-            strokeWidth="2.5"
-            strokeDasharray="6 4"
-            strokeLinecap="round"
-          />
-        ) : (
-          // right card → left card (step 2→3, step 4→5) — reverse S hook
-          <path
-            d={`M ${w} ${h / 2} C ${w * 0.65} ${h / 2}, ${w * 0.35} ${h / 2}, 0 ${h / 2}`}
-            stroke="hsl(0 0% 8%)"
-            strokeWidth="2.5"
-            strokeDasharray="6 4"
-            strokeLinecap="round"
-          />
-        )}
-        {/* Arrow head */}
-        {dir === "ltr" ? (
-          <polygon points={`${w - 10},${h / 2 - 6} ${w + 2},${h / 2} ${w - 10},${h / 2 + 6}`}
-            fill="hsl(0 0% 8%)" />
-        ) : (
-          <polygon points={`10,${h / 2 - 6} -2,${h / 2} 10,${h / 2 + 6}`}
-            fill="hsl(0 0% 8%)" />
-        )}
-      </svg>
-    </div>
+    <>
+      {/* Step 1→2: right U-turn arrow going down */}
+      <polygon points={arrowAt(RX + R - 6, (ys[0] + ys[1]) / 2, "down")}
+        fill="hsl(48 100% 97%)" opacity={0.85} />
+      {/* Step 2→3: left U-turn arrow going down */}
+      <polygon points={arrowAt(LX - R + 6, (ys[1] + ys[2]) / 2, "down")}
+        fill="hsl(48 100% 97%)" opacity={0.85} />
+      {/* Step 3→4: right U-turn arrow going down */}
+      <polygon points={arrowAt(RX + R - 6, (ys[2] + ys[3]) / 2, "down")}
+        fill="hsl(48 100% 97%)" opacity={0.85} />
+      {/* Step 4→5: left U-turn arrow going down */}
+      <polygon points={arrowAt(LX - R + 6, (ys[3] + ys[4]) / 2, "down")}
+        fill="hsl(48 100% 97%)" opacity={0.85} />
+    </>
+  );
+}
+
+// ── Step card ─────────────────────────────────────────────────────────────────
+const StepCard = ({ step }: { step: typeof steps[0] }) => {
+  const Icon = step.icon;
+  return (
+    <article className="group w-full max-w-[280px] bg-card border-2 border-foreground rounded-2xl p-6 shadow-pop hover:-translate-y-1 hover:shadow-pop-lg transition-all duration-200">
+      <div className={cn("w-12 h-12 grid place-items-center rounded-xl border-2 border-foreground shadow-pop-sm mb-4", step.accent)}>
+        <Icon size={22} className="text-foreground" strokeWidth={2.2} />
+      </div>
+      <h3 className="text-base font-extrabold text-foreground tracking-tight mb-2">{step.title}</h3>
+      <p className="text-sm text-muted-foreground leading-relaxed font-medium">{step.desc}</p>
+    </article>
   );
 };
 
-// Mobile vertical arrow
-const VerticalArrow = () => (
-  <div className="flex lg:hidden justify-center my-3">
-    <svg width="24" height="36" viewBox="0 0 24 36" fill="none">
-      <line x1="12" y1="0" x2="12" y2="28" stroke="hsl(0 0% 8%)" strokeWidth="2.5" strokeDasharray="5 3" />
-      <polygon points="4,24 12,36 20,24" fill="hsl(0 0% 8%)" />
-    </svg>
-  </div>
-);
-
-// The S-shape is rendered as alternating rows:
-// Step 1 (left-aligned) → connector → Step 2 (right-aligned) → reverse connector → ...
-// On desktop we use a two-column layout pushed left/right; on mobile it's a straight vertical stack.
-
+// ── Main ──────────────────────────────────────────────────────────────────────
 const HowItWorks = () => {
+  const snakePath = buildSnakePath();
+
+  // For each row: render left-card or empty, SVG column, right-card or empty
+  // We use a CSS grid: [card-left | svg | card-right] × 5 rows
+  // Each row is ROW_H px tall — matching the SVG segments
+  const leftSteps = steps.filter(s => s.side === "left");
+  const rightSteps = steps.filter(s => s.side === "right");
+
   return (
     <section className="py-24 md:py-32 bg-background">
       <div className="container-tight">
-        {/* ── Header ─────────────────────────────────── */}
+
+        {/* ── Header ── */}
         <div className="mb-16 max-w-3xl">
           <span className="inline-block text-xs uppercase tracking-[0.18em] font-black bg-secondary text-secondary-foreground border-2 border-foreground rounded-full px-4 py-1.5 shadow-pop-sm mb-6">
             How it works
@@ -115,77 +184,128 @@ const HowItWorks = () => {
           <h2 className="text-4xl md:text-5xl lg:text-6xl text-foreground leading-tight font-black">
             Five steps,{" "}
             <span className="text-foreground bg-primary px-3 rounded-2xl border-2 border-foreground shadow-pop inline-block">
-              one system
+              one engine
             </span>
             .
           </h2>
-          <p className="mt-6 text-muted-foreground text-lg md:text-xl leading-relaxed font-medium">
+          <p className="mt-6 text-muted-foreground text-lg md:text-xl leading-relaxed font-medium max-w-2xl">
             HopeConnect transforms scattered community needs into coordinated action using AI —
             from the first signal to measurable impact.
           </p>
         </div>
 
-        {/* ── S-Flow diagram ─────────────────────────── */}
-        <div className="max-w-5xl mx-auto">
-          {steps.map((step, i) => {
-            const Icon = step.icon;
-            const isLeft = step.side === "left";
-            const isLast = i === steps.length - 1;
-
-            // Connector direction between this step and the next
-            const connDir: "ltr" | "rtl" =
-              isLeft ? "ltr" : "rtl"; // left card connects → right; right card connects ← left
-
-            return (
-              <React.Fragment key={step.num}>
-                {/* Step row — on desktop, push the card left or right */}
+        {/* ── Snake diagram — desktop ── */}
+        <div className="hidden lg:block">
+          <div
+            className="relative mx-auto"
+            style={{ maxWidth: 860, height: TOTAL_H }}
+          >
+            {/* Left step cards (steps 1, 3, 5) */}
+            {steps.filter(s => s.side === "left").map((step, i) => {
+              const globalIdx = steps.indexOf(step);
+              const top = ys[globalIdx] - 80; // center card on step y
+              return (
                 <div
-                  className={cn(
-                    "flex",
-                    isLeft
-                      ? "justify-start lg:pr-[50%]"
-                      : "justify-end lg:pl-[50%]"
-                  )}
+                  key={step.num}
+                  className="absolute right-[calc(50%+148px)]"
+                  style={{ top, width: 260 }}
                 >
-                  <article className="group relative w-full max-w-sm bg-card border-2 border-foreground rounded-2xl p-7 shadow-pop hover:-translate-y-1 hover:shadow-pop-lg transition-all duration-200 flex flex-col gap-4">
-                    {/* Step number badge */}
-                    <span className="absolute -top-4 -right-4 w-9 h-9 grid place-items-center rounded-full bg-background border-2 border-foreground shadow-pop-sm text-xs font-black">
-                      {step.num}
-                    </span>
-
-                    {/* Icon */}
-                    <div className={cn(
-                      "w-14 h-14 grid place-items-center rounded-xl border-2 border-foreground shadow-pop-sm",
-                      step.accent
-                    )}>
-                      <Icon size={26} className="text-foreground" strokeWidth={2.2} />
-                    </div>
-
-                    {/* Text */}
-                    <div>
-                      <h3 className="text-xl font-extrabold text-foreground tracking-tight">{step.title}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed font-medium">{step.description}</p>
-                    </div>
-
-                    {/* Connector dot on the outgoing edge */}
-                    <div className={cn(
-                      "hidden lg:block absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-foreground bg-background shadow-pop-sm",
-                      isLeft ? "-right-2" : "-left-2"
-                    )} />
-                  </article>
+                  <StepCard step={step} />
                 </div>
+              );
+            })}
 
-                {/* Connector between steps */}
-                {!isLast && (
-                  <>
-                    <Connector dir={connDir} />
-                    <VerticalArrow />
-                  </>
-                )}
-              </React.Fragment>
-            );
-          })}
+            {/* Right step cards (steps 2, 4) */}
+            {steps.filter(s => s.side === "right").map((step) => {
+              const globalIdx = steps.indexOf(step);
+              const top = ys[globalIdx] - 80;
+              return (
+                <div
+                  key={step.num}
+                  className="absolute left-[calc(50%+148px)]"
+                  style={{ top, width: 260 }}
+                >
+                  <StepCard step={step} />
+                </div>
+              );
+            })}
+
+            {/* Centre SVG snake */}
+            <div
+              className="absolute left-1/2 -translate-x-1/2 top-0"
+              style={{ width: SVG_W, height: TOTAL_H }}
+            >
+              <svg
+                viewBox={`-10 0 ${SVG_W + 20} ${TOTAL_H}`}
+                width="100%" height="100%"
+                overflow="visible"
+              >
+                <defs>
+                  <linearGradient id="snakeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="hsl(205 85% 68%)" />
+                    <stop offset="100%" stopColor="hsl(205 85% 50%)" />
+                  </linearGradient>
+                </defs>
+
+                {/* Main tube */}
+                <path
+                  d={snakePath}
+                  stroke="url(#snakeGrad)"
+                  strokeWidth={TUBE_W}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+
+                {/* Inner highlight stripe */}
+                <path
+                  d={snakePath}
+                  stroke="hsl(48 100% 97% / 0.25)"
+                  strokeWidth={TUBE_W * 0.35}
+                  strokeLinecap="round"
+                  fill="none"
+                />
+
+                {/* Outline for neo-brutalist border */}
+                <path
+                  d={snakePath}
+                  stroke="hsl(0 0% 8%)"
+                  strokeWidth={TUBE_W + 4}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                  opacity={0.12}
+                />
+
+                {/* Directional arrows */}
+                <Arrows />
+
+                {/* Connector dots & lines */}
+                <ConnectorElements />
+              </svg>
+            </div>
+          </div>
         </div>
+
+        {/* ── Snake diagram — mobile (simple vertical) ── */}
+        <div className="lg:hidden flex flex-col items-center gap-0">
+          {steps.map((step, i) => (
+            <React.Fragment key={step.num}>
+              <div className="w-full max-w-sm">
+                <StepCard step={step} />
+              </div>
+              {i < steps.length - 1 && (
+                <div className="flex flex-col items-center my-1">
+                  <div className="w-0.5 h-8 bg-foreground/30 border-dashed" />
+                  <svg width="20" height="12" viewBox="0 0 20 12">
+                    <polygon points="2,0 18,0 10,12" fill="hsl(205 85% 68%)" />
+                  </svg>
+                </div>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+
       </div>
     </section>
   );
