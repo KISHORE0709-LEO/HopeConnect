@@ -6,7 +6,7 @@ const team = [
     name: "M KISHORE",
     role: "Full Stack Developer",
     avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=transparent",
-    socials: { github: "#", linkedin: "#", portfolio: "#", twitter: "#", email: "#" },
+    socials: { github: "https://github.com/KISHORE0709-LEO", linkedin: "https://www.linkedin.com/in/m-kishore-417b8b193/", portfolio: "https://portfolio-gray-delta-20.vercel.app/", twitter: "https://x.com/Kishore_0709", email: "[kishoremurali0726@gmail.com]" },
     accent: "bg-primary"
   },
   {
