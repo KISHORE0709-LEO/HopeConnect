@@ -3,24 +3,60 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AuthProvider } from "@/context/AuthContext";
+import { Layout } from "@/components/layout/Layout";
+
+// Public pages
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import HowItWorks from "./pages/public/HowItWorks.tsx";
+import Impact from "./pages/public/Impact.tsx";
+import JoinUs from "./pages/public/JoinUs.tsx";
+import About from "./pages/public/About.tsx";
+import Login from "./pages/auth/Login.tsx";
+
+// Protected Dashboard pages
+import MainDashboard from "./pages/dashboard/MainDashboard.tsx";
+import ImpactDashboard from "./pages/dashboard/ImpactDashboard.tsx";
+import CommunityMap from "./pages/dashboard/CommunityMap.tsx";
+import MatchingEngine from "./pages/dashboard/MatchingEngine.tsx";
+import VolunteerDirectory from "./pages/dashboard/VolunteerDirectory.tsx";
+import TaskManagement from "./pages/dashboard/TaskManagement.tsx";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route element={<Layout />}>
+              {/* Public Routes */}
+              <Route path="/" element={<Index />} />
+              <Route path="/how-it-works" element={<HowItWorks />} />
+              <Route path="/impact" element={<Impact />} />
+              <Route path="/join-us" element={<JoinUs />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/login" element={<Login />} />
+
+              {/* Protected Routes */}
+              <Route path="/dashboard" element={<MainDashboard />} />
+              <Route path="/dashboard/impact" element={<ImpactDashboard />} />
+              <Route path="/dashboard/map" element={<CommunityMap />} />
+              <Route path="/dashboard/matching" element={<MatchingEngine />} />
+              <Route path="/dashboard/directory" element={<VolunteerDirectory />} />
+              <Route path="/dashboard/tasks" element={<TaskManagement />} />
+
+              {/* Catch-all */}
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 
