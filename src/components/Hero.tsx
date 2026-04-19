@@ -8,16 +8,17 @@ const Hero = () => {
       id="home"
       className="relative min-h-screen flex items-center pt-20 pb-24 md:pt-28 md:pb-32 overflow-hidden"
     >
-      {/* Background image */}
-      <div className="absolute inset-0 -z-10">
-        <img src={heroBg} alt="Connected global community" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/65 to-background/30" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+      {/* Background image & cooler gradients */}
+      <div className="absolute inset-0 -z-10 bg-blue-50/30">
+        <img src={heroBg} alt="Connected global community" className="w-full h-full object-cover opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-primary/40 mix-blend-normal" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-transparent to-background" />
       </div>
 
-      {/* Decorative blobs */}
-      <div className="pointer-events-none absolute -top-10 -left-10 h-96 w-96 rounded-full bg-primary/30 blur-3xl animate-float-slow" />
-      <div className="pointer-events-none absolute top-40 right-10 h-[500px] w-[500px] rounded-full bg-secondary/40 blur-3xl animate-float-slower" />
+      {/* Decorative blobs (more blue) */}
+      <div className="pointer-events-none absolute -top-10 -left-10 h-96 w-96 rounded-full bg-primary/50 blur-3xl animate-float-slow" />
+      <div className="pointer-events-none absolute top-20 right-10 h-[600px] w-[600px] rounded-full bg-primary/40 blur-[100px] animate-float-slower" />
+      <div className="pointer-events-none absolute bottom-10 left-1/3 h-[400px] w-[400px] rounded-full bg-secondary/20 blur-3xl animate-float-slow delay-700" />
 
       <div className="container-tight relative w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
