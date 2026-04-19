@@ -14,7 +14,6 @@ import Impact from "./pages/public/Impact.tsx";
 import JoinUs from "./pages/public/JoinUs.tsx";
 import About from "./pages/public/About.tsx";
 import Login from "./pages/auth/Login.tsx";
-import Onboarding from "./pages/auth/Onboarding.tsx";
 
 // Protected Dashboard pages
 import MainDashboard from "./pages/dashboard/MainDashboard.tsx";
@@ -42,7 +41,6 @@ const App = () => (
               <Route path="/join-us" element={<JoinUs />} />
               <Route path="/about" element={<About />} />
               <Route path="/login" element={<Login />} />
-              <Route path="/onboarding" element={<Onboarding />} />
 
               {/* Protected Routes */}
               <Route path="/dashboard" element={<MainDashboard />} />

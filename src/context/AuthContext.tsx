@@ -1,49 +1,52 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
-export type Role = 'NGO' | 'VOLUNTEER' | 'COMMUNITY' | null;
-
-export interface User {
-  email: string;
+export interface GoogleUser {
   name: string;
-  role: Role;
+  email: string;
+  avatarUrl?: string;
 }
 
 interface AuthContextType {
   isLoggedIn: boolean;
-  user: User | null;
-  loginWithGoogle: (role: Role) => Promise<boolean>;
+  currentUser: GoogleUser | null;
+  login: () => void;
+  loginWithGoogle: (role: string) => Promise<GoogleUser>;
   logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  // Start with a default state, usually you'd check localStorage or a token here.
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
+// Simulate a Google OAuth pop-up returning a fake profile
+const MOCK_GOOGLE_USERS: Record<string, GoogleUser> = {
+  NGO: { name: "Priya Sharma", email: "priya.sharma@redcross.org", avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=PS" },
+  VOLUNTEER: { name: "Arjun Mehta", email: "arjun.mehta@gmail.com", avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=AM" },
+  COMMUNITY: { name: "Sneha Rao", email: "sneha.rao@gmail.com", avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=SR" },
+};
 
-  const loginWithGoogle = async (role: Role): Promise<boolean> => {
-    // Simulate Firebase Google Auth Popup
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [currentUser, setCurrentUser] = useState<GoogleUser | null>(null);
+
+  const login = () => setIsLoggedIn(true);
+
+  const loginWithGoogle = (role: string): Promise<GoogleUser> => {
     return new Promise((resolve) => {
+      // Simulate OAuth pop-up delay
       setTimeout(() => {
-        setIsLoggedIn(true);
-        setUser({
-          email: "user@example.com",
-          name: "Jane Doe",
-          role,
-        });
-        resolve(true);
-      }, 600);
+        const user = MOCK_GOOGLE_USERS[role] ?? MOCK_GOOGLE_USERS["COMMUNITY"];
+        setCurrentUser(user);
+        resolve(user);
+      }, 900);
     });
   };
 
   const logout = () => {
     setIsLoggedIn(false);
-    setUser(null);
+    setCurrentUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, user, loginWithGoogle, logout }}>
+    <AuthContext.Provider value={{ isLoggedIn, currentUser, login, loginWithGoogle, logout }}>
       {children}
     </AuthContext.Provider>
   );
