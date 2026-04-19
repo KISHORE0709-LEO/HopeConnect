@@ -26,11 +26,11 @@ const Hero = () => {
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] leading-[1.05] tracking-tight text-foreground font-black">
-              <span className="block mb-2">AI-powered</span>
-              <span className="block mb-3">coordination for</span>
+              <span className="block mb-2">Bridging the</span>
+              <span className="block mb-3">gap between</span>
               <span className="inline-block">
                 <span className="relative z-10 inline-block px-5 py-2 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop">
-                  social impact
+                  need and help
                 </span>
               </span>
             </h1>
