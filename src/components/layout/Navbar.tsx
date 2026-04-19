@@ -39,7 +39,7 @@ const Navbar = () => {
         { name: "Tasks", path: "/dashboard/tasks", icon: <CheckSquare size={18} className="mr-2" /> },
     ];
 
-    const activeLinks = isLoggedIn ? protectedLinks : publicLinks;
+    const activeLinks: { name: string; path: string; icon?: React.ReactNode }[] = isLoggedIn ? protectedLinks : publicLinks;
 
     const handleLogout = () => {
         logout();
@@ -50,11 +50,11 @@ const Navbar = () => {
         <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
             <div className="container-tight flex items-center justify-between h-16 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
                 {/* Logo */}
-                <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center gap-2.5 shrink-0">
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-sm font-black">
+                <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center gap-3 shrink-0">
+                    <span className="grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-base font-black">
                         HC
                     </span>
-                    <span className="text-base font-extrabold tracking-tight text-foreground hidden sm:inline">
+                    <span className="text-lg font-extrabold tracking-tight text-foreground hidden sm:inline">
                         HopeConnect
                     </span>
                 </Link>
@@ -87,23 +87,23 @@ const Navbar = () => {
                 </nav>
 
                 {/* Auth buttons */}
-                <div className="hidden lg:flex items-center gap-2 shrink-0">
+                <div className="hidden lg:flex items-center gap-3 shrink-0">
                     {!isLoggedIn ? (
                         <>
-                            <Button variant="outline" size="sm" className="shadow-pop-sm" asChild>
+                            <Button variant="outline" className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
                                 <Link to="/login">Sign in</Link>
                             </Button>
-                            <Button size="sm" className="shadow-pop-sm" asChild>
+                            <Button className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
                                 <Link to="/login">Login</Link>
                             </Button>
                         </>
                     ) : (
                         <>
-                            <button className="flex items-center justify-center p-2 rounded-full border-2 border-foreground shadow-pop-sm bg-background text-foreground hover:bg-accent transition-colors">
-                                <User size={18} />
+                            <button className="flex items-center justify-center p-2.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background text-foreground hover:bg-accent transition-colors">
+                                <User size={20} />
                             </button>
-                            <Button size="sm" variant="default" className="shadow-pop-sm" onClick={handleLogout}>
-                                <LogOut size={16} className="mr-2" />
+                            <Button variant="default" className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" onClick={handleLogout}>
+                                <LogOut size={18} className="mr-2" />
                                 Logout
                             </Button>
                         </>
@@ -141,19 +141,19 @@ const Navbar = () => {
                                 {link.name}
                             </NavLink>
                         ))}
-                        <div className="pt-3 mt-2 border-t-2 border-foreground flex flex-col gap-2">
+                        <div className="pt-3 mt-2 border-t-2 border-foreground flex flex-col gap-3">
                             {!isLoggedIn ? (
                                 <>
-                                    <Button variant="outline" size="sm" className="w-full justify-center shadow-pop-sm" asChild>
+                                    <Button variant="outline" className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
                                         <Link to="/login" onClick={() => setIsOpen(false)}>Sign in</Link>
                                     </Button>
-                                    <Button size="sm" className="w-full justify-center shadow-pop-sm" asChild>
+                                    <Button className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
                                         <Link to="/login" onClick={() => setIsOpen(false)}>Login</Link>
                                     </Button>
                                 </>
                             ) : (
-                                <Button size="sm" className="w-full justify-center shadow-pop-sm" onClick={() => { handleLogout(); setIsOpen(false); }}>
-                                    <LogOut size={16} className="mr-2" />
+                                <Button className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" onClick={() => { handleLogout(); setIsOpen(false); }}>
+                                    <LogOut size={18} className="mr-2" />
                                     Logout
                                 </Button>
                             )}
