@@ -10,11 +10,7 @@ const Hero = () => {
     >
       {/* Background image */}
       <div className="absolute inset-0 -z-10">
-        <img
-          src={heroBg}
-          alt="Connected global community"
-          className="w-full h-full object-cover"
-        />
+        <img src={heroBg} alt="Connected global community" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/65 to-background/30" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
       </div>
@@ -26,15 +22,8 @@ const Hero = () => {
       <div className="container-tight relative w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-          {/* LEFT — copy */}
-          <div className="flex flex-col items-start">
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-background px-4 py-2 text-sm font-bold text-foreground shadow-pop-sm mb-8">
-              <span className="relative flex size-2.5">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-primary animate-pulse-ring" />
-                <span className="relative inline-flex rounded-full size-2.5 bg-primary" />
-              </span>
-              LIVE · AI coordination engine for social impact
-            </div>
+          {/* LEFT — copy, centred on mobile, left-aligned on lg */}
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] leading-[1.05] tracking-tight text-foreground font-black">
               <span className="block mb-2">AI-powered</span>
@@ -70,14 +59,9 @@ const Hero = () => {
                 { v: "450",   l: "NGOs" },
                 { v: "18min", l: "Avg. response" },
               ].map((s) => (
-                <div
-                  key={s.l}
-                  className="rounded-2xl bg-background border-2 border-foreground shadow-pop-sm px-5 py-4"
-                >
+                <div key={s.l} className="rounded-2xl bg-background border-2 border-foreground shadow-pop-sm px-5 py-4">
                   <div className="text-2xl font-black text-foreground">{s.v}</div>
-                  <div className="text-xs uppercase tracking-wider text-muted-foreground font-bold mt-1">
-                    {s.l}
-                  </div>
+                  <div className="text-xs uppercase tracking-wider text-muted-foreground font-bold mt-1">{s.l}</div>
                 </div>
               ))}
             </div>
@@ -108,10 +92,7 @@ const Hero = () => {
                     { i: Heart,  t: "Medical aid · Camp B",       c: "bg-secondary" },
                     { i: Users,  t: "12 volunteers matched",      c: "bg-accent" },
                   ].map((r, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center gap-3 p-3 rounded-xl border-2 border-foreground bg-background"
-                    >
+                    <div key={idx} className="flex items-center gap-3 p-3 rounded-xl border-2 border-foreground bg-background">
                       <div className={`grid place-items-center size-9 rounded-lg ${r.c} border-2 border-foreground`}>
                         <r.i className="size-4 text-foreground" />
                       </div>
@@ -122,7 +103,7 @@ const Hero = () => {
                 </div>
               </div>
 
-              {/* Floating badge — top left */}
+              {/* Floating badge */}
               <div className="absolute top-10 left-0 rounded-2xl bg-secondary border-2 border-foreground shadow-pop p-4 animate-float-slower">
                 <div className="flex items-center gap-2">
                   <Sparkles className="size-5" />
@@ -131,7 +112,7 @@ const Hero = () => {
                 <div className="text-xs font-bold mt-1">Need detected</div>
               </div>
 
-              {/* Floating stat — bottom left */}
+              {/* Floating stat */}
               <div
                 className="absolute bottom-8 left-4 rounded-2xl bg-primary text-primary-foreground border-2 border-foreground shadow-pop p-5 animate-float-slow"
                 style={{ animationDelay: "1.2s" }}
@@ -145,7 +126,7 @@ const Hero = () => {
                 </div>
               </div>
 
-              {/* Floating heart — bottom right */}
+              {/* Floating heart */}
               <div
                 className="absolute bottom-28 right-0 grid place-items-center size-20 rounded-full bg-background border-2 border-foreground shadow-pop animate-float-slower"
                 style={{ animationDelay: "0.6s" }}
