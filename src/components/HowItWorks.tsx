@@ -26,7 +26,7 @@ const HowItWorks = () => {
       <div className="container-tight">
         <div className="mb-16">
           <span className="inline-block text-xs uppercase tracking-[0.18em] font-black bg-secondary text-secondary-foreground border-2 border-foreground rounded-full px-4 py-1.5 shadow-pop-sm mb-6">
-            How it works
+            Stages
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl text-foreground leading-tight font-black">
             Twelve stages,{" "}

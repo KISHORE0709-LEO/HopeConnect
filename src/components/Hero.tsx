@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, MapPin, Heart, Users, Activity, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -44,12 +45,12 @@ const Hero = () => {
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="text-base px-8 py-6" asChild>
-                <a href="#how-it-works">
+                <Link to="/how-it-works">
                   See how it works <ArrowRight className="size-5 ml-1" />
-                </a>
+                </Link>
               </Button>
               <Button size="lg" variant="outline" className="text-base px-8 py-6" asChild>
-                <a href="#join">Join the network</a>
+                <Link to="/login">Join the network</Link>
               </Button>
             </div>
 
