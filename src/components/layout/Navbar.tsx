@@ -49,10 +49,12 @@ const Navbar = () => {
             <div className="container-tight flex items-center justify-between h-16 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
                 {/* Logo */}
                 <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center gap-3 shrink-0">
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-base font-black">
-                        HC
-                    </span>
-                    <span className="text-lg font-extrabold tracking-tight text-foreground hidden sm:inline">
+                    <img
+                        src="/logo.png"
+                        alt="HopeConnect Logo"
+                        className="h-11 w-11 object-contain rounded-full border-2 border-foreground shadow-pop-sm bg-primary"
+                    />
+                    <span className="text-xl font-black tracking-tight text-foreground hidden sm:inline">
                         HopeConnect
                     </span>
                 </Link>
