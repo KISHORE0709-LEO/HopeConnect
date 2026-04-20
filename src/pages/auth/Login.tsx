@@ -171,7 +171,7 @@ const Login = () => {
                     <img
                         src="/logo.png"
                         alt="HopeConnect Logo"
-                        className="h-20 w-20 object-contain rounded-full border-2 border-foreground shadow-pop bg-primary"
+                        className="h-24 w-24 object-contain rounded-full border-2 border-foreground shadow-pop bg-primary"
                     />
                 </div>
                 <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4 text-foreground">Join HopeConnect</h1>
