@@ -185,16 +185,6 @@ const Login = () => {
     const renderRoleSelection = () => (
         <div className={cn("transition-all duration-200", isAnimating ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0")}>
             <div className="text-center mb-10">
-                <div className="flex items-center justify-center mb-10 gap-6">
-                    <img
-                        src="/favicon.ico"
-                        alt="HopeConnect Logo"
-                        className="h-28 w-auto object-contain"
-                    />
-                    <div className="text-6xl font-black tracking-normal flex items-center text-[#60a5fa]">
-                        HopeConnect
-                    </div>
-                </div>
                 <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4 text-foreground">Join HopeConnect</h1>
                 <p className="text-lg sm:text-xl text-foreground/80 max-w-2xl mx-auto">Select your role to access the AI-powered coordination hub.</p>
             </div>
@@ -434,7 +424,7 @@ const Login = () => {
                                 <input type="password" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
                             </div>
                         )}
-                        
+
                         {!isLoginMode && (
                             <div>
                                 <label className="block text-base font-bold mb-2">Set a Password <span className="text-foreground/50 font-medium">(Optional)</span></label>

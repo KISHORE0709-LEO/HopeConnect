@@ -3,6 +3,7 @@ import React, { createContext, useContext, useState, ReactNode } from "react";
 export interface GoogleUser {
   name: string;
   email: string;
+  role: 'NGO' | 'VOLUNTEER' | 'COMMUNITY';
   avatarUrl?: string;
 }
 
@@ -18,9 +19,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // Simulate a Google OAuth pop-up returning a fake profile
 const MOCK_GOOGLE_USERS: Record<string, GoogleUser> = {
-  NGO: { name: "Priya Sharma", email: "priya.sharma@redcross.org", avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=PS" },
-  VOLUNTEER: { name: "Arjun Mehta", email: "arjun.mehta@gmail.com", avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=AM" },
-  COMMUNITY: { name: "Sneha Rao", email: "sneha.rao@gmail.com", avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=SR" },
+  NGO: { name: "Priya Sharma", email: "priya.sharma@redcross.org", role: 'NGO', avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=PS" },
+  VOLUNTEER: { name: "Arjun Mehta", email: "arjun.mehta@gmail.com", role: 'VOLUNTEER', avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=AM" },
+  COMMUNITY: { name: "Sneha Rao", email: "sneha.rao@gmail.com", role: 'COMMUNITY', avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=SR" },
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
