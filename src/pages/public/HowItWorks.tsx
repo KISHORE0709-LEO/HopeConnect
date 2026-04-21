@@ -108,9 +108,6 @@ const HowItWorks = () => {
 
                 {/* ── Section header ─────────────────────────────────── */}
                 <div className="text-center mb-4">
-                    <span className="inline-block text-xs uppercase tracking-[0.18em] font-black bg-secondary text-secondary-foreground border-2 border-foreground rounded-full px-4 py-1.5 shadow-pop-sm mb-5">
-                        How It Works
-                    </span>
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-foreground">
                         Five steps,{" "}
                         <span className="bg-primary text-primary-foreground px-3 rounded-2xl border-2 border-foreground shadow-pop inline-block">
