@@ -154,8 +154,10 @@ const Login = () => {
 
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault();
-        login();
-        navigate("/dashboard");
+        if (selectedRole) {
+            login(selectedRole);
+            navigate("/dashboard");
+        }
     };
 
     // ── Google sign-in ────────────────────────────────────────

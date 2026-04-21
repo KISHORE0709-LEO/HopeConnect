@@ -10,7 +10,7 @@ export interface GoogleUser {
 interface AuthContextType {
   isLoggedIn: boolean;
   currentUser: GoogleUser | null;
-  login: () => void;
+  login: (role: 'NGO' | 'VOLUNTEER' | 'COMMUNITY') => void;
   loginWithGoogle: (role: string) => Promise<GoogleUser>;
   logout: () => void;
 }
@@ -28,7 +28,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState<GoogleUser | null>(null);
 
-  const login = () => setIsLoggedIn(true);
+  const login = (role: 'NGO' | 'VOLUNTEER' | 'COMMUNITY') => {
+    setIsLoggedIn(true);
+    setCurrentUser(MOCK_GOOGLE_USERS[role]);
+  };
 
   const loginWithGoogle = (role: string): Promise<GoogleUser> => {
     return new Promise((resolve) => {
