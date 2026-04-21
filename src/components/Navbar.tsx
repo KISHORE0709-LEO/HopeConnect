@@ -76,11 +76,8 @@ const Navbar = () => {
 
         {/* Auth buttons */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
-          <Button variant="outline" size="sm" asChild>
-            <a href="#join">Sign in</a>
-          </Button>
           <Button size="sm" asChild>
-            <a href="#join">Login</a>
+            <a href="/login">Sign In</a>
           </Button>
         </div>
 
@@ -109,12 +106,9 @@ const Navbar = () => {
                 {item.label}
               </a>
             ))}
-            <div className="pt-3 mt-2 border-t-2 border-foreground flex gap-2">
-              <Button variant="outline" size="sm" className="flex-1" asChild>
-                <a href="#join">Sign in</a>
-              </Button>
-              <Button size="sm" className="flex-1" asChild>
-                <a href="#join">Login</a>
+            <div className="pt-3 mt-2 border-t-2 border-foreground">
+              <Button size="sm" className="w-full" asChild>
+                <a href="/login">Sign In</a>
               </Button>
             </div>
           </div>

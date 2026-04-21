@@ -106,6 +106,7 @@ const Login = () => {
 
     const [selectedRole, setSelectedRole] = useState<Role>(null);
     const [isAnimating, setIsAnimating] = useState(false);
+    const [isLoginMode, setIsLoginMode] = useState(false);
 
     // Per-form Google state
     const [googleUser, setGoogleUser] = useState<GoogleUser | null>(null);
@@ -119,6 +120,7 @@ const Login = () => {
     const handleRoleSelect = (role: Role) => {
         setIsAnimating(true);
         setGoogleUser(null);
+        setIsLoginMode(false);
         setTimeout(() => {
             setSelectedRole(role);
             setIsAnimating(false);
@@ -130,9 +132,25 @@ const Login = () => {
         setTimeout(() => {
             setSelectedRole(null);
             setGoogleUser(null);
+            setIsLoginMode(false);
             setIsAnimating(false);
         }, 200);
     };
+
+    const renderModeToggle = () => (
+        <div className="mt-8 text-center text-lg sm:text-xl">
+            <span className="text-foreground/80 font-bold">
+                {isLoginMode ? "Don't have an account? " : "Already have an account? "}
+            </span>
+            <button
+                type="button"
+                onClick={() => setIsLoginMode(!isLoginMode)}
+                className="text-primary font-black hover:underline ml-2"
+            >
+                {isLoginMode ? "Sign up" : "Sign in"}
+            </button>
+        </div>
+    );
 
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault();
@@ -222,187 +240,230 @@ const Login = () => {
     // NGO ADMIN FORM
     // ────────────────────────────────────────────────────────────
     const renderNGOForm = () => (
-        <form onSubmit={handleLogin} className="space-y-5">
-            <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-                <Building2 className="text-blue-500" size={32} />
-                NGO Admin Access
-            </h2>
+        <div className="space-y-5">
+            <form onSubmit={handleLogin} className="space-y-5">
+                <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <Building2 className="text-blue-500" size={32} />
+                    {isLoginMode ? "NGO Admin Sign In" : "NGO Admin Access"}
+                </h2>
 
-            {/* ── Google primary CTA ── */}
-            <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
+                {/* ── Google primary CTA ── */}
+                <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
 
-            <OrSeparator />
+                <OrSeparator label={isLoginMode ? "or sign in with email" : "or continue with manual setup"} />
 
-            {/* ── Identity (auto-filled or manual) ── */}
-            {googleUser ? (
-                <GoogleIdentityPill user={googleUser} onReset={handleResetGoogle} />
-            ) : (
-                <>
-                    <div>
-                        <label className="block text-base font-bold mb-2">Work Email</label>
-                        <input type="email" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm transition-all" placeholder="name@ngo.org" />
-                    </div>
-                    <div>
-                        <label className="block text-base font-bold mb-2">Password</label>
-                        <input type="password" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm transition-all" placeholder="••••••••" />
-                    </div>
-                </>
-            )}
+                {/* ── Identity (auto-filled or manual) ── */}
+                {googleUser ? (
+                    <GoogleIdentityPill user={googleUser} onReset={handleResetGoogle} />
+                ) : (
+                    <>
+                        <div>
+                            <label className="block text-base font-bold mb-2">Work Email</label>
+                            <input type="email" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm transition-all" placeholder="name@ngo.org" />
+                        </div>
+                        <div>
+                            <label className="block text-base font-bold mb-2">Password</label>
+                            <input type="password" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm transition-all" placeholder="••••••••" />
+                        </div>
+                    </>
+                )}
 
-            {/* ── Organization name — always required ── */}
-            <div>
-                <label className="block text-base font-bold mb-2">Organization Name</label>
-                <input type="text" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm transition-all" placeholder="e.g. Red Cross" />
-            </div>
+                {/* ── Additional fields for signup only ── */}
+                {!isLoginMode && (
+                    <>
+                        <div>
+                            <label className="block text-base font-bold mb-2">Organization Name</label>
+                            <input type="text" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm transition-all" placeholder="e.g. Red Cross" />
+                        </div>
 
-            {/* ── Verification checkbox — always shown ── */}
-            <div className="flex items-center gap-3 pt-1">
-                <input type="checkbox" id="verify-role" className="w-6 h-6 rounded border-2 border-foreground text-primary focus:ring-primary cursor-pointer shadow-sm" />
-                <label htmlFor="verify-role" className="text-base font-bold cursor-pointer">I have documentation to verify my NGO status</label>
-            </div>
+                        <div className="flex items-center gap-3 pt-1">
+                            <input type="checkbox" id="verify-role" required className="w-6 h-6 rounded border-2 border-foreground text-primary focus:ring-primary cursor-pointer shadow-sm" />
+                            <label htmlFor="verify-role" className="text-base font-bold cursor-pointer">I have documentation to verify my NGO status</label>
+                        </div>
+                    </>
+                )}
 
-            <button type="submit" className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all mt-4">
-                Access NGO Dashboard Setup
-            </button>
-        </form>
+                <button type="submit" className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all mt-4">
+                    {isLoginMode ? "Sign In" : "Access NGO Dashboard Setup"}
+                </button>
+            </form>
+            {renderModeToggle()}
+        </div>
     );
+
 
     // ────────────────────────────────────────────────────────────
     // VOLUNTEER FORM
     // ────────────────────────────────────────────────────────────
     const renderVolunteerForm = () => (
-        <form onSubmit={handleLogin} className="space-y-5">
-            <h2 className="text-3xl font-bold mb-2 flex items-center gap-3">
-                <Heart className="text-green-500" size={32} />
-                Volunteer Onboarding
-            </h2>
-            <p className="text-base text-foreground/70 font-medium">Complete your profile so the AI matching engine can pair you correctly.</p>
+        <div className="space-y-5">
+            <form onSubmit={handleLogin} className="space-y-5">
+                <h2 className="text-3xl font-bold mb-2 flex items-center gap-3">
+                    <Heart className="text-green-500" size={32} />
+                    {isLoginMode ? "Volunteer Sign In" : "Volunteer Onboarding"}
+                </h2>
+                {!isLoginMode && <p className="text-base text-foreground/70 font-medium">Complete your profile so the AI matching engine can pair you correctly.</p>}
 
-            {/* ── Google primary CTA ── */}
-            <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
+                {/* ── Google primary CTA ── */}
+                <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
 
-            <OrSeparator />
+                <OrSeparator label={isLoginMode ? "or sign in with email" : "or continue with manual setup"} />
 
-            {/* ── Identity (auto-filled or manual) ── */}
-            {googleUser ? (
-                <GoogleIdentityPill user={googleUser} onReset={handleResetGoogle} />
-            ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label className="block text-base font-bold mb-2">Full Name</label>
-                        <input type="text" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="Jane Doe" />
-                    </div>
-                    <div>
-                        <label className="block text-base font-bold mb-2">Email</label>
-                        <input type="email" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="jane@example.com" />
-                    </div>
-                </div>
-            )}
+                {/* ── Identity (auto-filled or manual) ── */}
+                {googleUser ? (
+                    <GoogleIdentityPill user={googleUser} onReset={handleResetGoogle} />
+                ) : (
+                    <>
+                        {!isLoginMode && (
+                            <div className="mb-4">
+                                <label className="block text-base font-bold mb-2">Full Name</label>
+                                <input type="text" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="Jane Doe" />
+                            </div>
+                        )}
+                        <div className="mb-4">
+                            <label className="block text-base font-bold mb-2">Email</label>
+                            <input type="email" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="jane@example.com" />
+                        </div>
+                        {isLoginMode && (
+                            <div className="mb-4">
+                                <label className="block text-base font-bold mb-2">Password</label>
+                                <input type="password" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
+                            </div>
+                        )}
+                    </>
+                )}
 
-            {/* ── Skills — always shown ── */}
-            <div>
-                <label className="block text-base font-bold mb-3">My Skills <span className="text-foreground/50 font-medium">(Select multiple)</span></label>
-                <div className="flex flex-wrap gap-2">
-                    {MOCK_SKILLS.map(skill => (
-                        <button
-                            key={skill}
-                            type="button"
-                            onClick={() => toggleSkill(skill)}
-                            className={cn(
-                                "px-4 py-2 rounded-full text-sm font-black border-2 border-foreground transition-all shadow-pop-sm cursor-pointer hover:bg-accent",
-                                selectedSkills.includes(skill)
-                                    ? "bg-primary text-primary-foreground scale-105"
-                                    : "bg-background text-foreground/80"
-                            )}
-                        >
-                            {selectedSkills.includes(skill) && <CheckCircle2 size={16} className="inline mr-1" />}
-                            {skill}
-                        </button>
-                    ))}
-                </div>
-            </div>
+                {/* ── Skills — always shown ── */}
+                {!isLoginMode && (
+                    <>
+                        <div>
+                            <label className="block text-base font-bold mb-3">My Skills <span className="text-foreground/50 font-medium">(Select multiple)</span></label>
+                            <div className="flex flex-wrap gap-2">
+                                {MOCK_SKILLS.map(skill => (
+                                    <button
+                                        key={skill}
+                                        type="button"
+                                        onClick={() => toggleSkill(skill)}
+                                        className={cn(
+                                            "px-4 py-2 rounded-full text-sm font-black border-2 border-foreground transition-all shadow-pop-sm cursor-pointer hover:bg-accent",
+                                            selectedSkills.includes(skill)
+                                                ? "bg-primary text-primary-foreground scale-105"
+                                                : "bg-background text-foreground/80"
+                                        )}
+                                    >
+                                        {selectedSkills.includes(skill) && <CheckCircle2 size={16} className="inline mr-1" />}
+                                        {skill}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
 
-            {/* ── Location & Availability — always shown ── */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label className="block text-base font-bold mb-2">Location</label>
-                    <div className="relative">
-                        <MapPin className="absolute left-4 top-4 text-foreground/60" size={24} />
-                        <input type="text" readOnly className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm cursor-pointer hover:bg-input/80 transition-colors" placeholder="Select on Map..." title="Mock Google Maps picker" />
-                    </div>
-                </div>
-                <div>
-                    <label className="block text-base font-bold mb-2">Availability</label>
-                    <div className="relative">
-                        <Calendar className="absolute left-4 top-4 text-foreground/60" size={24} />
-                        <input type="text" readOnly className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm cursor-pointer hover:bg-input/80 transition-colors" placeholder="Set timeslots..." title="Mock calendar picker" />
-                    </div>
-                </div>
-            </div>
+                        {/* ── Location & Availability — always shown ── */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-base font-bold mb-2">Location</label>
+                                <div className="relative">
+                                    <MapPin className="absolute left-4 top-4 text-foreground/60" size={24} />
+                                    <input type="text" readOnly className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm cursor-pointer hover:bg-input/80 transition-colors" placeholder="Select on Map..." title="Mock Google Maps picker" />
+                                </div>
+                            </div>
+                            <div>
+                                <label className="block text-base font-bold mb-2">Availability</label>
+                                <div className="relative">
+                                    <Calendar className="absolute left-4 top-4 text-foreground/60" size={24} />
+                                    <input type="text" readOnly className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm cursor-pointer hover:bg-input/80 transition-colors" placeholder="Set timeslots..." title="Mock calendar picker" />
+                                </div>
+                            </div>
+                        </div>
 
-            {/* ── Password — only if not using Google ── */}
-            {!googleUser && (
-                <div>
-                    <label className="block text-base font-bold mb-2">Set a Password for Future Logins</label>
-                    <input type="password" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
-                </div>
-            )}
+                        {/* ── Password — only if not using Google ── */}
+                        {!googleUser && (
+                            <div>
+                                <label className="block text-base font-bold mb-2">Set a Password for Future Logins</label>
+                                <input type="password" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
+                            </div>
+                        )}
+                    </>
+                )}
 
-            <button type="submit" className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all mt-2">
-                Complete AI Onboarding Settings
-            </button>
-        </form>
+                <button type="submit" className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all mt-2">
+                    {isLoginMode ? "Sign In" : "Complete AI Onboarding Settings"}
+                </button>
+            </form>
+            {renderModeToggle()}
+        </div>
     );
 
     // ────────────────────────────────────────────────────────────
     // COMMUNITY MEMBER FORM
     // ────────────────────────────────────────────────────────────
     const renderCommunityForm = () => (
-        <form onSubmit={handleLogin} className="space-y-5">
-            <h2 className="text-3xl font-bold mb-2 flex items-center gap-3">
-                <Users className="text-yellow-500" size={32} />
-                Community Member
-            </h2>
-            <p className="text-base text-foreground/70 mb-2 font-medium">Need to request help or report an incident? Sign in to track your reports or continue as a guest.</p>
+        <div className="space-y-5">
+            <form onSubmit={handleLogin} className="space-y-5">
+                <h2 className="text-3xl font-bold mb-2 flex items-center gap-3">
+                    <Users className="text-yellow-500" size={32} />
+                    {isLoginMode ? "Community Sign In" : "Community Member"}
+                </h2>
+                {!isLoginMode && <p className="text-base text-foreground/70 mb-2 font-medium">Need to request help or report an incident? Join to track your reports or continue as a guest.</p>}
 
-            {/* ── Google primary CTA ── */}
-            <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
+                {/* ── Google primary CTA ── */}
+                <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
 
-            {/* ── Auto-filled identity or manual email ── */}
-            {googleUser ? (
-                <>
-                    <div className="pt-1">
-                        <GoogleIdentityPill user={googleUser} onReset={handleResetGoogle} />
-                    </div>
-                    <button type="submit" className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all">
-                        Sign In &amp; Track Reports
-                    </button>
-                </>
-            ) : (
-                <>
-                    <OrSeparator />
-
-                    <div>
-                        <label className="block text-base font-bold mb-2">Email <span className="text-foreground/50 font-medium">(Optional — for tracking)</span></label>
-                        <input type="email" className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="name@example.com" />
-                    </div>
-
-                    <div className="flex flex-col gap-4 pt-2">
+                {/* ── Auto-filled identity or manual email ── */}
+                {googleUser ? (
+                    <>
+                        <div className="pt-1">
+                            <GoogleIdentityPill user={googleUser} onReset={handleResetGoogle} />
+                        </div>
                         <button type="submit" className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all">
                             Sign In &amp; Track Reports
                         </button>
-                        <div className="relative flex py-1 items-center">
-                            <div className="flex-grow border-t-2 border-foreground" />
-                            <span className="flex-shrink-0 mx-4 text-foreground font-black text-sm uppercase px-2 py-1 bg-background border-2 border-foreground rounded-md shadow-pop-sm">Or</span>
-                            <div className="flex-grow border-t-2 border-foreground" />
+                    </>
+                ) : (
+                    <>
+                        <OrSeparator label={isLoginMode ? "or sign in with email" : "or continue with manual setup"} />
+
+                        <div>
+                            <label className="block text-base font-bold mb-2">Email {(!isLoginMode && <span className="text-foreground/50 font-medium">(Optional — for tracking)</span>)}</label>
+                            <input type="email" required={isLoginMode} className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="name@example.com" />
                         </div>
-                        <button type="button" onClick={handleLogin} className="w-full bg-accent text-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all">
-                            Continue as Guest to Report
-                        </button>
-                    </div>
-                </>
-            )}
-        </form>
+
+                        {isLoginMode && (
+                            <div>
+                                <label className="block text-base font-bold mb-2">Password</label>
+                                <input type="password" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
+                            </div>
+                        )}
+                        
+                        {!isLoginMode && (
+                            <div>
+                                <label className="block text-base font-bold mb-2">Set a Password <span className="text-foreground/50 font-medium">(Optional)</span></label>
+                                <input type="password" className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
+                            </div>
+                        )}
+
+                        <div className="flex flex-col gap-4 pt-2">
+                            <button type="submit" className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all">
+                                {isLoginMode ? "Sign In" : "Sign Up & Track Reports"}
+                            </button>
+                            {!isLoginMode && (
+                                <>
+                                    <div className="relative flex py-1 items-center">
+                                        <div className="flex-grow border-t-2 border-foreground" />
+                                        <span className="flex-shrink-0 mx-4 text-foreground font-black text-sm uppercase px-2 py-1 bg-background border-2 border-foreground rounded-md shadow-pop-sm">Or</span>
+                                        <div className="flex-grow border-t-2 border-foreground" />
+                                    </div>
+                                    <button type="button" onClick={handleLogin} className="w-full bg-accent text-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all">
+                                        Continue as Guest to Report
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                    </>
+                )}
+            </form>
+            {renderModeToggle()}
+        </div>
     );
 
     // ────────────────────────────────────────────────────────────

@@ -89,14 +89,9 @@ const Navbar = () => {
                 {/* Auth buttons */}
                 <div className="hidden lg:flex items-center gap-3 shrink-0">
                     {!isLoggedIn ? (
-                        <>
-                            <Button variant="outline" className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
-                                <Link to="/login">Sign in</Link>
-                            </Button>
                             <Button className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
-                                <Link to="/login">Login</Link>
+                                <Link to="/login">Sign In</Link>
                             </Button>
-                        </>
                     ) : (
                         <>
                             <button className="flex items-center justify-center p-2.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background text-foreground hover:bg-accent transition-colors">
@@ -143,14 +138,9 @@ const Navbar = () => {
                         ))}
                         <div className="pt-3 mt-2 border-t-2 border-foreground flex flex-col gap-3">
                             {!isLoggedIn ? (
-                                <>
-                                    <Button variant="outline" className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
-                                        <Link to="/login" onClick={() => setIsOpen(false)}>Sign in</Link>
-                                    </Button>
                                     <Button className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
-                                        <Link to="/login" onClick={() => setIsOpen(false)}>Login</Link>
+                                        <Link to="/login" onClick={() => setIsOpen(false)}>Sign In</Link>
                                     </Button>
-                                </>
                             ) : (
                                 <Button className="w-full justify-center px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" onClick={() => { handleLogout(); setIsOpen(false); }}>
                                     <LogOut size={18} className="mr-2" />
