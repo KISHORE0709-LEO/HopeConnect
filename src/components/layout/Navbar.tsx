@@ -46,14 +46,16 @@ const Navbar = () => {
 
     return (
         <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-            <div className="container-tight flex items-center justify-between h-16 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
+            <div className="container-tight flex items-center justify-between h-20 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
                 {/* Logo */}
                 <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center gap-3 shrink-0">
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-base font-black">
-                        HC
-                    </span>
-                    <span className="text-lg font-extrabold tracking-tight text-foreground hidden sm:inline">
-                        HopeConnect
+                    <img
+                        src="/favicon.ico"
+                        alt="HopeConnect Logo"
+                        className="h-14 w-auto object-contain transition-all"
+                    />
+                    <span className="text-2xl font-extrabold tracking-tight flex items-center">
+                        <span className="text-[#60a5fa]">HopeConnect</span>
                     </span>
                 </Link>
 
