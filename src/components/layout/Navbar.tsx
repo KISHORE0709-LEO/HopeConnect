@@ -52,9 +52,9 @@ const Navbar = () => {
                     <img
                         src="/logo.png"
                         alt="HopeConnect Logo"
-                        className="h-14 w-14 object-contain rounded-full border-2 border-foreground shadow-pop-sm bg-primary"
+                        className="h-14 w-14 object-contain mix-blend-multiply"
                     />
-                    <span className="text-2xl font-black tracking-tight text-foreground hidden sm:inline">
+                    <span className="text-2xl font-black tracking-tight text-primary hidden sm:inline drop-shadow-sm">
                         HopeConnect
                     </span>
                 </Link>
