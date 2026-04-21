@@ -1,7 +1,33 @@
+import { Link } from "react-router-dom";
+
 const cols = [
-  { title: "Product", links: ["How it works", "Impact", "For NGOs", "For volunteers"] },
-  { title: "About", links: ["Mission", "Team", "Partners", "Contact"] },
-  { title: "Legal", links: ["Privacy", "Terms", "Data ethics", "Security"] },
+  {
+    title: "Product",
+    links: [
+      { name: "How it works", path: "/how-it-works" },
+      { name: "Impact", path: "/impact" },
+      { name: "For NGOs", path: "/login" },
+      { name: "For volunteers", path: "/login" },
+    ],
+  },
+  {
+    title: "About",
+    links: [
+      { name: "Mission", path: "/about#mission" },
+      { name: "Team", path: "/about#team" },
+      { name: "Partners", path: "/about#partners" },
+      { name: "Contact", path: "/about#contact" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { name: "Privacy", path: "/legal#privacy" },
+      { name: "Terms", path: "/legal#terms" },
+      { name: "Data ethics", path: "/legal#data-ethics" },
+      { name: "Security", path: "/legal#security" },
+    ],
+  },
 ];
 
 const Footer = () => {
@@ -14,7 +40,7 @@ const Footer = () => {
 
           <div className="relative grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-16">
             <div className="col-span-2">
-              <a href="#home" className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
+              <Link to="/" className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
                 <img
                     src="/favicon.ico"
                     alt="HopeConnect Logo"
@@ -23,7 +49,7 @@ const Footer = () => {
                 <span className="text-2xl font-black tracking-tight text-primary-foreground">
                   HopeConnect
                 </span>
-              </a>
+              </Link>
               <p className="mt-8 text-lg text-primary-foreground max-w-sm leading-relaxed font-semibold">
                 AI-powered coordination engine turning community data into{" "}
                 <strong className="text-primary-foreground font-black">real-time social impact</strong>.
@@ -35,13 +61,13 @@ const Footer = () => {
                 <h4 className="text-lg font-black text-primary-foreground tracking-tight uppercase">{c.title}</h4>
                 <ul className="mt-6 space-y-4">
                   {c.links.map((l) => (
-                    <li key={l}>
-                      <a
-                        href="#"
+                    <li key={l.name}>
+                      <Link
+                        to={l.path}
                         className="text-base font-bold text-primary-foreground hover:opacity-70 transition-opacity"
                       >
-                        {l}
-                      </a>
+                        {l.name}
+                      </Link>
                     </li>
                   ))}
                 </ul>

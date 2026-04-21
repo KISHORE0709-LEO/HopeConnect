@@ -13,6 +13,7 @@ import HowItWorks from "./pages/public/HowItWorks.tsx";
 import Impact from "./pages/public/Impact.tsx";
 import JoinUs from "./pages/public/JoinUs.tsx";
 import About from "./pages/public/About.tsx";
+import Legal from "./pages/public/Legal.tsx";
 import Login from "./pages/auth/Login.tsx";
 
 // Protected Dashboard pages
@@ -40,6 +41,7 @@ const App = () => (
               <Route path="/impact" element={<Impact />} />
               <Route path="/join-us" element={<JoinUs />} />
               <Route path="/about" element={<About />} />
+              <Route path="/legal" element={<Legal />} />
               <Route path="/login" element={<Login />} />
 
               {/* Protected Routes */}
