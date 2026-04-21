@@ -1,193 +1,226 @@
 import React from "react";
-import { Radar, ShieldCheck, Shuffle, Rocket, TrendingUp } from "lucide-react";
+import { AlertCircle, Database, ShieldCheck, ClipboardList, Users, Activity, MessageCircle, TrendingUp, Rocket, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const steps = [
     {
         num: "01",
-        icon: Radar,
-        title: "Detect & Understand",
-        desc: "AI continuously scans incoming reports from communities, field workers, and NGOs to identify real-time needs before they escalate.",
+        icon: AlertCircle,
+        title: "A Problem is Reported",
+        desc: "Someone in the community notices an issue — lack of water, food shortage, or medical need — and reports it using a simple form with a photo and location.",
         accent: "bg-primary",
-        side: "left",
     },
     {
         num: "02",
-        icon: ShieldCheck,
-        title: "Verify & Prioritize",
-        desc: "Gemini cross-validates signals with NGO reviewers to filter noise, confirm authenticity, and rank needs by urgency and impact.",
+        icon: Database,
+        title: "All Data Comes Together",
+        desc: "The system gathers this report along with existing NGO data (from surveys, documents, or field inputs) and organizes everything into one clear view.",
         accent: "bg-secondary",
-        side: "right",
     },
     {
         num: "03",
-        icon: Shuffle,
-        title: "Match & Allocate",
-        desc: "Volunteers are matched to tasks by skill, availability, and proximity — optimal allocation with zero wasted capacity.",
-        accent: "bg-primary",
-        side: "left",
+        icon: ShieldCheck,
+        title: "The Situation is Reviewed",
+        desc: "NGOs verify the issue and understand how serious it is — how many people are affected and how urgent the situation is.",
+        accent: "bg-accent",
     },
     {
         num: "04",
-        icon: Rocket,
-        title: "Dispatch & Act",
-        desc: "Coordinated dispatch sends verified resources to the field in real time, with live task tracking across all NGO dashboards.",
-        accent: "bg-secondary",
-        side: "right",
+        icon: ClipboardList,
+        title: "Help is Planned",
+        desc: "Based on the need, tasks are created — like distributing food, arranging medical camps, or providing essential supplies.",
+        accent: "bg-primary",
     },
     {
         num: "05",
-        icon: TrendingUp,
-        title: "Impact & Learn",
-        desc: "Outcomes are measured, fed back into the model via BigQuery, and used to continuously improve every future response.",
+        icon: Users,
+        title: "Right People are Notified",
+        desc: "Volunteers nearby are instantly matched based on their skills and availability, and they receive task notifications.",
+        accent: "bg-secondary",
+    },
+    {
+        num: "06",
+        icon: Activity,
+        title: "Action Happens",
+        desc: "Volunteers step in, complete the task on ground, and update progress with real-time information and photos.",
+        accent: "bg-accent",
+    },
+    {
+        num: "07",
+        icon: MessageCircle,
+        title: "Everyone Stays Informed",
+        desc: "The community gets updates at every stage — from “issue received” to “help delivered”.",
         accent: "bg-primary",
-        side: "left",
+    },
+    {
+        num: "08",
+        icon: TrendingUp,
+        title: "We Learn & Improve",
+        desc: "Every action helps the system improve — making future responses faster, smarter, and more effective.",
+        accent: "bg-secondary",
     },
 ];
 
-// ── SVG S-curve connector between steps ──────────────────────────────
-// Each curve connects the dot of step N to the dot of step N+1.
-// Direction alternates: right→left, left→right, etc.
-const Connector = ({ fromSide }: { fromSide: "left" | "right" }) => {
+const DesktopConnector = ({ fromSide }: { fromSide: "left" | "right" }) => {
     const isLeft = fromSide === "left";
-    // viewBox: 320 wide, 96 tall
-    // Dot positions: left=64, right=256, y0=0, y1=96
-    const x0 = isLeft ? 64 : 256;
-    const x1 = isLeft ? 256 : 64;
-
-    // Bezier: both control points pushed outward horizontally
-    const cx0 = isLeft ? 220 : 100;
-    const cx1 = isLeft ? 100 : 220;
 
     return (
-        <div className="w-full max-w-xs mx-auto my-0" style={{ height: 88 }}>
+        <div className="hidden md:block w-full h-28 lg:h-36 relative z-10 pointer-events-none">
             <svg
-                viewBox="0 0 320 96"
                 width="100%"
                 height="100%"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 100 100"
                 preserveAspectRatio="none"
+                className="overflow-visible"
             >
-                {/* Thick background stroke for the "tube" feel */}
                 <path
-                    d={`M ${x0} 0 C ${cx0} 0, ${cx1} 96, ${x1} 96`}
-                    stroke="hsl(0 0% 8% / 0.10)"
-                    strokeWidth="28"
+                    d={isLeft
+                        ? "M 25,0 L 25,15 C 25,60 75,40 75,85 L 75,100"
+                        : "M 75,0 L 75,15 C 75,60 25,40 25,85 L 25,100"}
+                    fill="none"
+                    stroke="hsl(var(--primary))"
+                    strokeWidth="4"
+                    strokeDasharray="8 8"
                     strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    className="opacity-90 drop-shadow-sm"
                 />
-                {/* Foreground animated stroke */}
-                <path
-                    d={`M ${x0} 0 C ${cx0} 0, ${cx1} 96, ${x1} 96`}
-                    stroke="hsl(205 85% 68%)"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    strokeDasharray="6 6"
-                />
-                {/* Arrow head at end */}
-                {isLeft ? (
-                    <polygon
-                        points={`${x1 - 10},86 ${x1},96 ${x1 + 10},86`}
-                        fill="hsl(205 85% 68%)"
-                    />
-                ) : (
-                    <polygon
-                        points={`${x1 - 10},86 ${x1},96 ${x1 + 10},86`}
-                        fill="hsl(205 85% 68%)"
-                    />
-                )}
             </svg>
+            <div
+                className="absolute text-primary translate-x-[-50%] bottom-[-10px]"
+                style={{ left: isLeft ? "75%" : "25%" }}
+            >
+                <ChevronDown size={32} strokeWidth={3.5} className="opacity-100" />
+            </div>
         </div>
     );
 };
 
+const MobileConnector = ({ fromSide }: { fromSide: "left" | "right" }) => {
+    const isLeft = fromSide === "left";
+
+    return (
+        <div className="block md:hidden w-full h-16 relative z-10 pointer-events-none">
+            <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="overflow-visible"
+            >
+                <path
+                    d={isLeft
+                        ? "M 50,0 C 40,40 60,60 50,100"
+                        : "M 50,0 C 60,40 40,60 50,100"}
+                    fill="none"
+                    stroke="hsl(var(--primary))"
+                    strokeWidth="3.5"
+                    strokeDasharray="6 8"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    className="opacity-90 drop-shadow-sm"
+                />
+            </svg>
+            <div className="absolute text-primary bottom-[-12px] left-[50%] -translate-x-1/2">
+                <ChevronDown size={28} strokeWidth={3.5} className="opacity-100" />
+            </div>
+        </div>
+    );
+};
+
+const StepCard = ({ step, Icon }: { step: any; Icon: any }) => (
+    <article className="group w-full max-w-sm md:max-w-none mx-auto bg-card border-2 border-foreground rounded-[2rem] p-6 lg:p-8 shadow-[4px_4px_0_0_hsl(0,0%,8%)] hover:shadow-[6px_6px_0_0_hsl(0,0%,8%)] hover:-translate-y-2 transition-all duration-300 relative overflow-hidden z-20 block">
+        {/* Subtle background decoration */}
+        <div className={cn(
+            "absolute -z-10 w-64 h-64 rounded-full blur-3xl opacity-20 group-hover:opacity-45 transition-opacity duration-500 pointer-events-none",
+            step.accent,
+            "-top-20 -right-20"
+        )} />
+
+        <div className="flex flex-col items-start gap-6">
+            <div className="flex w-full items-start justify-between">
+                <div className={cn(
+                    "grid place-items-center rounded-2xl border-2 border-foreground shadow-[3px_3px_0_0_hsl(0,0%,8%)] group-hover:shadow-[5px_5px_0_0_hsl(0,0%,8%)] shrink-0 w-16 h-16 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6",
+                    step.accent,
+                    step.accent === 'bg-foreground' ? 'text-background' : 'text-foreground'
+                )}>
+                    <Icon size={28} strokeWidth={2.25} />
+                </div>
+                <div className="flex items-center justify-center w-12 h-12 bg-foreground text-background font-black text-xl rounded-[1rem] shadow-pop-sm group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                    {step.num}
+                </div>
+            </div>
+
+            <div className="mt-2 text-left">
+                <h3 className="text-2xl sm:text-[1.75rem] leading-tight font-black text-foreground tracking-tight mb-3">
+                    {step.title}
+                </h3>
+                <p className="text-[15px] sm:text-[1.05rem] text-muted-foreground leading-relaxed font-medium">
+                    {step.desc}
+                </p>
+            </div>
+        </div>
+    </article>
+);
+
+
 const HowItWorks = () => {
     return (
-        <div className="min-h-screen bg-background pb-24">
-            <div className="container-tight mx-auto pt-10 pb-6">
+        <div className="min-h-screen bg-background pb-24 overflow-hidden">
+            <div className="container-tight mx-auto pt-16 pb-6 mt-16 md:mt-24">
 
                 {/* ── Section header ─────────────────────────────────── */}
-                <div className="text-center mb-4">
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-foreground">
-                        Five steps,{" "}
-                        <span className="bg-primary text-primary-foreground px-3 rounded-2xl border-2 border-foreground shadow-pop inline-block">
-                            one mission
+                <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
+                    <h1 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-tight text-foreground max-w-4xl text-balance">
+                        Eight steps,{" "}
+                        <span className="bg-primary text-primary-foreground px-4 py-2 rounded-2xl border-2 border-foreground shadow-pop inline-block -rotate-1 hover:rotate-3 transition-transform duration-300">
+                            one roadmap
                         </span>
                         .
                     </h1>
-                    <p className="mt-5 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground font-medium leading-relaxed">
-                        HopeConnect transforms scattered community needs into coordinated action using AI —
-                        from the first signal to measurable real-world impact.
+                    <p className="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground font-medium leading-relaxed">
+                        From reporting a problem to solving it on the ground — everything happens in one connected system. Real impact, delivered intelligently.
                     </p>
                 </div>
 
-                {/* ── S-shaped flow ───────────────────────────────────── */}
-                <div className="relative mt-14 max-w-4xl mx-auto">
+                {/* ── Visual Roadmap ───────────────────────────────────── */}
+                <div className="w-full max-w-5xl mx-auto flex flex-col px-4 md:px-0">
                     {steps.map((step, i) => {
-                        const Icon = step.icon;
-                        const isLeft = step.side === "left";
+                        const isLeft = i % 2 === 0;
                         const isLast = i === steps.length - 1;
 
                         return (
-                            <div key={step.num}>
-                                {/* Step row */}
+                            <React.Fragment key={step.num}>
+                                {/* Card Container */}
                                 <div className={cn(
-                                    "flex items-center gap-6 md:gap-10",
-                                    isLeft ? "flex-row" : "flex-row-reverse"
+                                    "w-full md:w-1/2 px-2 sm:px-4 lg:px-8 relative z-20",
+                                    isLeft ? "md:mr-auto" : "md:ml-auto"
                                 )}>
-                                    {/* Card */}
-                                    <div className="flex-1">
-                                        <article className={cn(
-                                            "group bg-card border-2 border-foreground rounded-2xl p-7 shadow-pop hover:shadow-pop-lg hover:-translate-y-1 transition-all duration-200",
-                                            !isLeft && "text-right"
-                                        )}>
-                                            <div className={cn(
-                                                "flex items-center gap-3 mb-4",
-                                                !isLeft && "flex-row-reverse"
-                                            )}>
-                                                <div className={cn(
-                                                    "grid place-items-center rounded-xl border-2 border-foreground shadow-pop-sm shrink-0",
-                                                    step.accent
-                                                )} style={{ width: 48, height: 48 }}>
-                                                    <Icon className="text-foreground" size={22} strokeWidth={2.25} />
-                                                </div>
-                                                <span className="text-xs font-black text-foreground/40 tracking-widest">{step.num}</span>
-                                            </div>
-                                            <h3 className="text-xl font-extrabold text-foreground tracking-tight">{step.title}</h3>
-                                            <p className="mt-2 text-sm text-muted-foreground leading-relaxed font-medium">{step.desc}</p>
-                                        </article>
-                                    </div>
-
-                                    {/* Centre dot + number badge */}
-                                    <div className="shrink-0 flex flex-col items-center gap-2 z-10">
-                                        <div className="h-12 w-12 rounded-full bg-foreground text-background border-2 border-foreground shadow-pop grid place-items-center">
-                                            <span className="text-sm font-black">{step.num}</span>
-                                        </div>
-                                    </div>
-
-                                    {/* Spacer to balance the other side */}
-                                    <div className="flex-1 hidden md:block" />
+                                    <StepCard step={step} Icon={step.icon} />
                                 </div>
 
-                                {/* Connector to next step */}
+                                {/* Connectors */}
                                 {!isLast && (
-                                    <Connector fromSide={step.side} />
+                                    <>
+                                        <DesktopConnector fromSide={isLeft ? "left" : "right"} />
+                                        <MobileConnector fromSide={isLeft ? "left" : "right"} />
+                                    </>
                                 )}
-                            </div>
+                            </React.Fragment>
                         );
                     })}
                 </div>
 
                 {/* ── CTA ────────────────────────────────────────────── */}
-                <div className="mt-16 text-center">
-                    <p className="text-base text-muted-foreground font-medium mb-4">
-                        Ready to put the engine to work?
+                <div className="mt-24 md:mt-32 text-center pb-12">
+                    <p className="text-lg text-muted-foreground font-semibold mb-6">
+                        Ready to be part of the change?
                     </p>
                     <a
                         href="/login"
-                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground text-lg font-black px-8 py-4 rounded-2xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all"
+                        className="group inline-flex items-center gap-3 bg-foreground text-background text-lg font-black px-10 py-5 rounded-2xl border-2 border-foreground shadow-pop hover:shadow-pop-lg hover:-translate-y-1 active:translate-y-0 transition-all"
                     >
-                        Get Started <Rocket size={18} />
+                        Get Started <Rocket size={20} className="group-hover:rotate-12 group-hover:scale-110 transition-transform" />
                     </a>
                 </div>
 
