@@ -80,23 +80,25 @@ const Navbar = () => {
 
     return (
         <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-            <div className="container-tight flex items-center justify-between h-20 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
-                {/* Logo */}
-                <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
-                    <img
-                        src="/favicon.ico"
-                        alt="HopeConnect Logo"
-                        className="h-14 w-auto object-contain transition-all"
-                    />
-                    <span className="text-2xl font-black tracking-tight flex items-center text-foreground">
-                        HopeConnect
-                    </span>
-                </Link>
+            <div className="container-tight flex items-center h-20 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
+                {/* Logo Section - Anchor Left */}
+                <div className="flex-1 flex items-center justify-start">
+                    <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
+                        <img
+                            src="/favicon.ico"
+                            alt="HopeConnect Logo"
+                            className="h-14 w-auto object-contain transition-all"
+                        />
+                        <span className="text-2xl font-black tracking-tight flex items-center text-foreground">
+                            HopeConnect
+                        </span>
+                    </Link>
+                </div>
 
-                {/* Capsule nav */}
+                {/* Center Section - Navigation Capsule */}
                 <nav
                     className={cn(
-                        "hidden lg:flex items-center gap-1 rounded-full border-2 border-foreground bg-background/90 backdrop-blur px-2 py-1.5 transition-all duration-300 overflow-x-auto no-scrollbar max-w-[60%]",
+                        "hidden lg:flex items-center gap-2 rounded-full border-2 border-foreground bg-background/90 backdrop-blur px-4 py-1.5 transition-all duration-300 overflow-x-auto no-scrollbar",
                         scrolled ? "shadow-pop" : "shadow-pop-sm",
                     )}
                 >
@@ -107,7 +109,7 @@ const Navbar = () => {
                                 to={link.path}
                                 end={link.path === "/"}
                                 className={({ isActive }) => cn(
-                                    "px-4 py-2 text-sm font-semibold rounded-full transition-all duration-200 flex items-center whitespace-nowrap",
+                                    "px-6 py-2 text-sm font-bold rounded-full transition-all duration-200 flex items-center whitespace-nowrap",
                                     isActive
                                         ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground"
                                         : "text-foreground hover:bg-accent",
@@ -122,7 +124,7 @@ const Navbar = () => {
                         <NavLink
                             to="/dashboard/notifications"
                             className={({ isActive }) => cn(
-                                "px-3 py-2 text-sm font-semibold rounded-full transition-all duration-200 flex items-center whitespace-nowrap",
+                                "px-4 py-2 text-sm font-bold rounded-full transition-all duration-200 flex items-center whitespace-nowrap",
                                 isActive
                                     ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground"
                                     : "text-foreground hover:bg-accent",
@@ -133,38 +135,40 @@ const Navbar = () => {
                     )}
                 </nav>
 
-                {/* Auth buttons */}
-                <div className="hidden lg:flex items-center gap-3 shrink-0">
-                    {!isLoggedIn ? (
-                        <Button className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
-                            <Link to="/login">Sign in</Link>
-                        </Button>
-                    ) : (
-                        <>
-                            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background">
-                                <div className="h-8 w-8 rounded-full border-2 border-foreground overflow-hidden">
-                                    <img src={currentUser?.avatarUrl} alt={currentUser?.name} className="h-full w-full object-cover" />
-                                </div>
-                                <span className="text-sm font-bold text-foreground truncate max-w-[100px]">{currentUser?.name.split(' ')[0]}</span>
-                            </div>
-                            <Button variant="default" className="px-5 h-11 text-base border-2 border-foreground shadow-pop-sm font-bold" onClick={handleLogout}>
-                                <LogOut size={18} className="mr-2" />
-                                Logout
+                {/* Auth Section - Anchor Right */}
+                <div className="flex-1 flex items-center justify-end">
+                    <div className="hidden lg:flex items-center gap-3">
+                        {!isLoggedIn ? (
+                            <Button className="px-5 text-base border-2 border-foreground shadow-pop-sm font-bold" asChild>
+                                <Link to="/login">Sign in</Link>
                             </Button>
-                        </>
-                    )}
-                </div>
+                        ) : (
+                            <>
+                                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background">
+                                    <div className="h-8 w-8 rounded-full border-2 border-foreground overflow-hidden">
+                                        <img src={currentUser?.avatarUrl} alt={currentUser?.name} className="h-full w-full object-cover" />
+                                    </div>
+                                    <span className="text-sm font-bold text-foreground truncate max-w-[100px]">{currentUser?.name.split(' ')[0]}</span>
+                                </div>
+                                <Button variant="default" className="px-5 h-11 text-base border-2 border-foreground shadow-pop-sm font-bold" onClick={handleLogout}>
+                                    <LogOut size={18} className="mr-2" />
+                                    Logout
+                                </Button>
+                            </>
+                        )}
+                    </div>
 
-                {/* Mobile toggle */}
-                <button
-                    type="button"
-                    className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-background border-2 border-foreground shadow-pop-sm text-foreground hover:bg-accent transition-colors"
-                    aria-label="Toggle menu"
-                    aria-expanded={isOpen}
-                    onClick={toggleMenu}
-                >
-                    {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-                </button>
+                    {/* Mobile toggle */}
+                    <button
+                        type="button"
+                        className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-background border-2 border-foreground shadow-pop-sm text-foreground hover:bg-accent transition-colors"
+                        aria-label="Toggle menu"
+                        aria-expanded={isOpen}
+                        onClick={toggleMenu}
+                    >
+                        {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+                    </button>
+                </div>
             </div>
 
             {/* Mobile Menu */}
