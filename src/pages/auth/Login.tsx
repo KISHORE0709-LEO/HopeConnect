@@ -167,13 +167,15 @@ const Login = () => {
     const renderRoleSelection = () => (
         <div className={cn("transition-all duration-200", isAnimating ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0")}>
             <div className="text-center mb-10">
-                <div className="flex flex-col items-center justify-center mb-8 gap-4">
+                <div className="flex items-center justify-center mb-10 gap-6">
                     <img
-                        src="/logo.png"
+                        src="/favicon.ico"
                         alt="HopeConnect Logo"
-                        className="h-28 w-28 object-contain mix-blend-multiply"
+                        className="h-28 w-auto object-contain"
                     />
-                    <div className="text-3xl font-black tracking-tighter text-primary">HopeConnect</div>
+                    <div className="text-6xl font-black tracking-normal flex items-center text-[#60a5fa]">
+                        HopeConnect
+                    </div>
                 </div>
                 <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4 text-foreground">Join HopeConnect</h1>
                 <p className="text-lg sm:text-xl text-foreground/80 max-w-2xl mx-auto">Select your role to access the AI-powered coordination hub.</p>

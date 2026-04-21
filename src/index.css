@@ -11,18 +11,23 @@
 @layer base {
   :root {
     /* Surfaces — warm sunny cream */
-    --background: 48 95% 92%;            /* soft yellow cream */
-    --foreground: 0 0% 8%;               /* near-black */
+    --background: 48 95% 92%;
+    /* soft yellow cream */
+    --foreground: 0 0% 8%;
+    /* near-black */
 
-    --card: 48 100% 97%;                 /* lighter yellow card */
+    --card: 48 100% 97%;
+    /* lighter yellow card */
     --card-foreground: 0 0% 8%;
 
     --popover: 48 100% 97%;
     --popover-foreground: 0 0% 8%;
 
     /* Brand — soft elegant light blue */
-    --primary: 205 85% 68%;              /* light sky blue */
-    --primary-foreground: 215 60% 15%;   /* deep navy text on blue */
+    --primary: 205 85% 68%;
+    /* light sky blue */
+    --primary-foreground: 215 60% 15%;
+    /* deep navy text on blue */
     --primary-hover: 205 85% 60%;
     --primary-glow: 200 95% 80%;
 
@@ -30,16 +35,19 @@
     --secondary: 45 100% 60%;
     --secondary-foreground: 0 0% 8%;
 
-    --muted: 45 90% 85%;                 /* warmer yellow muted band */
+    --muted: 45 90% 85%;
+    /* warmer yellow muted band */
     --muted-foreground: 0 0% 25%;
 
-    --accent: 45 100% 88%;               /* soft yellow accent */
+    --accent: 45 100% 88%;
+    /* soft yellow accent */
     --accent-foreground: 40 90% 25%;
 
     --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 8%;                   /* black border for lifted look */
+    --border: 0 0% 8%;
+    /* black border for lifted look */
     --input: 0 0% 85%;
     --ring: 205 85% 68%;
 
@@ -99,14 +107,14 @@
 
   body {
     @apply bg-background text-foreground;
-    background: linear-gradient(135deg, hsl(205 85% 95%), hsl(48 95% 94%));
-    background-attachment: fixed;
-    min-height: 100vh;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-weight: 700;
     letter-spacing: -0.025em;
   }
@@ -121,38 +129,81 @@
   .shadow-pop {
     box-shadow: var(--shadow-pop);
   }
+
   .shadow-pop-sm {
     box-shadow: var(--shadow-pop-sm);
   }
+
   .shadow-pop-lg {
     box-shadow: var(--shadow-pop-lg);
   }
+
   .shadow-soft {
     box-shadow: var(--shadow-soft);
   }
 
   /* Floating + blob animations for hero */
   @keyframes float-slow {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-18px) rotate(3deg); }
-  }
-  @keyframes float-slower {
-    0%, 100% { transform: translateY(0) translateX(0); }
-    50% { transform: translateY(14px) translateX(10px); }
-  }
-  @keyframes pulse-ring {
-    0% { transform: scale(0.9); opacity: 0.6; }
-    100% { transform: scale(1.6); opacity: 0; }
-  }
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+      transform: translateY(-18px) rotate(3deg);
+    }
   }
 
-  .animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
-  .animate-float-slower { animation: float-slower 9s ease-in-out infinite; }
-  .animate-pulse-ring { animation: pulse-ring 2.4s cubic-bezier(0.4,0,0.2,1) infinite; }
-  .animate-marquee { animation: marquee 30s linear infinite; }
+  @keyframes float-slower {
+
+    0%,
+    100% {
+      transform: translateY(0) translateX(0);
+    }
+
+    50% {
+      transform: translateY(14px) translateX(10px);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.6;
+    }
+
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+
+  .animate-float-slower {
+    animation: float-slower 9s ease-in-out infinite;
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
 
   .text-stroke-black {
     -webkit-text-stroke: 1px hsl(0 0% 8%);

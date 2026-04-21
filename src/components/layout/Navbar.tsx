@@ -50,12 +50,12 @@ const Navbar = () => {
                 {/* Logo */}
                 <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center gap-3 shrink-0">
                     <img
-                        src="/logo.png"
+                        src="/favicon.ico"
                         alt="HopeConnect Logo"
-                        className="h-14 w-14 object-contain mix-blend-multiply"
+                        className="h-14 w-auto object-contain transition-all"
                     />
-                    <span className="text-2xl font-black tracking-tight text-primary hidden sm:inline drop-shadow-sm">
-                        HopeConnect
+                    <span className="text-2xl font-extrabold tracking-tight flex items-center">
+                        <span className="text-[#60a5fa]">HopeConnect</span>
                     </span>
                 </Link>
 
