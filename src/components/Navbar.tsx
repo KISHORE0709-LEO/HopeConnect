@@ -39,11 +39,13 @@ const Navbar = () => {
     <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
       <div className="container-tight flex items-center justify-between h-16 gap-4">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2.5 shrink-0">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm text-sm font-black">
-            H
-          </span>
-          <span className="text-base font-extrabold tracking-tight text-foreground hidden sm:inline">
+        <a href="#home" className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
+          <img
+              src="/favicon.ico"
+              alt="HopeConnect Logo"
+              className="h-10 sm:h-12 w-auto object-contain transition-all"
+          />
+          <span className="text-xl font-black tracking-tight text-foreground hidden sm:flex items-center">
             HopeConnect
           </span>
         </a>

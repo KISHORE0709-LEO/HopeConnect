@@ -14,11 +14,13 @@ const Footer = () => {
 
           <div className="relative grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-16">
             <div className="col-span-2">
-              <a href="#home" className="flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-background text-foreground border-2 border-foreground shadow-pop-sm text-lg font-black">
-                  H
-                </span>
-                <span className="text-xl font-black tracking-tight text-primary-foreground">
+              <a href="#home" className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
+                <img
+                    src="/favicon.ico"
+                    alt="HopeConnect Logo"
+                    className="h-14 w-auto object-contain transition-all"
+                />
+                <span className="text-2xl font-black tracking-tight text-primary-foreground">
                   HopeConnect
                 </span>
               </a>
