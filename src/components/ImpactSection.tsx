@@ -28,11 +28,11 @@ const ImpactSection = () => {
                 />
               </div>
               <div className="absolute bottom-5 right-5 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop px-6 py-4">
-                <div className="text-3xl font-black leading-none">120k+</div>
-                <div className="text-xs font-bold mt-1.5 uppercase tracking-wider">Lives touched</div>
+                <div className="text-3xl font-black leading-none">Across 50+</div>
+                <div className="text-xs font-bold mt-1.5 uppercase tracking-wider">Communities</div>
               </div>
               <div className="absolute top-5 left-5 bg-secondary border-2 border-foreground rounded-2xl shadow-pop px-5 py-3">
-                <div className="text-sm font-black">★ 4.9 NGO rating</div>
+                <div className="text-sm font-black">Real-time Need Detection</div>
               </div>
             </div>
           </div>
@@ -67,9 +67,9 @@ const ImpactSection = () => {
 
             <div className="mt-10 grid grid-cols-3 gap-4">
               {[
-                { v: "120k+",  l: "People reached", bg: "bg-primary"   },
-                { v: "450",    l: "Partner NGOs",    bg: "bg-secondary" },
-                { v: "18 min", l: "Avg. response",   bg: "bg-primary"   },
+                { v: "120k+", l: "People reached", bg: "bg-primary" },
+                { v: "450", l: "Partner NGOs", bg: "bg-secondary" },
+                { v: "18 min", l: "Avg. response", bg: "bg-primary" },
               ].map((s) => (
                 <div key={s.l} className={`${s.bg} border-2 border-foreground rounded-2xl shadow-pop-sm p-5`}>
                   <div className="text-2xl md:text-3xl font-black text-foreground">{s.v}</div>
