@@ -156,7 +156,11 @@ const Login = () => {
         e.preventDefault();
         if (selectedRole) {
             login(selectedRole);
-            navigate("/dashboard");
+            if (selectedRole === 'COMMUNITY') {
+                navigate("/dashboard/member");
+            } else {
+                navigate("/dashboard");
+            }
         }
     };
 
