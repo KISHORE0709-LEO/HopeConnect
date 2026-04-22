@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { 
-    ChevronLeft, Settings, Filter, Download, Zap, 
+import {
+    ChevronLeft, Settings, Filter, Download, Zap,
     AlertCircle, CheckCircle2, Clock, Wrench, ChevronRight,
     MapPin, Camera, Search, Trash2, Edit3, MessageCircle, Check,
     Image as ImageIcon
@@ -38,7 +38,7 @@ const MyRequests = () => {
     const selectedRequest = mockRequests.find(r => r.id === selectedId) || mockRequests[0];
 
     const getStatusStyle = (status: string) => {
-        switch(status) {
+        switch (status) {
             case "Resolved": return "bg-green-200 text-green-900 border-green-500";
             case "In Progress": return "bg-yellow-200 text-yellow-900 border-yellow-500";
             case "Verified": return "bg-purple-200 text-purple-900 border-purple-500";
@@ -49,15 +49,9 @@ const MyRequests = () => {
     return (
         <div className="min-h-screen bg-background pt-24 pb-16">
             <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-                
+
                 {/* Header */}
                 <div className="mb-8">
-                    <button 
-                        onClick={() => navigate("/dashboard/member")}
-                        className="text-sm font-bold flex items-center gap-1.5 text-foreground/60 hover:text-foreground mb-4 transition-colors"
-                    >
-                        <ChevronLeft size={16} /> Back to Dashboard
-                    </button>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <h1 className="text-3xl md:text-5xl font-black text-foreground tracking-tight">
                             My Requests
@@ -90,7 +84,7 @@ const MyRequests = () => {
                 </div>
 
                 <div className="grid lg:grid-cols-12 gap-8 items-start">
-                    
+
                     {/* LEFT COLUMN: Request List (60-65%) */}
                     <div className="lg:col-span-7 xl:col-span-8 bg-card border-2 border-foreground rounded-3xl shadow-pop overflow-hidden">
                         <div className="p-5 border-b-2 border-foreground/10 bg-accent/20 flex items-center justify-between">
@@ -114,8 +108,8 @@ const MyRequests = () => {
                                 </thead>
                                 <tbody>
                                     {mockRequests.map((req) => (
-                                        <tr 
-                                            key={req.id} 
+                                        <tr
+                                            key={req.id}
                                             onClick={() => setSelectedId(req.id)}
                                             className={cn(
                                                 "border-b-2 border-foreground/10 transition-colors cursor-pointer group",
@@ -156,7 +150,7 @@ const MyRequests = () => {
 
                     {/* RIGHT COLUMN: Request Details Panel (35-40%) */}
                     <div className="lg:col-span-5 xl:col-span-4 flex flex-col gap-6">
-                        
+
                         {/* Selected Issue Info */}
                         <div className="bg-card border-2 border-foreground rounded-3xl shadow-pop p-6">
                             <div className="flex items-start justify-between mb-4">
@@ -178,11 +172,11 @@ const MyRequests = () => {
                                 <div className="space-y-4 relative">
                                     {/* Line connecting the dots */}
                                     <div className="absolute top-2 bottom-2 left-[13px] w-[3px] bg-foreground/10 -z-10 rounded-full"></div>
-                                    
+
                                     {timelineSteps.map((t, idx) => {
                                         const isCompleted = selectedRequest.timelineState >= t.step;
                                         const isCurrent = selectedRequest.timelineState === t.step;
-                                        
+
                                         return (
                                             <div key={t.step} className="flex gap-4 relative">
                                                 <div className={cn(
@@ -256,7 +250,7 @@ const MyRequests = () => {
                                         </button>
                                     </>
                                 )}
-                                
+
                                 {/* If delayed or later stage */}
                                 {selectedRequest.timelineState > 1 && selectedRequest.timelineState < 5 && (
                                     <button className="w-full py-3 bg-blue-50 text-blue-900 border-2 border-blue-200 rounded-xl text-sm font-black hover:border-blue-500 shadow-sm transition-colors flex items-center justify-center gap-2">
