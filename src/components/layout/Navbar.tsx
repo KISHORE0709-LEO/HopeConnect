@@ -55,7 +55,7 @@ const Navbar = () => {
     ];
 
     const communityLinks: NavLinkItem[] = [
-        { name: "Dashboard", path: "/dashboard", icon: <LayoutDashboard size={18} className="mr-2" /> },
+        { name: "Dashboard", path: "/dashboard/member", icon: <LayoutDashboard size={18} className="mr-2" /> },
         { name: "Report Issue", path: "/dashboard/report", icon: <FileText size={18} className="mr-2" /> },
         { name: "My Requests", path: "/dashboard/requests", icon: <ListTodo size={18} className="mr-2" /> },
         { name: "Status Updates", path: "/dashboard/status", icon: <Activity size={18} className="mr-2" /> },
@@ -83,7 +83,7 @@ const Navbar = () => {
             <div className="container-tight flex items-center h-20 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
                 {/* Logo Section - Anchor Left */}
                 <div className="flex-1 flex items-center justify-start">
-                    <Link to={isLoggedIn ? "/dashboard" : "/"} className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
+                    <Link to={isLoggedIn ? (currentUser?.role === 'COMMUNITY' ? '/dashboard/member' : '/dashboard') : "/"} className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
                         <img
                             src="/favicon.ico"
                             alt="HopeConnect Logo"
