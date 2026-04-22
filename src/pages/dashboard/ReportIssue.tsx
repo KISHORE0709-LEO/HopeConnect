@@ -20,7 +20,14 @@ const ReportIssue = () => {
         imageUploaded: false,
     });
 
-    const categories = ["Garbage", "Road", "Water", "Electricity", "Safety", "Other"];
+    const categories = [
+        { name: "Garbage", icon: "🗑️" },
+        { name: "Road", icon: "🛣️" },
+        { name: "Water", icon: "💧" },
+        { name: "Electricity", icon: "⚡" },
+        { name: "Safety", icon: "🛡️" },
+        { name: "Other", icon: "📌" },
+    ];
 
     const handleNext = () => setStep(Math.min(step + 1, 3));
     const handlePrev = () => setStep(Math.max(step - 1, 1));
@@ -35,7 +42,7 @@ const ReportIssue = () => {
 
     return (
         <div className="min-h-screen bg-background pt-24 pb-16">
-            <div className="container-tight mx-auto px-4 sm:px-6">
+            <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Header & Progress Indicator */}
                 <div className="mb-8 md:mb-12">
@@ -97,21 +104,24 @@ const ReportIssue = () => {
                                 <p className="text-sm font-bold text-foreground/60 mb-8 max-w-md">Provide clear information to help resolve the issue faster.</p>
                                 
                                 <div className="space-y-6">
-                                    {/* Category */}
                                     <div>
-                                        <label className="block text-sm font-black text-foreground mb-2">Issue Category</label>
-                                        <div className="relative">
-                                            <select 
-                                                value={formData.category}
-                                                onChange={(e) => updateFormData("category", e.target.value)}
-                                                className="w-full appearance-none bg-background border-2 border-foreground rounded-xl px-4 py-3.5 text-base font-bold shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-foreground"
-                                            >
-                                                <option value="" disabled>Select a category</option>
-                                                {categories.map(c => (
-                                                    <option key={c} value={c}>{c}</option>
-                                                ))}
-                                            </select>
-                                            <ChevronRight className="absolute right-4 top-1/2 -translate-y-1/2 rotate-90 text-foreground/50 pointer-events-none" size={20} />
+                                        <label className="block text-sm font-black text-foreground mb-3">What kind of issue is it?</label>
+                                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                            {categories.map(c => (
+                                                <button
+                                                    key={c.name}
+                                                    onClick={() => updateFormData("category", c.name)}
+                                                    className={cn(
+                                                        "p-4 rounded-xl border-2 transition-all flex flex-col items-center justify-center gap-2",
+                                                        formData.category === c.name 
+                                                            ? "bg-primary border-foreground shadow-[3px_3px_0_0_hsl(0,0%,8%)] -translate-y-1" 
+                                                            : "bg-background border-foreground/20 hover:border-foreground hover:bg-zinc-100"
+                                                    )}
+                                                >
+                                                    <span className="text-2xl">{c.icon}</span>
+                                                    <span className="font-bold text-sm tracking-tight">{c.name}</span>
+                                                </button>
+                                            ))}
                                         </div>
                                     </div>
 
@@ -128,9 +138,8 @@ const ReportIssue = () => {
                                         />
                                     </div>
 
-                                    {/* Urgency */}
                                     <div>
-                                        <label className="block text-sm font-black text-foreground mb-2">Urgency Level</label>
+                                        <label className="block text-sm font-black text-foreground mb-3">How urgent is this?</label>
                                         <div className="grid grid-cols-3 gap-3">
                                             {[
                                                 { level: "Low", desc: "Next week", color: "bg-green-100 border-green-500 text-green-900 border-2", active: "bg-green-400 border-foreground shadow-[3px_3px_0_0_hsl(0,0%,8%)] -translate-y-1" },
@@ -146,7 +155,7 @@ const ReportIssue = () => {
                                                     )}
                                                 >
                                                     <span className="text-[15px]">{u.level}</span>
-                                                    <span className={cn("text-[10px] uppercase font-black tracking-wider opacity-60", formData.urgency === u.level && "opacity-90")}>{u.desc}</span>
+                                                    <span className={cn("text-[10px] uppercase font-black tracking-wider opacity-60 text-center", formData.urgency === u.level && "opacity-90")}>{u.desc}</span>
                                                 </button>
                                             ))}
                                         </div>
