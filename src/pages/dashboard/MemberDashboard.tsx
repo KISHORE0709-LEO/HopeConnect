@@ -1,7 +1,7 @@
 import React from "react";
 import { 
     MapPin, AlertCircle, CheckCircle2, ChevronRight, 
-    MessageSquare, Users, Target, Clock, Plus, Zap
+    MessageSquare, Users, Target, Clock, Plus, Zap, FileText
 } from "lucide-react";
 import { 
     AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar 
@@ -16,6 +16,16 @@ const activityData = [
     { name: 'Fri', reported: 12, resolved: 8 },
     { name: 'Sat', reported: 15, resolved: 12 },
     { name: 'Sun', reported: 9, resolved: 14 },
+];
+
+const personalProgressData = [
+    { day: 'M', activity: 2 },
+    { day: 'T', activity: 5 },
+    { day: 'W', activity: 3 },
+    { day: 'T', activity: 8 },
+    { day: 'F', activity: 4 },
+    { day: 'S', activity: 1 },
+    { day: 'S', activity: 6 },
 ];
 
 const categoryData = [
@@ -60,38 +70,48 @@ const MemberDashboard = () => {
                     </div>
                 </div>
 
-                {/* 3-STEP PROCESS */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {/* Step 1 */}
-                    <div className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-6 flex items-start gap-4 hover:-translate-y-1 transition-transform duration-300">
-                        <div className="bg-primary/20 text-primary-foreground p-3 rounded-xl border-2 border-foreground shrink-0 shadow-pop-sm">
+                {/* CTA BANNER */}
+                <div className="bg-red-100 text-red-950 rounded-2xl p-5 sm:p-6 border-2 border-foreground shadow-pop flex flex-col sm:flex-row items-center justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div className="flex items-center gap-4 mb-4 sm:mb-0">
+                        <div className="bg-red-500 text-white p-2 rounded-full border-2 border-foreground shadow-pop-sm shrink-0">
+                            <AlertCircle size={24} className="animate-pulse" />
+                        </div>
+                        <div>
+                            <h3 className="font-black text-lg leading-tight">3 critical issues near you</h3>
+                            <p className="text-sm rounded-lg font-bold text-red-900/80">Neighborhood alerts require immediate community attention.</p>
+                        </div>
+                    </div>
+                    <button className="w-full sm:w-auto px-6 py-2.5 bg-foreground text-background font-black rounded-xl border-2 border-foreground hover:bg-foreground/80 transition-all shadow-pop-sm flex shrink-0 items-center justify-center">
+                        Take Action Now
+                    </button>
+                </div>
+
+                {/* QUICK ACTIONS */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <button className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-accent/50 transition-all duration-300 group">
+                        <div className="bg-primary/20 text-primary-foreground p-3 rounded-xl border-2 border-foreground shadow-pop-sm group-hover:scale-110 transition-transform">
                             <Plus size={24} />
                         </div>
-                        <div>
-                            <h3 className="font-bold text-foreground">1. Submit a Report</h3>
-                            <p className="text-sm text-foreground/60 mt-1 font-medium leading-snug">Notice something? Pin it on the map with a photo.</p>
+                        <span className="font-black text-foreground text-sm flex-wrap text-center leading-tight">Report with Photo</span>
+                    </button>
+                    <button className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-red-50 transition-all duration-300 group">
+                        <div className="bg-red-200 text-red-800 p-3 rounded-xl border-2 border-foreground shadow-pop-sm group-hover:scale-110 transition-transform">
+                            <AlertCircle size={24} />
                         </div>
-                    </div>
-                    {/* Step 2 */}
-                    <div className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-6 flex items-start gap-4 hover:-translate-y-1 transition-transform duration-300">
-                        <div className="bg-blue-200 text-blue-800 p-3 rounded-xl border-2 border-foreground shrink-0 shadow-pop-sm">
+                        <span className="font-black text-foreground text-sm flex-wrap text-center leading-tight">Report Emergency</span>
+                    </button>
+                    <button className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-green-50 transition-all duration-300 group">
+                        <div className="bg-green-200 text-green-800 p-3 rounded-xl border-2 border-foreground shadow-pop-sm group-hover:scale-110 transition-transform">
                             <Users size={24} />
                         </div>
-                        <div>
-                            <h3 className="font-bold text-foreground">2. Community Vote</h3>
-                            <p className="text-sm text-foreground/60 mt-1 font-medium leading-snug">Neighbors upvote urgent issues to prioritize them.</p>
+                        <span className="font-black text-foreground text-sm flex-wrap text-center leading-tight">Join Cleanup</span>
+                    </button>
+                    <button className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-blue-50 transition-all duration-300 group">
+                        <div className="bg-blue-200 text-blue-800 p-3 rounded-xl border-2 border-foreground shadow-pop-sm group-hover:scale-110 transition-transform">
+                            <FileText size={24} />
                         </div>
-                    </div>
-                    {/* Step 3 */}
-                    <div className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-6 flex items-start gap-4 hover:-translate-y-1 transition-transform duration-300">
-                        <div className="bg-green-200 text-green-800 p-3 rounded-xl border-2 border-foreground shrink-0 shadow-pop-sm">
-                            <CheckCircle2 size={24} />
-                        </div>
-                        <div>
-                            <h3 className="font-bold text-foreground">3. Action Taken</h3>
-                            <p className="text-sm text-foreground/60 mt-1 font-medium leading-snug">Track the city's progress until the issue is resolved.</p>
-                        </div>
-                    </div>
+                        <span className="font-black text-foreground text-sm flex-wrap text-center leading-tight">View My Reports</span>
+                    </button>
                 </div>
 
                 {/* YOUR IMPACT & CHARTS (Side by Side) */}
@@ -99,30 +119,59 @@ const MemberDashboard = () => {
                     
                     {/* Left: Overall Impact Cards */}
                     <div className="lg:col-span-1 bg-card border-2 border-foreground rounded-2xl shadow-pop p-6 flex flex-col hover:-translate-y-1 transition-transform duration-300">
-                        <div className="flex justify-between items-start mb-6">
+                        <div className="flex justify-between items-center mb-5">
                             <h2 className="text-lg font-black text-foreground">Your Impact</h2>
                             <div className="px-3 py-1 bg-primary/20 border-2 border-foreground rounded-full text-foreground text-xs font-black flex items-center gap-1.5 shadow-pop-sm">
                                 <Target size={14} className="text-primary-foreground" /> Lvl 4
                             </div>
                         </div>
+
+                        {/* Recent Badges */}
+                        <div className="mb-5">
+                            <p className="text-[10px] font-black text-foreground/50 uppercase tracking-widest mb-2">Recent Badges</p>
+                            <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+                                <div className="shrink-0 flex items-center gap-1.5 bg-yellow-100 border-2 border-foreground px-3 py-1.5 rounded-full shadow-pop-sm whitespace-nowrap">
+                                    <span>🏅</span> <span className="text-xs font-bold text-yellow-900">Top Voter</span>
+                                </div>
+                                <div className="shrink-0 flex items-center gap-1.5 bg-green-100 border-2 border-foreground px-3 py-1.5 rounded-full shadow-pop-sm whitespace-nowrap">
+                                    <span>🌱</span> <span className="text-xs font-bold text-green-900">10 Resolved</span>
+                                </div>
+                                <div className="shrink-0 flex items-center gap-1.5 bg-blue-100 border-2 border-foreground px-3 py-1.5 rounded-full shadow-pop-sm whitespace-nowrap">
+                                    <span>📸</span> <span className="text-xs font-bold text-blue-900">1st Report</span>
+                                </div>
+                            </div>
+                        </div>
                         
-                        <div className="grid grid-cols-2 gap-4 flex-1">
-                            <div className="bg-background border-2 border-foreground rounded-xl p-4 flex flex-col justify-center shadow-pop-sm">
-                                <p className="text-[10px] font-black text-foreground/50 uppercase tracking-widest mb-1">Reports</p>
-                                <p className="text-3xl font-black text-foreground">12</p>
+                        {/* Weekly Summary Data */}
+                        <p className="text-[10px] font-black text-foreground/50 uppercase tracking-widest mb-2">This Week's Activity</p>
+                        <div className="grid grid-cols-3 gap-3 mb-5">
+                            <div className="bg-background border-2 border-foreground rounded-xl p-3 flex flex-col items-center justify-center shadow-pop-sm hover:-translate-y-0.5 transition-transform">
+                                <p className="text-2xl font-black text-foreground">5</p>
+                                <p className="text-[10px] font-black text-foreground/70 uppercase tracking-widest text-center leading-tight mt-0.5">Issues</p>
                             </div>
-                            <div className="bg-green-100 border-2 border-foreground rounded-xl p-4 flex flex-col justify-center shadow-pop-sm">
-                                <p className="text-[10px] font-black text-green-800/60 uppercase tracking-widest mb-1">Resolved</p>
-                                <p className="text-3xl font-black text-green-800">8</p>
+                            <div className="bg-green-100 border-2 border-foreground rounded-xl p-3 flex flex-col items-center justify-center shadow-pop-sm hover:-translate-y-0.5 transition-transform">
+                                <p className="text-2xl font-black text-green-800">3</p>
+                                <p className="text-[10px] font-black text-green-800/70 uppercase tracking-widest text-center leading-tight mt-0.5">Resolved</p>
                             </div>
-                            <div className="bg-background border-2 border-foreground rounded-xl p-4 flex flex-col justify-center shadow-pop-sm">
-                                <p className="text-[10px] font-black text-foreground/50 uppercase tracking-widest mb-1">Votes Given</p>
-                                <p className="text-3xl font-black text-foreground">45</p>
+                            <div className="bg-secondary text-secondary-foreground border-2 border-foreground rounded-xl p-3 flex flex-col items-center justify-center shadow-pop-sm hover:-translate-y-0.5 transition-transform">
+                                <p className="text-2xl font-black">+45</p>
+                                <p className="text-[10px] font-black text-secondary-foreground/70 uppercase tracking-widest text-center leading-tight mt-0.5">Points</p>
                             </div>
-                            <div className="bg-yellow-100 border-2 border-foreground rounded-xl p-4 flex flex-col justify-center shadow-pop-sm">
-                                <p className="text-[10px] font-black text-yellow-800/60 uppercase tracking-widest mb-1">Impact Pts</p>
-                                <p className="text-3xl font-black text-yellow-700">240</p>
-                            </div>
+                        </div>
+
+                        {/* Personal Progress Chart */}
+                        <div className="h-24 w-full mt-auto">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <BarChart data={personalProgressData} margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
+                                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(0 0% 8% / 0.1)" vertical={false} />
+                                    <Tooltip 
+                                        cursor={{fill: 'hsl(0 0% 8% / 0.05)'}}
+                                        contentStyle={{ background: "var(--card)", border: "2px solid hsl(0 0% 8%)", borderRadius: "8px", boxShadow: "2px 2px 0 hsl(0 0% 8%)", fontWeight: 700, fontSize: "12px", padding: "4px 8px" }} 
+                                        itemStyle={{ color: "hsl(0 0% 8%)", fontWeight: 900 }}
+                                    />
+                                    <Bar dataKey="activity" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} stroke="hsl(0 0% 8%)" strokeWidth={2} />
+                                </BarChart>
+                            </ResponsiveContainer>
                         </div>
                     </div>
 
@@ -238,6 +287,10 @@ const MemberDashboard = () => {
                                 <div className="absolute top-[30%] left-[40%] bg-red-500 text-white p-1.5 rounded-full border-2 border-foreground shadow-pop-sm hover:scale-110 transition-transform">
                                     <AlertCircle size={14} />
                                 </div>
+                                <div className="absolute top-[16%] left-[42%] bg-card text-foreground px-3 py-1.5 rounded-xl border-2 border-foreground shadow-pop animate-float-slow hidden sm:block z-10 before:absolute before:w-3 before:h-3 before:bg-card before:border-l-2 before:border-b-2 before:border-foreground before:-bottom-1.5 before:left-3 before:-rotate-45">
+                                    <p className="text-[11px] font-black mb-0.5 leading-none">Garbage Overflow</p>
+                                    <p className="text-[9px] font-bold text-foreground/60 leading-none">0.8 km away • Critical</p>
+                                </div>
                                 <div className="absolute top-[60%] left-[60%] bg-primary-foreground text-background p-1.5 rounded-full border-2 border-foreground shadow-pop-sm hover:scale-110 transition-transform">
                                     <MessageSquare size={14} />
                                 </div>
@@ -262,12 +315,20 @@ const MemberDashboard = () => {
                                 <div className="shrink-0 mt-0.5">
                                     <Zap size={20} className="text-yellow-600" />
                                 </div>
-                                <div>
-                                    <h4 className="font-black text-yellow-900 mb-1">Coordination Insight</h4>
-                                    <p className="text-sm font-medium text-yellow-800/80 mb-3 leading-snug">There is a <span className="font-black text-yellow-900">40% increase</span> in waste reports near Central Park. We suggest scheduling a collective clean-up this Saturday.</p>
-                                    <button className="text-xs font-black text-yellow-700 hover:underline flex items-center gap-1 w-max">
-                                        Create Event <ChevronRight size={14} />
-                                    </button>
+                                <div className="flex-1">
+                                    <div className="flex items-center justify-between mb-1">
+                                        <h4 className="font-black text-yellow-900">Coordination Insight</h4>
+                                        <button className="text-[10px] font-black px-2 py-0.5 rounded-full border-2 border-yellow-400 text-yellow-800 bg-yellow-200 hover:bg-yellow-300 transition-colors shadow-pop-sm inline-flex items-center">Why?</button>
+                                    </div>
+                                    <p className="text-sm font-medium text-yellow-800/80 mb-4 leading-snug">There is a <span className="font-black text-yellow-900">40% increase</span> in waste reports near Central Park. We suggest scheduling a collective clean-up this Saturday.</p>
+                                    <div className="flex items-center gap-2">
+                                        <button className="flex-[2] text-xs font-black text-yellow-900 bg-yellow-400 border-2 border-foreground py-2 rounded-xl hover:-translate-y-0.5 transition-transform shadow-pop-sm text-center">
+                                            Accept & Join
+                                        </button>
+                                        <button className="flex-[1] text-xs font-black text-yellow-900/60 hover:text-yellow-900 bg-transparent py-2 rounded-xl hover:bg-yellow-200/50 transition-all border-2 border-transparent hover:border-yellow-400 text-center">
+                                            Ignore
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>

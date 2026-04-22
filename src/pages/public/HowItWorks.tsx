@@ -128,7 +128,7 @@ const MobileConnector = ({ fromSide }: { fromSide: "left" | "right" }) => {
     );
 };
 
-const StepCard = ({ step, Icon }: { step: any; Icon: any }) => (
+const StepCard = ({ step, Icon }: { step: { num: string; title: string; desc: string; accent: string }; Icon: React.ElementType }) => (
     <article className="group w-full max-w-sm md:max-w-none mx-auto bg-card border-2 border-foreground rounded-[2rem] p-6 lg:p-8 shadow-[4px_4px_0_0_hsl(0,0%,8%)] hover:shadow-[6px_6px_0_0_hsl(0,0%,8%)] hover:-translate-y-2 transition-all duration-300 relative overflow-hidden z-20 block">
         {/* Subtle background decoration */}
         <div className={cn(
