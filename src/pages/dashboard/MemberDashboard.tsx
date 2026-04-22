@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { 
     MapPin, AlertCircle, CheckCircle2, ChevronRight, 
     MessageSquare, Users, Target, Clock, Plus, Zap, FileText
@@ -36,6 +37,7 @@ const categoryData = [
 ];
 
 const MemberDashboard = () => {
+    const navigate = useNavigate();
     return (
         <div className="min-h-screen bg-background pb-16">
             <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -88,13 +90,13 @@ const MemberDashboard = () => {
 
                 {/* QUICK ACTIONS */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                    <button className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-accent/50 transition-all duration-300 group">
+                    <button onClick={() => navigate("/dashboard/report")} className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-accent/50 transition-all duration-300 group">
                         <div className="bg-primary/20 text-primary-foreground p-3 rounded-xl border-2 border-foreground shadow-pop-sm group-hover:scale-110 transition-transform">
                             <Plus size={24} />
                         </div>
                         <span className="font-black text-foreground text-sm flex-wrap text-center leading-tight">Report with Photo</span>
                     </button>
-                    <button className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-red-50 transition-all duration-300 group">
+                    <button onClick={() => navigate("/dashboard/report")} className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-red-50 transition-all duration-300 group">
                         <div className="bg-red-200 text-red-800 p-3 rounded-xl border-2 border-foreground shadow-pop-sm group-hover:scale-110 transition-transform">
                             <AlertCircle size={24} />
                         </div>
@@ -106,7 +108,7 @@ const MemberDashboard = () => {
                         </div>
                         <span className="font-black text-foreground text-sm flex-wrap text-center leading-tight">Join Cleanup</span>
                     </button>
-                    <button className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-blue-50 transition-all duration-300 group">
+                    <button onClick={() => navigate("/dashboard/my-requests")} className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-5 sm:p-6 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:bg-blue-50 transition-all duration-300 group">
                         <div className="bg-blue-200 text-blue-800 p-3 rounded-xl border-2 border-foreground shadow-pop-sm group-hover:scale-110 transition-transform">
                             <FileText size={24} />
                         </div>
@@ -219,7 +221,7 @@ const MemberDashboard = () => {
                     <div className="lg:col-span-2 bg-card border-2 border-foreground rounded-2xl shadow-pop overflow-hidden flex flex-col hover:-translate-y-1 transition-transform duration-300">
                         <div className="flex items-center justify-between p-6 md:p-8 border-b-2 border-foreground bg-white/50">
                             <h2 className="text-lg font-black text-foreground">Recent Local Activity</h2>
-                            <button className="text-sm font-black text-primary-foreground hover:underline flex items-center gap-1">
+                            <button onClick={() => navigate("/dashboard/updates")} className="text-sm font-black text-primary-foreground hover:underline flex items-center gap-1">
                                 View All
                             </button>
                         </div>

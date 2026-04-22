@@ -25,6 +25,8 @@ import VolunteerDirectory from "./pages/dashboard/VolunteerDirectory.tsx";
 import TaskManagement from "./pages/dashboard/TaskManagement.tsx";
 import MemberDashboard from "./pages/dashboard/MemberDashboard.tsx";
 import ReportIssue from "./pages/dashboard/ReportIssue.tsx";
+import MyRequests from "./pages/dashboard/MyRequests.tsx";
+import StatusUpdates from "./pages/dashboard/StatusUpdates.tsx";
 
 const queryClient = new QueryClient();
 
@@ -50,6 +52,8 @@ const App = () => (
               <Route path="/dashboard" element={<MainDashboard />} />
               <Route path="/dashboard/member" element={<MemberDashboard />} />
               <Route path="/dashboard/report" element={<ReportIssue />} />
+              <Route path="/dashboard/my-requests" element={<MyRequests />} />
+              <Route path="/dashboard/updates" element={<StatusUpdates />} />
               <Route path="/dashboard/impact" element={<ImpactDashboard />} />
               <Route path="/dashboard/map" element={<CommunityMap />} />
               <Route path="/dashboard/matching" element={<MatchingEngine />} />
