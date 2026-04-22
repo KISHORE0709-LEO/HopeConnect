@@ -24,6 +24,7 @@ import MatchingEngine from "./pages/dashboard/MatchingEngine.tsx";
 import VolunteerDirectory from "./pages/dashboard/VolunteerDirectory.tsx";
 import TaskManagement from "./pages/dashboard/TaskManagement.tsx";
 import MemberDashboard from "./pages/dashboard/MemberDashboard.tsx";
+import ReportIssue from "./pages/dashboard/ReportIssue.tsx";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +49,7 @@ const App = () => (
               {/* Protected Routes */}
               <Route path="/dashboard" element={<MainDashboard />} />
               <Route path="/dashboard/member" element={<MemberDashboard />} />
+              <Route path="/dashboard/report" element={<ReportIssue />} />
               <Route path="/dashboard/impact" element={<ImpactDashboard />} />
               <Route path="/dashboard/map" element={<CommunityMap />} />
               <Route path="/dashboard/matching" element={<MatchingEngine />} />
