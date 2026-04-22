@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { 
-    ChevronLeft, Activity, MapPin, Search, Filter, 
+import {
+    ChevronLeft, Activity, MapPin, Search, Filter,
     ArrowUpRight, ArrowDownRight, Award, Zap, Camera, PlayCircle, Image as ImageIcon,
     CheckCircle2, Wrench, Clock
 } from "lucide-react";
@@ -61,18 +61,12 @@ const StatusUpdates = () => {
     return (
         <div className="min-h-screen bg-background pt-24 pb-16">
             <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-                
+
                 {/* Header */}
                 <div className="mb-8 border-b-2 border-foreground/10 pb-8 relative">
                     {/* Decorative Pulse (Notification feeling) */}
                     <div className="absolute right-0 top-0 w-24 h-24 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
 
-                    <button 
-                        onClick={() => navigate("/dashboard/member")}
-                        className="text-sm font-bold flex items-center gap-1.5 text-foreground/60 hover:text-foreground mb-4 transition-colors"
-                    >
-                        <ChevronLeft size={16} /> Back to Dashboard
-                    </button>
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10">
                         <div>
                             <div className="flex items-center gap-3 mb-2">
@@ -91,7 +85,7 @@ const StatusUpdates = () => {
                         {/* Filters */}
                         <div className="flex bg-card border-2 border-foreground rounded-xl shadow-pop-sm overflow-hidden w-full md:w-auto">
                             {["All", "Nearby", "My Issues"].map(f => (
-                                <button 
+                                <button
                                     key={f}
                                     onClick={() => setFilter(f)}
                                     className={cn(
@@ -107,10 +101,10 @@ const StatusUpdates = () => {
                 </div>
 
                 <div className="grid lg:grid-cols-12 gap-8 items-start">
-                    
+
                     {/* LEFT COLUMN: Live Activity Feed (65%) */}
                     <div className="lg:col-span-8 flex flex-col gap-6">
-                        
+
                         <div className="flex items-center justify-between px-2">
                             <h2 className="font-black text-xl flex items-center gap-2">
                                 Activity Feed <span className="flex h-2 w-2 rounded-full bg-red-500 animate-ping"></span>
@@ -123,7 +117,7 @@ const StatusUpdates = () => {
                         <div className="space-y-6">
                             {feedData.map((update) => (
                                 <div key={update.id} className="bg-card border-2 border-foreground rounded-2xl p-5 md:p-6 shadow-pop hover:-translate-y-1 transition-transform relative group">
-                                    
+
                                     {/* Live Badge */}
                                     {update.isLive && (
                                         <div className="absolute -top-3 -right-3 md:top-4 md:right-4 z-10">
@@ -156,11 +150,11 @@ const StatusUpdates = () => {
                                                 <span>•</span>
                                                 <span className="flex items-center gap-1"><MapPin size={12} /> {update.location}</span>
                                             </div>
-                                            
+
                                             <h3 className="text-lg md:text-xl font-black text-foreground mb-2 leading-tight pr-12">
                                                 {update.title}
                                             </h3>
-                                            
+
                                             <p className="text-sm font-medium text-foreground/80 mb-4 leading-relaxed">
                                                 {update.desc}
                                             </p>
@@ -186,7 +180,7 @@ const StatusUpdates = () => {
                                     </div>
                                 </div>
                             ))}
-                            
+
                             <button className="w-full py-4 rounded-xl border-2 border-dashed border-foreground/30 text-sm font-black text-foreground/60 hover:text-foreground hover:border-foreground hover:bg-black/5 transition-colors">
                                 Load Earlier Updates
                             </button>
@@ -195,7 +189,7 @@ const StatusUpdates = () => {
 
                     {/* RIGHT COLUMN: Insights & Stats (35%) */}
                     <div className="lg:col-span-4 flex flex-col gap-6">
-                        
+
                         {/* 1. Community Impact Card */}
                         <div className="bg-card border-2 border-foreground rounded-2xl p-6 shadow-pop">
                             <h3 className="font-black text-lg mb-4 flex items-center gap-2">
@@ -228,7 +222,7 @@ const StatusUpdates = () => {
                             <p className="text-sm font-bold text-primary-foreground/90 mb-5 relative z-10">
                                 You ranked in the top 15% of active citizens this month!
                             </p>
-                            
+
                             <div className="relative z-10 mb-2">
                                 <div className="flex justify-between text-xs font-black mb-1">
                                     <span>Active Citizen Level</span>
@@ -250,7 +244,7 @@ const StatusUpdates = () => {
                             </h3>
                             <div className="h-36 w-full rounded-xl border-2 border-foreground overflow-hidden mb-4 relative bg-accent">
                                 <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=400" alt="Mini Map" className="w-full h-full object-cover opacity-80 mix-blend-multiply" />
-                                
+
                                 {/* Mock map pings */}
                                 <div className="absolute top-1/3 left-1/4 h-3 w-3 bg-red-500 rounded-full border border-foreground shadow-sm">
                                     <div className="absolute inset-0 bg-red-500 rounded-full animate-ping opacity-75"></div>
