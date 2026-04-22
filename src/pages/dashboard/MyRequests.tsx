@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { 
     ChevronLeft, Settings, Filter, Download, Zap, 
     AlertCircle, CheckCircle2, Clock, Wrench, ChevronRight,
-    MapPin, Camera, Search, Trash2, Edit3, MessageCircle, Check
+    MapPin, Camera, Search, Trash2, Edit3, MessageCircle, Check,
+    Image as ImageIcon
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 

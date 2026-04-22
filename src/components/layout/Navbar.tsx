@@ -58,8 +58,8 @@ const Navbar = () => {
     const communityLinks: NavLinkItem[] = [
         { name: "Dashboard", path: "/dashboard/member", icon: <LayoutDashboard size={18} className="mr-2" /> },
         { name: "Report Issue", path: "/dashboard/report", icon: <FileText size={18} className="mr-2" /> },
-        { name: "My Requests", path: "/dashboard/requests", icon: <ListTodo size={18} className="mr-2" /> },
-        { name: "Status Updates", path: "/dashboard/status", icon: <Activity size={18} className="mr-2" /> },
+        { name: "My Requests", path: "/dashboard/my-requests", icon: <ListTodo size={18} className="mr-2" /> },
+        { name: "Status Updates", path: "/dashboard/updates", icon: <Activity size={18} className="mr-2" /> },
     ];
 
     const getProtectedLinks = (): NavLinkItem[] => {
