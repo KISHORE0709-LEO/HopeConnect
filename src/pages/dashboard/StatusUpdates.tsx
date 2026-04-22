@@ -17,7 +17,10 @@ const feedData = [
         location: "Elm Street",
         image: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&q=80&w=400",
         aiPrediction: null,
-        isLive: true
+        isLive: true,
+        isNearby: true,
+        isMyIssue: false,
+        progressPct: 100
     },
     {
         id: 2,
@@ -28,7 +31,10 @@ const feedData = [
         location: "Sector 4 Park",
         image: null,
         aiPrediction: "95% chance of completion before sunset based on volunteer count.",
-        isLive: false
+        isLive: false,
+        isNearby: true,
+        isMyIssue: true,
+        progressPct: 35
     },
     {
         id: 3,
@@ -39,7 +45,10 @@ const feedData = [
         location: "North Highway Exit",
         image: null,
         aiPrediction: null,
-        isLive: false
+        isLive: false,
+        isNearby: false,
+        isMyIssue: true,
+        progressPct: 60
     },
     {
         id: 4,
@@ -50,13 +59,22 @@ const feedData = [
         location: "Maple Drive",
         image: null,
         aiPrediction: "Estimated arrival in 15 mins. Fix usually takes 45 mins.",
-        isLive: false
+        isLive: false,
+        isNearby: true,
+        isMyIssue: false,
+        progressPct: 80
     }
 ];
 
 const StatusUpdates = () => {
     const navigate = useNavigate();
     const [filter, setFilter] = useState("All");
+
+    const filteredFeed = feedData.filter(item => {
+        if (filter === "Nearby") return item.isNearby;
+        if (filter === "My Issues") return item.isMyIssue;
+        return true;
+    });
 
     return (
         <div className="min-h-screen bg-background pt-24 pb-16">
@@ -115,7 +133,7 @@ const StatusUpdates = () => {
                         </div>
 
                         <div className="space-y-6">
-                            {feedData.map((update) => (
+                            {filteredFeed.length > 0 ? filteredFeed.map((update) => (
                                 <div key={update.id} className="bg-card border-2 border-foreground rounded-2xl p-5 md:p-6 shadow-pop hover:-translate-y-1 transition-transform relative group">
 
                                     {/* Live Badge */}
@@ -169,17 +187,28 @@ const StatusUpdates = () => {
                                             )}
 
                                             {update.aiPrediction && (
-                                                <div className="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-3 flex gap-3 items-start shadow-sm mt-3">
-                                                    <Zap size={16} className="text-yellow-700 shrink-0 mt-0.5" />
-                                                    <p className="text-xs font-bold text-yellow-900 leading-tight">
-                                                        <span className="font-black">AI Prediction:</span> {update.aiPrediction}
-                                                    </p>
+                                                <div className="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-3 flex flex-col gap-2 shadow-sm mt-3 group-hover:bg-yellow-100 transition-colors">
+                                                    <div className="flex gap-3 items-start">
+                                                        <Zap size={16} className="text-yellow-700 shrink-0 mt-0.5" />
+                                                        <p className="text-xs font-bold text-yellow-900 leading-tight">
+                                                            <span className="font-black">AI Prediction:</span> {update.aiPrediction}
+                                                        </p>
+                                                    </div>
+                                                    {update.progressPct && (
+                                                        <div className="mt-1 w-full bg-yellow-200 h-2 rounded-full border border-yellow-400 overflow-hidden">
+                                                            <div className="bg-yellow-600 h-full transition-all duration-1000 ease-in-out" style={{ width: `${update.progressPct}%` }}></div>
+                                                        </div>
+                                                    )}
                                                 </div>
                                             )}
                                         </div>
                                     </div>
                                 </div>
-                            ))}
+                            )) : (
+                                <div className="bg-card border-2 border-foreground border-dashed rounded-2xl p-10 text-center shadow-sm">
+                                    <p className="text-foreground/50 font-bold">No active updates matching your set filter.</p>
+                                </div>
+                            )}
 
                             <button className="w-full py-4 rounded-xl border-2 border-dashed border-foreground/30 text-sm font-black text-foreground/60 hover:text-foreground hover:border-foreground hover:bg-black/5 transition-colors">
                                 Load Earlier Updates

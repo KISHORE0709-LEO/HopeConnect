@@ -34,6 +34,13 @@ const timelineSteps = [
 const MyRequests = () => {
     const navigate = useNavigate();
     const [selectedId, setSelectedId] = useState(mockRequests[0].id);
+    const [searchTerm, setSearchTerm] = useState("");
+
+    const filteredRequests = mockRequests.filter(r => 
+        r.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
+        r.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        r.category.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
     const selectedRequest = mockRequests.find(r => r.id === selectedId) || mockRequests[0];
 
@@ -91,7 +98,13 @@ const MyRequests = () => {
                             <h2 className="font-black text-lg">All Submissions</h2>
                             <div className="relative">
                                 <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
-                                <input type="text" placeholder="Search ID or Issue" className="pl-9 pr-4 py-2 border-2 border-foreground rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" />
+                                <input 
+                                    type="text" 
+                                    placeholder="Search ID or Issue" 
+                                    className="pl-9 pr-4 py-2 border-2 border-foreground rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" 
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                />
                             </div>
                         </div>
 
@@ -107,7 +120,7 @@ const MyRequests = () => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {mockRequests.map((req) => (
+                                    {filteredRequests.length > 0 ? filteredRequests.map((req) => (
                                         <tr
                                             key={req.id}
                                             onClick={() => setSelectedId(req.id)}
@@ -142,7 +155,13 @@ const MyRequests = () => {
                                                 </button>
                                             </td>
                                         </tr>
-                                    ))}
+                                    )) : (
+                                        <tr>
+                                            <td colSpan={5} className="p-8 text-center text-sm font-bold text-foreground/50">
+                                                No requests found matching your search.
+                                            </td>
+                                        </tr>
+                                    )}
                                 </tbody>
                             </table>
                         </div>
