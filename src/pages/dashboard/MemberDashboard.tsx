@@ -40,10 +40,10 @@ const MemberDashboard = () => {
                             Manage neighborhood reports, coordinate with local leaders, and track the impact of collective actions in real-time.
                         </p>
                         <div className="flex items-center gap-4 pt-2">
-                            <button className="px-6 py-3 bg-foreground text-background font-black rounded-xl border-2 border-foreground hover:bg-foreground/80 transition-all flex items-center gap-2 shadow-pop-sm hover:-translate-y-0.5">
+                            <button className="px-6 py-3 bg-secondary text-secondary-foreground font-black rounded-xl border-2 border-foreground hover:bg-secondary/80 transition-all flex items-center gap-2 shadow-pop-sm hover:-translate-y-0.5">
                                 <AlertCircle size={18} /> Report an Issue
                             </button>
-                            <button className="px-6 py-3 bg-transparent text-primary-foreground font-black rounded-xl border-2 border-primary-foreground hover:bg-primary-foreground/10 transition-all hover:-translate-y-0.5">
+                            <button className="px-6 py-3 bg-secondary text-secondary-foreground font-black rounded-xl border-2 border-foreground hover:bg-secondary/80 transition-all shadow-pop-sm hover:-translate-y-0.5">
                                 View Map
                             </button>
                         </div>
@@ -273,32 +273,32 @@ const MemberDashboard = () => {
                         </div>
 
                         {/* COMMUNITY ENGAGEMENT */}
-                        <div className="bg-foreground text-background border-2 border-foreground rounded-2xl shadow-pop p-6 hover:-translate-y-1 transition-transform duration-300">
-                            <h3 className="text-xs font-bold uppercase tracking-widest text-background/50 mb-6">Community Engagement</h3>
+                        <div className="bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop p-6 hover:-translate-y-1 transition-transform duration-300">
+                            <h3 className="text-xs font-bold uppercase tracking-widest text-primary-foreground/60 mb-6">Community Engagement</h3>
                             
                             <div className="space-y-6">
                                 <div>
                                     <div className="flex items-end justify-between mb-2">
-                                        <p className="text-sm font-bold text-background/80">Active Members</p>
+                                        <p className="text-sm font-bold text-primary-foreground/80">Active Members</p>
                                         <p className="text-xl font-black">1,248</p>
                                     </div>
-                                    <div className="h-2.5 w-full bg-background/20 rounded-full overflow-hidden border border-background/20 relative">
-                                        <div className="absolute left-0 top-0 h-full bg-primary w-[65%] rounded-full"></div>
+                                    <div className="h-2.5 w-full bg-primary-foreground/10 rounded-full overflow-hidden border border-primary-foreground/10 relative">
+                                        <div className="absolute left-0 top-0 h-full bg-secondary w-[65%] rounded-full border-r-2 border-foreground"></div>
                                     </div>
                                 </div>
                                 
                                 <div>
                                     <div className="flex items-end justify-between mb-2">
-                                        <p className="text-sm font-bold text-background/80">Response Rate</p>
+                                        <p className="text-sm font-bold text-primary-foreground/80">Response Rate</p>
                                         <p className="text-xl font-black">92%</p>
                                     </div>
-                                    <div className="h-2.5 w-full bg-background/20 rounded-full overflow-hidden border border-background/20 relative">
-                                        <div className="absolute left-0 top-0 h-full bg-green-400 w-[92%] rounded-full"></div>
+                                    <div className="h-2.5 w-full bg-primary-foreground/10 rounded-full overflow-hidden border border-primary-foreground/10 relative">
+                                        <div className="absolute left-0 top-0 h-full bg-green-400 w-[92%] rounded-full border-r-2 border-foreground"></div>
                                     </div>
                                 </div>
 
-                                <div className="pt-5 border-t border-background/20">
-                                    <p className="text-xs font-medium italic text-background/60 leading-relaxed">
+                                <div className="pt-5 border-t border-primary-foreground/20">
+                                    <p className="text-xs font-medium italic text-primary-foreground/80 leading-relaxed">
                                         "Small acts, when multiplied by millions of people, can transform the world."
                                     </p>
                                 </div>
