@@ -274,31 +274,31 @@ const MemberDashboard = () => {
 
                         {/* COMMUNITY ENGAGEMENT */}
                         <div className="bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-pop p-6 hover:-translate-y-1 transition-transform duration-300">
-                            <h3 className="text-xs font-bold uppercase tracking-widest text-primary-foreground/60 mb-6">Community Engagement</h3>
+                            <h3 className="text-xs font-black uppercase tracking-widest text-primary-foreground mb-6">Community Engagement</h3>
                             
                             <div className="space-y-6">
                                 <div>
                                     <div className="flex items-end justify-between mb-2">
-                                        <p className="text-sm font-bold text-primary-foreground/80">Active Members</p>
+                                        <p className="text-sm font-black text-primary-foreground">Active Members</p>
                                         <p className="text-xl font-black">1,248</p>
                                     </div>
-                                    <div className="h-2.5 w-full bg-primary-foreground/10 rounded-full overflow-hidden border border-primary-foreground/10 relative">
-                                        <div className="absolute left-0 top-0 h-full bg-secondary w-[65%] rounded-full border-r-2 border-foreground"></div>
+                                    <div className="h-3 w-full bg-background rounded-full overflow-hidden border-2 border-foreground relative shadow-pop-sm">
+                                        <div className="absolute left-0 top-0 h-full bg-secondary w-[65%] border-r-2 border-foreground"></div>
                                     </div>
                                 </div>
                                 
                                 <div>
                                     <div className="flex items-end justify-between mb-2">
-                                        <p className="text-sm font-bold text-primary-foreground/80">Response Rate</p>
+                                        <p className="text-sm font-black text-primary-foreground">Response Rate</p>
                                         <p className="text-xl font-black">92%</p>
                                     </div>
-                                    <div className="h-2.5 w-full bg-primary-foreground/10 rounded-full overflow-hidden border border-primary-foreground/10 relative">
-                                        <div className="absolute left-0 top-0 h-full bg-green-400 w-[92%] rounded-full border-r-2 border-foreground"></div>
+                                    <div className="h-3 w-full bg-background rounded-full overflow-hidden border-2 border-foreground relative shadow-pop-sm">
+                                        <div className="absolute left-0 top-0 h-full bg-green-400 w-[92%] border-r-2 border-foreground"></div>
                                     </div>
                                 </div>
 
-                                <div className="pt-5 border-t border-primary-foreground/20">
-                                    <p className="text-xs font-medium italic text-primary-foreground/80 leading-relaxed">
+                                <div className="pt-5 border-t-2 border-foreground">
+                                    <p className="text-sm font-bold italic text-primary-foreground leading-relaxed">
                                         "Small acts, when multiplied by millions of people, can transform the world."
                                     </p>
                                 </div>
