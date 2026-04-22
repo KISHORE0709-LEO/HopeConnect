@@ -121,47 +121,6 @@ const Navbar = () => {
                             </NavLink>
                         );
                     })}
-                    {isLoggedIn && (
-                        <div className="relative">
-                            <button
-                                onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
-                                className={cn(
-                                    "px-4 py-2 text-sm font-bold rounded-full transition-all duration-200 flex items-center whitespace-nowrap",
-                                    isNotificationsOpen
-                                        ? "bg-primary text-primary-foreground shadow-pop-sm border-2 border-foreground"
-                                        : "text-foreground hover:bg-accent border-2 border-transparent",
-                                )}
-                            >
-                                <Bell size={20} />
-                                <span className="absolute top-1 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-foreground"></span>
-                            </button>
-                            {isNotificationsOpen && (
-                                <div className="absolute top-full right-0 mt-3 w-80 bg-card border-2 border-foreground rounded-2xl shadow-pop p-4 z-50">
-                                    <div className="flex items-center justify-between mb-3 pb-2 border-b-2 border-foreground">
-                                        <h3 className="font-black text-foreground">Notifications</h3>
-                                        <span className="text-[10px] font-black text-primary-foreground bg-primary px-2 py-0.5 rounded-full border-2 border-foreground">3 New</span>
-                                    </div>
-                                    <div className="space-y-3">
-                                        <div className="p-3 rounded-xl border-2 border-foreground bg-green-50 hover:bg-green-100 transition-colors cursor-pointer shadow-pop-sm">
-                                            <p className="text-xs font-bold text-green-800 mb-1">Status Update</p>
-                                            <p className="text-sm font-black text-foreground leading-snug">Pothole Repair is now RESOLVED.</p>
-                                        </div>
-                                        <div className="p-3 rounded-xl border-2 border-foreground bg-red-50 hover:bg-red-100 transition-colors cursor-pointer shadow-pop-sm">
-                                            <p className="text-xs font-bold text-red-800 mb-1">Nearby Alert</p>
-                                            <p className="text-sm font-black text-foreground leading-snug">Garbage Overflow reported 0.8km away.</p>
-                                        </div>
-                                        <div className="p-3 rounded-xl border-2 border-foreground bg-secondary/30 hover:bg-secondary/50 transition-colors cursor-pointer shadow-pop-sm">
-                                            <p className="text-xs font-bold text-yellow-800 mb-1">Achievement</p>
-                                            <p className="text-sm font-black text-foreground leading-snug">You earned the "Top Voter" badge!</p>
-                                        </div>
-                                    </div>
-                                    <Button className="w-full mt-4 font-black border-2 border-foreground shadow-pop-sm" variant="outline" onClick={() => setIsNotificationsOpen(false)}>
-                                        Mark all as read
-                                    </Button>
-                                </div>
-                            )}
-                        </div>
-                    )}
                 </nav>
 
                 {/* Auth Section - Anchor Right */}
@@ -173,6 +132,45 @@ const Navbar = () => {
                             </Button>
                         ) : (
                             <>
+                                <div className="relative">
+                                    <button
+                                        onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
+                                        className={cn(
+                                            "p-2.5 rounded-full border-2 transition-all duration-200 flex items-center justify-center bg-background",
+                                            isNotificationsOpen
+                                                ? "bg-primary text-primary-foreground shadow-pop-sm border-foreground"
+                                                : "text-foreground shadow-pop-sm border-foreground hover:bg-accent",
+                                        )}
+                                    >
+                                        <Bell size={20} />
+                                        <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-foreground"></span>
+                                    </button>
+                                    {isNotificationsOpen && (
+                                        <div className="absolute top-full right-0 mt-3 w-80 bg-card border-2 border-foreground rounded-2xl shadow-pop p-4 z-50">
+                                            <div className="flex items-center justify-between mb-3 pb-2 border-b-2 border-foreground">
+                                                <h3 className="font-black text-foreground">Notifications</h3>
+                                                <span className="text-[10px] font-black text-primary-foreground bg-primary px-2 py-0.5 rounded-full border-2 border-foreground">3 New</span>
+                                            </div>
+                                            <div className="space-y-3">
+                                                <div className="p-3 rounded-xl border-2 border-foreground bg-green-50 hover:bg-green-100 transition-colors cursor-pointer shadow-pop-sm">
+                                                    <p className="text-xs font-bold text-green-800 mb-1">Status Update</p>
+                                                    <p className="text-sm font-black text-foreground leading-snug">Pothole Repair is now RESOLVED.</p>
+                                                </div>
+                                                <div className="p-3 rounded-xl border-2 border-foreground bg-red-50 hover:bg-red-100 transition-colors cursor-pointer shadow-pop-sm">
+                                                    <p className="text-xs font-bold text-red-800 mb-1">Nearby Alert</p>
+                                                    <p className="text-sm font-black text-foreground leading-snug">Garbage Overflow reported 0.8km away.</p>
+                                                </div>
+                                                <div className="p-3 rounded-xl border-2 border-foreground bg-secondary/30 hover:bg-secondary/50 transition-colors cursor-pointer shadow-pop-sm">
+                                                    <p className="text-xs font-bold text-yellow-800 mb-1">Achievement</p>
+                                                    <p className="text-sm font-black text-foreground leading-snug">You earned the "Top Voter" badge!</p>
+                                                </div>
+                                            </div>
+                                            <Button className="w-full mt-4 font-black border-2 border-foreground shadow-pop-sm" variant="outline" onClick={() => setIsNotificationsOpen(false)}>
+                                                Mark all as read
+                                            </Button>
+                                        </div>
+                                    )}
+                                </div>
                                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background">
                                     <div className="h-8 w-8 rounded-full border-2 border-foreground overflow-hidden">
                                         <img src={currentUser?.avatarUrl} alt={currentUser?.name} className="h-full w-full object-cover" />
@@ -220,17 +218,31 @@ const Navbar = () => {
                             </NavLink>
                         ))}
                         {isLoggedIn && (
-                            <NavLink
-                                to="/dashboard/notifications"
-                                onClick={() => setIsOpen(false)}
-                                className={({ isActive }) => cn(
-                                    "flex items-center px-4 py-3 text-sm font-semibold rounded-lg transition-colors",
-                                    isActive ? "bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm" : "text-foreground hover:bg-accent"
+                            <>
+                                <button
+                                    onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
+                                    className={cn(
+                                        "flex items-center w-full px-4 py-3 text-sm font-semibold rounded-lg transition-colors text-left",
+                                        isNotificationsOpen ? "bg-primary text-primary-foreground border-2 border-foreground shadow-pop-sm" : "text-foreground hover:bg-accent"
+                                    )}
+                                >
+                                    <span className="mr-3"><Bell size={18} /></span>
+                                    Notifications
+                                    <span className="ml-auto w-2 h-2 rounded-full bg-red-500 border border-foreground"></span>
+                                </button>
+                                {isNotificationsOpen && (
+                                    <div className="mx-4 mt-1 mb-2 space-y-2 bg-accent/20 rounded-xl p-2 border-2 border-foreground/10">
+                                        <div className="p-2 border-2 border-foreground/10 rounded-lg bg-green-50/50 cursor-pointer">
+                                            <p className="text-xs font-bold text-green-800">Status Update</p>
+                                            <p className="text-[12px] font-black text-foreground">Pothole Repair is now RESOLVED.</p>
+                                        </div>
+                                        <div className="p-2 border-2 border-foreground/10 rounded-lg bg-red-50/50 cursor-pointer">
+                                            <p className="text-xs font-bold text-red-800">Nearby Alert</p>
+                                            <p className="text-[12px] font-black text-foreground">Garbage Overflow 0.8km away.</p>
+                                        </div>
+                                    </div>
                                 )}
-                            >
-                                <span className="mr-3"><Bell size={18} /></span>
-                                Notifications
-                            </NavLink>
+                            </>
                         )}
                         <div className="pt-3 mt-2 border-t-2 border-foreground flex flex-col gap-3">
                             {!isLoggedIn ? (
