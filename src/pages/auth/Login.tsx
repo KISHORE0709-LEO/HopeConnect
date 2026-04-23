@@ -158,6 +158,8 @@ const Login = () => {
             login(selectedRole);
             if (selectedRole === 'COMMUNITY') {
                 navigate("/dashboard/member");
+            } else if (selectedRole === 'NGO') {
+                navigate("/dashboard/ngo");
             } else {
                 navigate("/dashboard");
             }

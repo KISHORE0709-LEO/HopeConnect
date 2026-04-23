@@ -27,6 +27,7 @@ import MemberDashboard from "./pages/dashboard/MemberDashboard.tsx";
 import ReportIssue from "./pages/dashboard/ReportIssue.tsx";
 import MyRequests from "./pages/dashboard/MyRequests.tsx";
 import StatusUpdates from "./pages/dashboard/StatusUpdates.tsx";
+import NgoDashboard from "./pages/dashboard/NgoDashboard.tsx";
 
 const queryClient = new QueryClient();
 
@@ -59,6 +60,7 @@ const App = () => (
               <Route path="/dashboard/matching" element={<MatchingEngine />} />
               <Route path="/dashboard/directory" element={<VolunteerDirectory />} />
               <Route path="/dashboard/tasks" element={<TaskManagement />} />
+              <Route path="/dashboard/ngo" element={<NgoDashboard />} />
 
               {/* Catch-all */}
               <Route path="*" element={<NotFound />} />

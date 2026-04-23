@@ -40,7 +40,7 @@ const Navbar = () => {
     ];
 
     const ngoLinks: NavLinkItem[] = [
-        { name: "Dashboard", path: "/dashboard", icon: <LayoutDashboard size={18} className="mr-2" /> },
+        { name: "Dashboard", path: "/dashboard/ngo", icon: <LayoutDashboard size={18} className="mr-2" /> },
         { name: "Reported Issues", path: "/dashboard/reports", icon: <Inbox size={18} className="mr-2" /> },
         { name: "Data Sources", path: "/dashboard/data-sources", icon: <Database size={18} className="mr-2" /> },
         { name: "Task Management", path: "/dashboard/tasks", icon: <CheckSquare size={18} className="mr-2" /> },
@@ -84,7 +84,7 @@ const Navbar = () => {
             <div className="container-tight flex items-center h-20 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
                 {/* Logo Section - Anchor Left */}
                 <div className="flex-1 flex items-center justify-start">
-                    <Link to={isLoggedIn ? (currentUser?.role === 'COMMUNITY' ? '/dashboard/member' : '/dashboard') : "/"} className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
+                    <Link to={isLoggedIn ? (currentUser?.role === 'COMMUNITY' ? '/dashboard/member' : currentUser?.role === 'NGO' ? '/dashboard/ngo' : '/dashboard') : "/"} className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
                         <img
                             src="/favicon.ico"
                             alt="HopeConnect Logo"
