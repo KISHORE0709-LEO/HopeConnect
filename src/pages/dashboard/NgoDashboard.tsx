@@ -45,20 +45,20 @@ const recentActivity = [
 // ── Helpers ───────────────────────────────────────────────────────────
 const getPriorityStyles = (p: string) => {
   switch(p) {
-    case "Critical": return "bg-red-50 text-red-700 border-red-300";
-    case "High": return "bg-orange-50 text-orange-700 border-orange-300";
-    case "Medium": return "bg-yellow-50 text-yellow-700 border-yellow-300";
-    default: return "bg-blue-50 text-blue-700 border-blue-300";
+    case "Critical": return "bg-red-600 text-white border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "High": return "bg-orange-500 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "Medium": return "bg-yellow-400 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    default: return "bg-blue-300 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
   }
 };
 
 const getStatusStyles = (s: string) => {
   switch(s) {
-    case "Pending": return "text-orange-700 bg-orange-50 border-orange-300 border-2";
-    case "Verified": return "text-blue-700 bg-blue-50 border-blue-300 border-2";
-    case "In Progress": return "text-purple-700 bg-purple-50 border-purple-300 border-2";
-    case "Resolved": return "text-green-700 bg-green-50 border-green-300 border-2";
-    default: return "text-foreground bg-accent border-foreground/20 border-2";
+    case "Pending": return "text-orange-900 bg-orange-200 border-orange-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "Verified": return "text-blue-900 bg-blue-200 border-blue-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "In Progress": return "text-purple-900 bg-purple-200 border-purple-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "Resolved": return "text-green-900 bg-green-300 border-green-600 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    default: return "text-foreground bg-accent border-foreground border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
   }
 };
 
@@ -76,26 +76,28 @@ export default function NgoDashboard() {
       <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-10 space-y-10 relative z-10">
         
         {/* ── Header Area ── */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 bg-card border-2 border-foreground rounded-3xl p-8 shadow-pop relative overflow-hidden">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 bg-primary text-primary-foreground border-2 border-foreground rounded-3xl p-8 shadow-pop relative overflow-hidden">
           
+          <div className="absolute top-0 right-0 w-1/3 h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none" />
+
           <div className="relative z-10 w-full flex flex-col md:flex-row justify-between items-start md:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent border border-foreground/10 text-foreground text-xs font-bold uppercase tracking-widest rounded-full mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-background text-foreground border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] text-xs font-black uppercase tracking-widest rounded-full mb-4">
                 <Activity size={14} className="text-primary" /> Operations Center
               </div>
               <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
                 Admin Dashboard
               </h1>
-              <p className="text-foreground/70 font-medium mt-3 max-w-xl text-lg">
+              <p className="text-primary-foreground/80 font-medium mt-3 max-w-xl text-lg">
                 Manage community pulses, deploy resources cleanly, and resolve issues in real-time.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 relative z-10 mt-6 md:mt-0 shrink-0">
-              <button className="flex items-center gap-2 px-5 py-2.5 bg-card border-2 border-foreground text-foreground rounded-xl shadow-pop-sm hover:-translate-y-[1px] hover:shadow-none transition-all font-bold text-sm">
+              <button className="flex items-center gap-2 px-5 py-2.5 bg-background border-2 border-foreground text-foreground rounded-xl shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:-translate-y-[1px] hover:shadow-none transition-all font-bold text-sm">
                 <Calendar size={16} /> Filters
               </button>
-              <button className="flex items-center gap-2 px-5 py-2.5 bg-foreground text-background border-2 border-foreground rounded-xl shadow-pop-sm hover:-translate-y-[1px] hover:shadow-none transition-all font-black text-sm">
+              <button className="flex items-center gap-2 px-5 py-2.5 bg-foreground text-background border-2 border-foreground rounded-xl shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:-translate-y-[1px] hover:shadow-none transition-all font-black text-sm">
                 <Target size={16} /> Export
               </button>
             </div>
@@ -105,24 +107,24 @@ export default function NgoDashboard() {
         {/* ── 1. Top Summary Cards (Clean & Neat) ── */}
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
           {[
-            { label: "New Alerts", val: "24", icon: <Bell className="text-blue-500" size={24} />, border: "border-blue-200", bg: "bg-blue-50" },
-            { label: "Verifications", val: "12", icon: <ShieldAlert className="text-yellow-600" size={24} />, border: "border-yellow-200", bg: "bg-yellow-50" },
-            { label: "Active Ops", val: "45", icon: <CheckCircle2 className="text-purple-500" size={24} />, border: "border-purple-200", bg: "bg-purple-50" },
-            { label: "Resolved", val: "18", icon: <TrendingUp className="text-green-500" size={24} />, border: "border-green-200", bg: "bg-green-50" },
-            { label: "Critical Priority", val: "3", icon: <AlertTriangle className="text-red-500" size={24} />, border: "border-red-500", bg: "bg-red-50", highlight: true },
+            { label: "New Alerts", val: "24", icon: <Bell className="text-primary-foreground" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-primary", textWhite: true },
+            { label: "Verifications", val: "12", icon: <ShieldAlert className="text-black" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-yellow-400", isYellow: true },
+            { label: "Active Ops", val: "45", icon: <Activity className="text-primary-foreground" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-primary", textWhite: true },
+            { label: "Resolved", val: "18", icon: <CheckCircle2 className="text-black" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-yellow-400", isYellow: true },
+            { label: "Critical Priority", val: "3", icon: <AlertTriangle className="text-white" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-red-600", textWhite: true, highlight: true },
           ].map((stat, i) => (
             <div key={i} className={cn(
-              "group relative bg-card border-2 border-foreground p-6 rounded-2xl shadow-pop-sm flex flex-col justify-between transition-all hover:-translate-y-[1px] hover:shadow-none",
-              stat.highlight ? "border-red-500 ring-2 ring-red-500/20" : ""
+              "group relative border-2 border-foreground p-6 rounded-2xl shadow-pop-sm flex flex-col justify-between transition-all hover:-translate-y-[1px] hover:shadow-none",
+              stat.highlight ? "ring-4 ring-red-500/30 bg-card" : stat.textWhite ? "bg-primary text-primary-foreground" : stat.isYellow ? "bg-yellow-400 text-black shadow-[4px_4px_0px_rgba(0,0,0,1)]" : "bg-card"
             )}>
               <div className="flex items-start justify-between mb-4">
-                <div className={cn("p-2.5 rounded-xl border-2 shadow-sm", stat.border, stat.bg)}>
+                <div className={cn("p-2.5 rounded-xl border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] bg-background/20", stat.border, stat.bg)}>
                   {stat.icon}
                 </div>
               </div>
               <div className="mt-auto">
                 <p className="text-4xl font-black tracking-tighter mb-1">{stat.val}</p>
-                <p className="text-sm font-bold text-foreground/60">{stat.label}</p>
+                <p className={cn("text-sm font-bold", stat.textWhite ? "text-primary-foreground/80" : stat.isYellow ? "text-black/70" : "text-foreground/60")}>{stat.label}</p>
               </div>
             </div>
           ))}
@@ -149,26 +151,27 @@ export default function NgoDashboard() {
           
           {/* ── 3. Left Section: Incoming Issues Map/Table (7 cols) ── */}
           <div className="xl:col-span-7 space-y-6">
-            <div className="bg-card border-2 border-foreground rounded-2xl shadow-pop overflow-hidden flex flex-col h-[850px]">
+            <div className="bg-card border-2 border-foreground rounded-2xl shadow-[4px_4px_0px_rgba(0,0,0,1)] overflow-hidden flex flex-col h-[850px]">
               
               {/* Header & Controls */}
-              <div className="p-6 border-b-2 border-foreground bg-accent/30 flex flex-col sm:flex-row gap-4 justify-between items-center">
-                <div className="flex items-center gap-3 w-full sm:w-auto">
-                  <h2 className="text-xl font-black">Field Reports</h2>
-                  <span className="bg-foreground text-background px-3 py-1 rounded-full text-xs font-bold shadow-sm">124 Live</span>
+              <div className="p-6 border-b-4 border-foreground bg-primary text-primary-foreground flex flex-col sm:flex-row gap-4 justify-between items-center relative">
+                <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none" />
+                <div className="flex items-center gap-3 w-full sm:w-auto relative z-10">
+                  <h2 className="text-2xl font-black uppercase tracking-tight text-white">Field Reports</h2>
+                  <span className="bg-yellow-400 text-black px-4 py-1.5 rounded-full text-xs font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] border-2 border-black">124 Live</span>
                 </div>
                 
-                <div className="flex w-full sm:w-auto gap-3">
+                <div className="flex w-full sm:w-auto gap-3 relative z-10">
                   <div className="flex-1 relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/50 transition-colors" size={16} />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black transition-colors" size={16} />
                     <input 
                       type="text" 
                       placeholder="Search ID..." 
-                      className="w-full pl-10 pr-4 py-2 bg-background border-2 border-foreground rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary shadow-sm transition-all"
+                      className="w-full pl-10 pr-4 py-2.5 bg-yellow-400 border-2 border-foreground rounded-xl text-sm font-black text-black placeholder:text-black/60 focus:outline-none focus:ring-2 focus:ring-black shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all"
                     />
                   </div>
-                  <button className="px-4 py-2 border-2 border-foreground rounded-xl flex items-center justify-center gap-2 font-bold text-sm bg-card hover:bg-accent shadow-sm transition-all">
-                    <Filter size={16} />
+                  <button className="px-5 py-2.5 border-2 border-foreground rounded-xl flex items-center justify-center gap-2 font-black text-sm bg-white text-black hover:bg-black hover:text-white shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all hover:-translate-y-[1px]">
+                    <Filter size={18} />
                   </button>
                 </div>
               </div>
@@ -176,15 +179,15 @@ export default function NgoDashboard() {
               {/* Refined Table List */}
               <div className="flex-1 overflow-y-auto w-full custom-scrollbar bg-background">
                 <table className="w-full text-left whitespace-nowrap border-collapse">
-                  <thead className="bg-accent/30 sticky top-0 z-20 backdrop-blur-md">
-                    <tr className="border-b-2 border-foreground font-bold text-foreground/60 uppercase text-[10px]">
+                  <thead className="bg-blue-50 sticky top-0 z-20 shadow-sm border-b-2 border-foreground">
+                    <tr className="font-black text-black uppercase tracking-widest text-[10px]">
                       <th className="p-4 px-6 pt-5 pb-3">Identity</th>
                       <th className="p-4 pt-5 pb-3">Location</th>
                       <th className="p-4 pt-5 pb-3 text-center">Status</th>
                       <th className="p-4 pt-5 pb-3 hidden md:table-cell text-right">Age</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-foreground/10">
+                  <tbody className="divide-y-2 divide-foreground/20">
                     {issues.map(iss => {
                       const isSelected = selectedIssue.id === iss.id;
                       return (
@@ -199,35 +202,38 @@ export default function NgoDashboard() {
                         )}
                       >
                         <td className="p-4 px-6">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl border border-foreground/20 bg-background flex items-center justify-center shrink-0">
-                              <div className="text-foreground/70">{iss.icon}</div>
+                          <div className="flex items-center gap-4">
+                            <div className={cn(
+                              "w-12 h-12 rounded-xl border-2 border-foreground flex items-center justify-center shrink-0 shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-colors",
+                              isSelected ? "bg-primary text-white" : "bg-white text-black"
+                            )}>
+                              {iss.icon}
                             </div>
                             <div className="overflow-hidden">
-                              <p className="font-bold text-sm text-foreground truncate w-[160px] md:w-[200px]">{iss.title}</p>
-                              <p className="text-[11px] font-medium text-foreground/50">{iss.id} • {iss.category}</p>
+                              <p className={cn("font-black text-base truncate w-[160px] md:w-[200px]", isSelected ? "text-primary" : "text-foreground")}>{iss.title}</p>
+                              <p className="text-[10px] font-bold text-foreground/60 tracking-wider uppercase mt-1">{iss.id} • {iss.category}</p>
                             </div>
                           </div>
                         </td>
                         <td className="p-4">
-                          <div className="flex items-center gap-1.5 text-xs font-medium text-foreground/80">
-                            <MapPin size={12} className="text-primary"/>
+                          <div className="inline-flex items-center gap-2 text-xs font-black uppercase text-foreground bg-accent border-2 border-foreground px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,0.5)]">
+                            <MapPin size={14} className="text-primary"/>
                             {iss.location}
                           </div>
                         </td>
                         <td className="p-4">
-                          <div className="flex flex-col items-center gap-1.5">
-                             <span className={cn("px-2 py-0.5 rounded text-[10px] font-bold border", getPriorityStyles(iss.priority))}>
+                          <div className="flex flex-col items-center justify-center gap-2">
+                             <span className={cn("px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest", getPriorityStyles(iss.priority))}>
                                {iss.priority}
                              </span>
-                             <span className={cn("px-2 py-0.5 rounded text-[10px] font-bold border", getStatusStyles(iss.status))}>
+                             <span className={cn("px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest", getStatusStyles(iss.status))}>
                                {iss.status}
                              </span>
                           </div>
                         </td>
                         <td className="p-4 hidden md:table-cell text-right">
-                          <div className="inline-flex items-center gap-1 font-medium text-foreground/50 text-[11px]">
-                             {iss.time}
+                          <div className="inline-flex items-center gap-1.5 font-bold text-black text-[11px] bg-yellow-400 px-3 py-1.5 rounded-lg border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                             <Clock size={14} /> {iss.time}
                           </div>
                         </td>
                       </tr>
@@ -240,15 +246,15 @@ export default function NgoDashboard() {
             {/* Quick Action Panel */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { label: "Dispatch Area Alert", icon: <Megaphone size={18} /> },
-                { label: "Create Action Task", icon: <Crosshair size={18} /> },
-                { label: "Assign Resources", icon: <UserPlus size={18} /> },
+                { label: "Dispatch Area Alert", icon: <Megaphone size={20} />, bg: "bg-red-600", text: "text-white" },
+                { label: "Create Action Task", icon: <Crosshair size={20} />, bg: "bg-yellow-400", text: "text-black" },
+                { label: "Assign Resources", icon: <UserPlus size={20} />, bg: "bg-primary", text: "text-primary-foreground" },
               ].map((btn, i) => (
-                <button key={i} className="bg-card border-2 border-foreground p-4 rounded-xl shadow-pop-sm hover:-translate-y-[1px] hover:shadow-none transition-all flex items-center justify-center gap-3 text-center group">
-                  <div className="p-2 rounded-lg bg-accent text-foreground group-hover:bg-foreground group-hover:text-background transition-colors border border-foreground/10">
+                <button key={i} className="bg-card border-2 border-foreground py-5 px-4 rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-[1px] hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all flex flex-col items-center justify-center gap-3 text-center group">
+                  <div className={cn("p-3 rounded-xl border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] group-hover:scale-110 transition-transform", btn.bg, btn.text)}>
                     {btn.icon}
                   </div>
-                  <span className="text-xs font-bold">{btn.label}</span>
+                  <span className="text-xs font-black uppercase tracking-widest">{btn.label}</span>
                 </button>
               ))}
             </div>
@@ -269,7 +275,7 @@ export default function NgoDashboard() {
                   className={cn(
                     "flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-lg font-bold text-xs transition-all",
                     activeTab === tab.name 
-                       ? "bg-card text-foreground shadow-sm border border-foreground/10" 
+                       ? "bg-primary text-primary-foreground shadow-sm border border-foreground/10" 
                        : "bg-transparent text-foreground/60 hover:text-foreground"
                   )}
                  >
@@ -284,87 +290,72 @@ export default function NgoDashboard() {
                 // ── Issue Details Engine ──
                 <div className="space-y-6 animate-in slide-in-from-right-4 fade-in duration-300">
                   
-                  {/* Image Block */}
-                  <div className="w-full h-48 bg-accent/50 border border-foreground/10 rounded-xl overflow-hidden relative group">
-                    {selectedIssue.img ? (
-                      <img src={selectedIssue.img} alt="Issue" className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center flex-col text-foreground/30 font-bold text-sm">
-                         <AlertTriangle size={36} className="mb-2 opacity-50" />
-                         <span>No Photo Attached</span>
+                  {/* Mega Hero Issue Block */}
+                  <div className="w-full bg-yellow-400 border-2 border-foreground rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] overflow-hidden relative group">
+                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20" />
+                    <div className="p-5 relative z-10">
+                      <div className="flex items-center gap-2 mb-3">
+                         <span className="px-3 py-1 bg-black text-yellow-400 rounded-lg text-xs font-black uppercase tracking-widest border border-yellow-400 shadow-[2px_2px_0px_rgba(255,255,0,0.5)]">{selectedIssue.category}</span>
+                         <span className={cn("px-3 py-1 bg-white text-black border-2 border-black rounded-lg text-[10px] font-black uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)]", getPriorityStyles(selectedIssue.priority))}>{selectedIssue.priority} Priority</span>
                       </div>
-                    )}
-                    
-                    <div className="absolute top-3 left-3 flex gap-2">
-                       <span className={cn("px-3 py-1 rounded-md text-[10px] font-bold border bg-background/80 backdrop-blur-sm", getPriorityStyles(selectedIssue.priority).replace('bg-', 'text-'))}>
-                         {selectedIssue.priority} Priority
-                       </span>
-                    </div>
-                  </div>
-
-                  {/* Header Text */}
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                       <span className="px-2 py-0.5 bg-accent rounded text-[10px] font-bold text-foreground/60 uppercase">{selectedIssue.category}</span>
-                       <span className={cn("px-2 py-0.5 rounded text-[10px] font-bold border", getStatusStyles(selectedIssue.status))}>{selectedIssue.status}</span>
-                    </div>
-                    <h2 className="text-2xl font-black leading-tight">{selectedIssue.title}</h2>
-                    <div className="flex items-center gap-4 mt-3 text-xs font-medium text-foreground/60">
-                      <span className="flex items-center gap-1.5"><Clock size={14} /> {selectedIssue.time}</span>
-                      <span className="flex items-center gap-1.5"><MapPin size={14} /> Lat: {selectedIssue.lat.toFixed(3)}, Lng: {selectedIssue.lng.toFixed(3)}</span>
+                      <h2 className="text-3xl font-black leading-none text-black tracking-tighter uppercase">{selectedIssue.title}</h2>
+                      <div className="flex items-center gap-4 mt-3 text-xs font-bold text-black/80 bg-yellow-500/50 p-2 rounded-lg border-2 border-dashed border-black">
+                        <span className="flex items-center gap-1.5"><Clock size={16} /> Reported {selectedIssue.time}</span>
+                        <span className="flex items-center gap-1.5"><MapPin size={16} /> LLL: {selectedIssue.lat.toFixed(3)}, {selectedIssue.lng.toFixed(3)}</span>
+                      </div>
                     </div>
                   </div>
 
                   {/* Description Box */}
-                  <div className="bg-accent/20 border-l-4 border-foreground/20 p-4 rounded-r-xl">
-                     <p className="text-sm text-foreground/80 leading-relaxed">
+                  <div className="bg-primary/5 text-foreground border-l-8 border-primary p-5 rounded-r-xl shadow-sm">
+                     <p className="text-base font-semibold leading-relaxed">
                        {selectedIssue.desc}
                      </p>
                   </div>
 
                   {/* Duplicate Detection AI Bonus */}
-                  <div className="flex items-center justify-between p-3 bg-primary/5 border border-primary/20 rounded-xl relative overflow-hidden group">
-                    <div className="flex items-center gap-3 text-primary">
-                      <div className="bg-primary/10 p-1.5 rounded-lg"><Zap size={16} /></div>
+                  <div className="flex items-center justify-between p-4 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-[4px_4px_0px_rgba(0,0,0,1)] relative overflow-hidden group hover:scale-[1.01] transition-transform">
+                    <div className="flex items-center gap-3 text-primary-foreground z-10">
+                      <div className="bg-white/20 p-2 rounded-xl border-2 border-white/30 backdrop-blur-sm"><Zap size={20} className="text-white" /></div>
                       <div>
-                        <p className="font-bold text-xs">AI Match</p>
-                        <p className="text-[11px] opacity-80">5 similar robust reports clustered nearby</p>
+                        <p className="font-black uppercase tracking-widest text-sm text-yellow-300 shadow-yellow-900 drop-shadow-md">AI Intelligence</p>
+                        <p className="text-xs font-bold opacity-90 text-white mt-1">5 similar robust reports clustered nearby</p>
                       </div>
                     </div>
-                    <button className="px-3 py-1.5 bg-background text-primary font-bold text-xs rounded-lg border border-primary/20 shadow-sm hover:bg-primary/5 transition-colors">Review Merge</button>
+                    <button className="z-10 px-4 py-2 bg-yellow-400 text-black font-black uppercase text-xs rounded-xl border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:-translate-y-[1px] transition-transform">Review Merge</button>
                   </div>
 
                   {/* Action Buttons */}
                   <div>
-                    <h4 className="text-xs font-bold uppercase text-foreground/50 mb-3">Status Control</h4>
-                    <div className="grid grid-cols-2 gap-2">
-                       <button className="py-2.5 border border-foreground/20 bg-background text-foreground font-bold rounded-xl hover:bg-accent transition-colors shadow-sm text-xs">Acknowledge</button>
-                       <button className="py-2.5 border border-purple-200 bg-purple-50 text-purple-700 font-bold rounded-xl hover:bg-purple-100 transition-colors shadow-sm text-xs">Initiate Fix</button>
-                       <button className="py-2.5 border-2 border-green-500 bg-green-50 text-green-700 font-bold rounded-xl flex items-center justify-center gap-2 col-span-2 shadow-sm hover:bg-green-100 transition-colors text-xs">
-                         <CheckCircle2 size={16} /> Resolve Issue
+                    <h4 className="text-[10px] font-black uppercase text-foreground/50 mb-3 tracking-widest">Execute Status Link</h4>
+                    <div className="grid grid-cols-2 gap-3">
+                       <button className="py-3 border-2 border-foreground bg-white text-black font-black rounded-xl hover:bg-black hover:text-white transition-colors shadow-[2px_2px_0px_rgba(0,0,0,1)] uppercase text-xs">Acknowledge</button>
+                       <button className="py-3 border-2 border-foreground bg-white text-black font-black rounded-xl hover:bg-black hover:text-white transition-colors shadow-[2px_2px_0px_rgba(0,0,0,1)] uppercase text-xs">Initiate Fix</button>
+                       <button className="py-3 border-2 border-foreground bg-yellow-400 text-black font-black rounded-xl flex items-center justify-center gap-2 col-span-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-yellow-500 transition-all uppercase tracking-widest text-sm">
+                         <CheckCircle2 size={18} /> Rescind & Resolve
                        </button>
                     </div>
                   </div>
 
                   {/* Nearby Commandos (Volunteers) */}
-                  <div className="pt-2 border-t border-foreground/10">
-                     <h4 className="text-xs font-bold uppercase text-foreground/50 mb-4 flex justify-between items-center">
+                  <div className="pt-4 border-t-2 border-foreground/10">
+                     <h4 className="text-[10px] font-black uppercase text-foreground/50 mb-4 flex justify-between items-center tracking-widest">
                        <span>Available Resources</span>
                      </h4>
-                     <div className="space-y-2">
+                     <div className="space-y-3">
                         {volunteers.map((vol, i) => (
-                          <div key={i} className="flex justify-between items-center bg-background border border-foreground/10 p-2.5 rounded-xl hover:border-foreground/30 transition-colors shadow-sm">
-                            <div className="flex items-center gap-3">
-                               <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-xs font-bold">{vol.name[0]}</div>
+                          <div key={i} className="flex justify-between items-center bg-background border-2 border-foreground p-3 rounded-xl hover:shadow-[4px_4px_0px_rgba(0,0,0,0.2)] transition-shadow">
+                            <div className="flex items-center gap-4">
+                               <div className="w-10 h-10 rounded-xl bg-primary text-primary-foreground border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] flex items-center justify-center text-sm font-black">{vol.name[0]}</div>
                                <div>
-                                 <p className="font-bold text-sm leading-none">{vol.name}</p>
-                                 <div className="flex items-center gap-2 mt-1 -mb-1">
-                                    <span className="text-[10px] font-medium text-foreground/50">{vol.distance}</span>
-                                    <div className="flex items-center gap-1"><div className={cn("w-1.5 h-1.5 rounded-full", vol.statusColor)} /> <span className="text-[10px] text-foreground/50 font-medium">{vol.availability}</span></div>
+                                 <p className="font-black text-sm uppercase tracking-wide">{vol.name}</p>
+                                 <div className="flex items-center gap-2 mt-1">
+                                    <span className="text-[10px] font-bold bg-accent border border-foreground/10 px-2 py-0.5 rounded text-foreground/70">{vol.distance}</span>
+                                    <div className="flex items-center gap-1 font-black text-[9px] uppercase"><div className={cn("w-2 h-2 rounded-full border border-foreground", vol.statusColor)} /> {vol.availability}</div>
                                  </div>
                                </div>
                             </div>
-                            <button className="px-3 py-1.5 bg-foreground text-background text-[11px] font-bold rounded-lg hover:bg-foreground/90 transition-colors shadow-sm">
+                            <button className="px-5 py-2 bg-primary text-primary-foreground border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] text-xs font-black uppercase rounded-lg hover:-translate-y-[1px] hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] transition-all">
                               Assign
                             </button>
                           </div>
@@ -378,14 +369,14 @@ export default function NgoDashboard() {
                 <div className="space-y-6 animate-in slide-in-from-left-4 fade-in duration-300">
                   
                   {/* Super AI Insight Card */}
-                  <div className="bg-primary/5 p-5 rounded-xl border border-primary/20 relative overflow-hidden group">
-                     <h3 className="font-bold text-sm text-primary flex items-center gap-2 mb-2">
-                       <Zap size={16} /> Data Insight
+                  <div className="bg-primary text-primary-foreground p-5 rounded-xl border-2 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] relative overflow-hidden group">
+                     <h3 className="font-black text-sm flex items-center gap-2 mb-2 uppercase tracking-wide">
+                       <Zap size={16} className="text-primary-foreground" /> Data Insight
                      </h3>
-                     <p className="text-sm font-medium text-foreground/80 leading-relaxed mb-4">
-                       Garbage overflow reports increased by <span className="font-bold text-foreground">40%</span> in Central Zone over the last 3 days. High correlation with public market schedules.
+                     <p className="text-sm font-medium leading-relaxed mb-4 text-primary-foreground/90">
+                       Garbage overflow reports increased by <span className="font-black text-foreground bg-background px-1.5 py-0.5 rounded">40%</span> in Central Zone over the last 3 days. High correlation with public market schedules.
                      </p>
-                     <button className="text-xs bg-primary text-primary-foreground px-4 py-2 rounded-lg font-bold shadow-sm hover:opacity-90 transition-opacity">Schedule Cleanup Directive</button>
+                     <button className="text-xs bg-background text-foreground w-full py-2.5 border-2 border-foreground rounded-lg font-black uppercase tracking-wider shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:-translate-y-[1px] transition-transform">Schedule Cleanup Directive</button>
                   </div>
 
                   {/* Mega Chart */}
