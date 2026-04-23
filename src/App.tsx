@@ -28,6 +28,7 @@ import ReportIssue from "./pages/dashboard/ReportIssue.tsx";
 import MyRequests from "./pages/dashboard/MyRequests.tsx";
 import StatusUpdates from "./pages/dashboard/StatusUpdates.tsx";
 import NgoDashboard from "./pages/dashboard/NgoDashboard.tsx";
+import NgoIssues from "./pages/dashboard/NgoIssues.tsx";
 
 const queryClient = new QueryClient();
 
@@ -61,6 +62,7 @@ const App = () => (
               <Route path="/dashboard/directory" element={<VolunteerDirectory />} />
               <Route path="/dashboard/tasks" element={<TaskManagement />} />
               <Route path="/dashboard/ngo" element={<NgoDashboard />} />
+              <Route path="/dashboard/ngo/issues" element={<NgoIssues />} />
 
               {/* Catch-all */}
               <Route path="*" element={<NotFound />} />
