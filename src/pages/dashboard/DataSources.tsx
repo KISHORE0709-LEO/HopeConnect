@@ -2,20 +2,20 @@ import React, { useState } from "react";
 import { 
   UploadCloud, Settings, Wifi, MessageSquare, Satellite,
   AlertTriangle, FileText, FileSpreadsheet, Image as ImageIcon,
-  CheckCircle2, Loader2, XCircle, Share2, Plus, Database
+  CheckCircle2, Loader2, XCircle, Share2, Plus, Database, Info, Zap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const activeConnections = [
-  { name: "IoT Water Sensors", desc: "Live • 12 active hubs", icon: <Wifi size={24} className="text-white"/>, status: "active", bg: "bg-primary border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
-  { name: "SMS Gateway", desc: "Live • Region A & B", icon: <MessageSquare size={24} className="text-black"/>, status: "active", bg: "bg-yellow-400 border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
-  { name: "ESA Sentinel-2", desc: "Re-authentication Required", icon: <Satellite size={24} className="text-white"/>, status: "error", bg: "bg-red-600 border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
+  { name: "IoT Water Sensors", desc: "12 active telemetry hubs", sync: "Last updated: 5 mins ago", icon: <Wifi size={24} className="text-white"/>, status: "Live", bg: "bg-primary border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", statusColor: "bg-green-500" },
+  { name: "SMS Gateway", desc: "Region A & B reporting", sync: "Last updated: 12 mins ago", icon: <MessageSquare size={24} className="text-black"/>, status: "Syncing", bg: "bg-yellow-400 border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", statusColor: "bg-yellow-500" },
+  { name: "ESA Sentinel-2", desc: "Satellite API feed", sync: "Last sync failed 2h ago", icon: <Satellite size={24} className="text-white"/>, status: "Error", bg: "bg-red-600 border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", statusColor: "bg-red-500" },
 ];
 
 const recentActivity = [
-  { name: "field_survey_v2.pdf", time: "2 mins ago", status: "Processing", icon: <FileText size={20} className="text-primary"/>, badge: "bg-primary text-white border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
-  { name: "logistics_data.xlsx", time: "1 hour ago", status: "Completed", icon: <FileSpreadsheet size={20} className="text-black"/>, badge: "bg-yellow-400 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
-  { name: "dam_inspection_01.jpg", time: "Yesterday", status: "Error", icon: <ImageIcon size={20} className="text-white"/>, badge: "bg-red-600 text-white border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
+  { name: "field_survey_v2.pdf", tag: "Survey Data", time: "2 mins ago", status: "Processing", icon: <FileText size={20} className="text-primary"/>, badge: "bg-primary text-white border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
+  { name: "logistics_data.xlsx", tag: "Resource Logs", time: "1 hour ago", status: "Completed", icon: <FileSpreadsheet size={20} className="text-black"/>, badge: "bg-yellow-400 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
+  { name: "dam_inspection_01.jpg", tag: "Inspection Image", time: "Yesterday", status: "Error", icon: <ImageIcon size={20} className="text-white"/>, badge: "bg-red-600 text-white border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]" },
 ];
 
 export default function DataSources() {
@@ -25,14 +25,21 @@ export default function DataSources() {
     <div className="min-h-screen bg-background pb-20 pt-28 font-sans">
       <div className="max-w-[1400px] mx-auto px-6">
         
-        {/* Header - Neo Brutalist */}
-        <div className="mb-8 flex items-center gap-4">
-           <div className="w-14 h-14 bg-yellow-400 text-black border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] rounded-xl flex items-center justify-center -rotate-3 shrink-0">
-             <Database size={28} />
-           </div>
-           <div>
-             <h1 className="text-4xl font-black uppercase text-foreground tracking-tighter">Data Sources</h1>
-             <p className="text-foreground/80 font-bold bg-accent/30 inline-block px-3 py-1 rounded-md border-2 border-foreground/20 mt-1 uppercase text-xs tracking-widest">Configure automated ingestion & uploads</p>
+        {/* Header - Refined Alignment & Hierarchy */}
+        <div className="mb-12">
+           <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-primary text-white border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] rounded-2xl flex items-center justify-center -rotate-3 shrink-0 mt-1">
+                 <Database size={32} />
+              </div>
+              <div className="flex flex-col gap-1">
+                 <h1 className="text-4xl font-black uppercase text-foreground tracking-tighter">Data Sources</h1>
+                 <h2 className="text-xl font-bold text-foreground/90 leading-tight">
+                    Manage how reports, files, and external systems send data to your platform.
+                 </h2>
+                 <p className="text-sm font-medium text-foreground/50 max-w-2xl mt-1">
+                    Data collected here helps detect issues, prioritize tasks, and support decision-making.
+                 </p>
+              </div>
            </div>
         </div>
 
@@ -63,7 +70,8 @@ export default function DataSources() {
                      <UploadCloud size={32} />
                   </div>
                   <h3 className="text-2xl font-black uppercase tracking-tight text-black mb-2">Drag and drop files here</h3>
-                  <p className="text-sm font-bold text-foreground/70 mb-8 max-w-sm">Support for field reports, satellite imagery, and community surveys. Max file size: 50MB.</p>
+                  <p className="text-sm font-bold text-foreground/70 mb-2 max-w-sm">Upload field reports, survey data, or inspection images.</p>
+                  <p className="text-xs font-black text-foreground/50 mb-8 max-w-sm border-2 border-foreground/10 px-3 py-1 bg-white rounded-lg shadow-sm">Supported: PDF, Excel, Images (Max: 50MB)</p>
                   <button className="bg-primary text-white font-black uppercase tracking-widest py-3 px-8 rounded-xl border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all">
                      Browse Files
                   </button>
@@ -77,21 +85,25 @@ export default function DataSources() {
               <div className="space-y-4 mb-8 flex-1">
                 {activeConnections.map((conn, i) => (
                   <div key={i} className="flex items-center justify-between p-4 border-2 border-foreground rounded-xl bg-accent/10 hover:bg-accent/30 transition-colors shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none">
-                     <div className="flex items-center gap-4">
-                        <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center shrink-0", conn.bg)}>
+                     <div className="flex items-start gap-4">
+                        <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mt-1", conn.bg)}>
                            {conn.icon}
                         </div>
                         <div>
-                           <p className="font-black text-black uppercase tracking-wide text-sm">{conn.name}</p>
-                           <p className="text-[10px] font-bold text-foreground/50 uppercase tracking-widest">{conn.desc}</p>
+                           <div className="flex items-center gap-2">
+                             <p className="font-black text-black uppercase tracking-wide text-sm">{conn.name}</p>
+                             <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest bg-accent border border-foreground/20 px-1.5 py-0.5 rounded shadow-sm"><div className={cn("w-1.5 h-1.5 rounded-full", conn.statusColor)}/> {conn.status}</span>
+                           </div>
+                           <p className="text-[10px] font-bold text-foreground/60 uppercase tracking-widest leading-tight mt-1">{conn.desc}</p>
+                           <p className="text-[9px] font-bold text-foreground/40 mt-1">{conn.sync}</p>
                         </div>
                      </div>
-                     {conn.status === 'error' ? (
-                        <div className="bg-red-600 text-white p-1.5 rounded-lg border-2 border-foreground">
+                     {conn.status === 'Error' ? (
+                        <div className="bg-red-600 text-white p-1.5 rounded-lg border-2 border-foreground shrink-0 self-center">
                            <AlertTriangle size={16} className="animate-pulse" />
                         </div>
                      ) : (
-                        <button className="bg-white text-black p-1.5 rounded-lg border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-black hover:text-white transition-colors">
+                        <button className="bg-white text-black p-1.5 rounded-lg border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-black hover:text-white transition-colors shrink-0 self-center">
                            <Settings size={16} />
                         </button>
                      )}
@@ -99,9 +111,17 @@ export default function DataSources() {
                 ))}
               </div>
 
-              <button className="w-full py-4 flex items-center justify-center gap-2 border-4 border-foreground bg-yellow-400 rounded-xl text-sm font-black uppercase text-black hover:bg-yellow-500 shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all">
-                 <Plus size={20} /> Add Connector
-              </button>
+              <div className="mt-auto">
+                 <div className="group relative">
+                   <button className="w-full py-4 flex items-center justify-center gap-2 border-4 border-foreground bg-yellow-400 rounded-xl text-sm font-black uppercase text-black hover:bg-yellow-500 shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all">
+                      <Plus size={20} /> Add Connector
+                   </button>
+                   <div className="absolute opacity-0 group-hover:opacity-100 transition-opacity -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black text-white text-[10px] font-bold px-2 py-1 rounded shadow-md pointer-events-none">
+                     Connect APIs, Sensors, external systems
+                   </div>
+                 </div>
+                 <p className="text-center text-[10px] font-bold text-foreground/50 mt-3 border border-foreground/10 py-1 bg-accent/20 rounded">Connect new data source (API, sensors, external systems)</p>
+              </div>
            </div>
         </div>
 
@@ -128,10 +148,13 @@ export default function DataSources() {
                        {recentActivity.map((act, i) => (
                          <tr key={i} className="group bg-accent/10">
                            <td className="py-3 px-3 flex items-center gap-3 border-y-2 border-l-2 border-foreground rounded-l-xl">
-                              <div className="p-2 bg-white rounded-lg border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                              <div className="p-2 bg-white rounded-lg border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] shrink-0">
                                  {act.icon}
                               </div>
-                              <span className="font-bold text-black">{act.name}</span>
+                              <div>
+                                <span className="font-bold text-black block">{act.name}</span>
+                                <span className="text-[9px] font-black uppercase text-foreground/40 tracking-widest bg-white border border-foreground/10 px-1.5 py-0.5 rounded shadow-sm inline-block mt-0.5">{act.tag}</span>
+                              </div>
                            </td>
                            <td className="py-3 text-foreground/60 font-bold border-y-2 border-foreground text-xs uppercase">{act.time}</td>
                            <td className="py-3 pr-3 text-right border-y-2 border-r-2 border-foreground rounded-r-xl">
@@ -183,15 +206,29 @@ export default function DataSources() {
                     </div>
                  </div>
 
-                 {/* Mini Stats */}
-                 <div className="flex gap-5">
-                    <div className="bg-white p-5 rounded-2xl flex-1 border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-none transition-all">
-                       <p className="text-[10px] uppercase font-black text-black/50 tracking-widest mb-1">Entity Count</p>
-                       <p className="text-4xl font-black text-black">14</p>
+                 {/* Mini Stats & Actions */}
+                 <div className="flex flex-col gap-4 mt-8">
+                    <div className="flex gap-5">
+                       <div className="bg-white p-5 rounded-2xl flex-1 border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-none transition-all">
+                          <p className="text-[10px] uppercase font-black text-black/50 tracking-widest mb-1">Entity Count</p>
+                          <p className="text-4xl font-black text-black">14</p>
+                       </div>
+                       <div className="bg-white p-5 rounded-2xl flex-1 border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-none transition-all">
+                          <p className="text-[10px] uppercase font-black text-black/50 tracking-widest mb-1">Compute Time</p>
+                          <p className="text-4xl font-black text-black">1.2s</p>
+                       </div>
                     </div>
-                    <div className="bg-white p-5 rounded-2xl flex-1 border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-none transition-all">
-                       <p className="text-[10px] uppercase font-black text-black/50 tracking-widest mb-1">Compute Time</p>
-                       <p className="text-4xl font-black text-black">1.2s</p>
+                    
+                    {/* 6. TAKE ACTION UPGRADE */}
+                    <div className="bg-white p-5 rounded-2xl border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] flex flex-col gap-3">
+                       <h4 className="text-[10px] uppercase font-black text-black/50 tracking-widest mb-1">Trigger Actions based on analysis</h4>
+                       <div className="flex flex-col sm:flex-row gap-3">
+                          <button className="flex-1 bg-primary text-white py-3 rounded-xl font-black text-xs uppercase tracking-widest border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-black hover:-translate-y-[1px] hover:shadow-none transition-all text-center">Create Task</button>
+                          <button className="flex-1 bg-yellow-400 text-black py-3 rounded-xl font-black text-xs uppercase tracking-widest border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-yellow-500 hover:-translate-y-[1px] hover:shadow-none transition-all text-center">Assign Team</button>
+                       </div>
+                       <div className="w-full flex justify-center mt-2 border-t-2 border-foreground/10 pt-3">
+                         <button className="text-[10px] font-black uppercase text-foreground bg-accent px-4 py-2 rounded-lg hover:bg-black hover:text-white transition-colors">View Source Data</button>
+                       </div>
                     </div>
                  </div>
 
