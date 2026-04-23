@@ -41,7 +41,7 @@ const Navbar = () => {
 
     const ngoLinks: NavLinkItem[] = [
         { name: "Dashboard", path: "/dashboard", icon: <LayoutDashboard size={18} className="mr-2" /> },
-        { name: "Incoming Reports", path: "/dashboard/reports", icon: <Inbox size={18} className="mr-2" /> },
+        { name: "Reported Issues", path: "/dashboard/reports", icon: <Inbox size={18} className="mr-2" /> },
         { name: "Data Sources", path: "/dashboard/data-sources", icon: <Database size={18} className="mr-2" /> },
         { name: "Task Management", path: "/dashboard/tasks", icon: <CheckSquare size={18} className="mr-2" /> },
         { name: "Volunteer Pool", path: "/dashboard/volunteers", icon: <Users size={18} className="mr-2" /> },
