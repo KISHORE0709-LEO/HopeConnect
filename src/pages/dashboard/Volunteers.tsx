@@ -381,24 +381,6 @@ const Volunteers = () => {
         </div>
       </div>
 
-      {/* ── Sticky Batch Footer ── */}
-      <div className="fixed bottom-0 left-0 w-full bg-card border-t-4 border-foreground p-4 z-50 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.2)]">
-        <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex gap-8">
-            <div className="space-y-1">
-              <p className="text-[9px] font-black uppercase tracking-widest text-foreground/40">Optimal Radius</p>
-              <p className="text-sm font-black uppercase">5.2 miles (Eastern)</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-[9px] font-black uppercase tracking-widest text-foreground/40">Success Probability</p>
-              <p className="text-sm font-black text-green-600 uppercase">98.4%</p>
-            </div>
-          </div>
-          <button className="w-full md:w-auto px-10 py-4 bg-primary text-primary-foreground border-2 border-foreground rounded-xl shadow-pop hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all font-black uppercase tracking-widest flex items-center justify-center gap-3">
-            Confirm AI Batch Deployment <ChevronRight size={20} />
-          </button>
-        </div>
-      </div>
     </div>
   );
 };
