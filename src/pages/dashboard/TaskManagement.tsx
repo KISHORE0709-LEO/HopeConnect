@@ -4,7 +4,7 @@ import {
   AlertCircle, Zap, MoreVertical, Search, Filter, 
   UserPlus, BarChart3, ArrowRight, Target, 
   ShieldAlert, Sparkles, MapPin, Calendar,
-  TrendingUp, Info
+  TrendingUp, Info, ListTodo, SlidersHorizontal
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -20,13 +20,14 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { toast } from "sonner";
 
 // ── Mock Data ─────────────────────────────────────────────────────────
 const summaryStats = [
-  { label: "Total Tasks", count: 42, icon: <ClipboardList />, color: "bg-blue-500" },
-  { label: "Unassigned", count: 12, icon: <AlertCircle />, color: "bg-red-500" },
-  { label: "In Progress", count: 18, icon: <Clock />, color: "bg-yellow-500" },
-  { label: "Active Volunteers", count: 156, icon: <Users />, color: "bg-green-500" },
+  { label: "Total Tasks", count: 42, icon: <ClipboardList />, color: "bg-primary", text: "text-white" },
+  { label: "Unassigned", count: 12, icon: <AlertCircle />, color: "bg-red-600", text: "text-white" },
+  { label: "In Progress", count: 18, icon: <Clock />, color: "bg-yellow-400", text: "text-black" },
+  { label: "Active Volunteers", count: 156, icon: <Users />, color: "bg-primary", text: "text-white" },
 ];
 
 const unassignedTasks = [
@@ -125,208 +126,241 @@ const TaskManagement = () => {
     setIsAssignModalOpen(true);
   };
 
+  const handleCreateTask = () => {
+    toast.success("Initializing Task Creator Wizard...");
+  };
+
+  const handleApplySuggestion = (taskTitle: string) => {
+    toast.info(`AI suggested parameters applied to: ${taskTitle}`);
+  };
+
+  const handleUpdateLog = (taskId: string) => {
+    toast.message(`Accessing update log for ${taskId}`, {
+      description: "Loading historical records and field notes...",
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-[#F0F2F5] pb-20 pt-28">
-      <div className="max-w-[1280px] mx-auto px-6">
+    <div className="min-h-screen bg-background pb-20 pt-28">
+      <div className="max-w-[1400px] mx-auto px-6">
         
-        {/* 1. HEADER SECTION */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
-          <div>
-            <h1 className="text-4xl font-black uppercase tracking-tighter text-foreground mb-2">Task Management</h1>
-            <p className="text-foreground/70 font-bold flex items-center gap-2">
-              <Sparkles className="text-primary" size={18} />
-              AI verified community issues ready for action.
-            </p>
+        {/* 1. HEADER SECTION (Styled like NgoDashboard) */}
+        <div className="bg-primary border-4 border-foreground rounded-3xl shadow-[8px_8px_0px_rgba(0,0,0,1)] relative overflow-hidden mb-12">
+          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none" />
+          <div className="px-8 py-10 relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="flex items-center gap-5 text-white">
+              <div className="w-16 h-16 bg-yellow-400 text-black border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] rounded-2xl flex items-center justify-center -rotate-3 shrink-0">
+                <ListTodo size={32} />
+              </div>
+              <div>
+                <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none mb-2">Task Management</h1>
+                <p className="text-white/90 font-bold bg-black px-3 py-1 rounded inline-block border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] text-sm">
+                  <Sparkles className="inline-block mr-2 text-yellow-400" size={16} />
+                  AI verified community issues ready for action.
+                </p>
+              </div>
+            </div>
+            <button 
+              onClick={handleCreateTask}
+              className="bg-yellow-400 text-black border-4 border-foreground shadow-[6px_6px_0px_rgba(0,0,0,1)] px-8 py-4 rounded-2xl font-black uppercase tracking-widest flex items-center gap-3 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95 shrink-0"
+            >
+              <Plus size={24} /> Create New Task
+            </button>
           </div>
-          <button className="bg-primary text-white border-4 border-foreground shadow-[6px_6px_0px_rgba(0,0,0,1)] px-8 py-4 rounded-2xl font-black uppercase tracking-widest flex items-center gap-3 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-            <Plus size={24} /> Create New Task
-          </button>
         </div>
 
         {/* 2. SUMMARY CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {summaryStats.map((stat, idx) => (
-            <div key={idx} className="bg-white border-4 border-foreground p-6 rounded-2xl shadow-[8px_8px_0px_rgba(0,0,0,1)] flex items-center gap-5">
-              <div className={cn("w-16 h-16 rounded-2xl flex items-center justify-center border-4 border-foreground shadow-[4px_4px_0px_rgba(0,0,0,1)] text-white", stat.color)}>
-                {React.cloneElement(stat.icon as React.ReactElement, { size: 32 })}
+            <div key={idx} className={cn(
+              "border-4 border-foreground p-6 rounded-2xl shadow-[4px_4px_0px_rgba(0,0,0,1)] flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-none min-h-[140px]",
+              stat.color,
+              stat.text
+            )}>
+              <div className="flex items-start justify-between">
+                <div className="p-2.5 rounded-xl border-2 border-foreground bg-white/20 shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
+                  {React.cloneElement(stat.icon as React.ReactElement, { size: 24 })}
+                </div>
               </div>
-              <div>
-                <p className="text-4xl font-black leading-none mb-1">{stat.count}</p>
-                <p className="text-xs font-black uppercase tracking-widest text-foreground/50">{stat.label}</p>
+              <div className="mt-4">
+                <p className="text-4xl font-black tracking-tighter leading-none mb-1">{stat.count}</p>
+                <p className="text-xs font-black uppercase tracking-widest opacity-80">{stat.label}</p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* 3. TASK COLUMNS */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12 text-black">
+        {/* 3. TASK COLUMNS (Wrapped in Boxes) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
           
-          {/* A. UNASSIGNED TASKS */}
-          <div className="space-y-6">
-            <div className="flex items-center justify-between mb-4">
+          {/* A. UNASSIGNED TASKS SECTION */}
+          <div className="bg-white border-4 border-foreground rounded-3xl shadow-[12px_12px_0px_rgba(0,0,0,1)] overflow-hidden">
+            <div className="p-6 border-b-4 border-foreground bg-red-600 text-white flex justify-between items-center">
               <h2 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
-                <AlertCircle className="text-red-500" /> Unassigned Tasks
-                <span className="bg-black text-white text-[10px] px-2 py-1 rounded border-2 border-foreground">{unassignedTasks.length}</span>
+                <AlertCircle size={24} /> Unassigned
               </h2>
-              <button className="text-xs font-black uppercase tracking-widest flex items-center gap-1 hover:text-primary transition-colors">
-                View All <ArrowRight size={14} />
-              </button>
+              <span className="bg-white text-black text-xs font-black px-3 py-1 rounded-full border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                {unassignedTasks.length} Issues
+              </span>
             </div>
-            
-            {unassignedTasks.map((task) => (
-              <div key={task.id} className={cn(
-                "bg-white border-4 border-foreground rounded-2xl p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)] relative group hover:-translate-y-1 transition-all",
-                task.priority === "Critical" && "border-red-600"
-              )}>
-                <div className="flex justify-between items-start mb-4">
-                  <span className={cn("px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-widest", getPriorityStyles(task.priority))}>
-                    {task.priority}
-                  </span>
-                  <button className="text-foreground/40 hover:text-foreground transition-colors"><MoreVertical size={20} /></button>
-                </div>
-                
-                <h3 className="text-xl font-black mb-2 uppercase leading-tight">{task.title}</h3>
-                <p className="text-sm font-bold text-foreground/70 mb-4 line-clamp-2">{task.desc}</p>
-                
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {task.tags.map(tag => (
-                    <span key={tag} className="bg-accent border-2 border-foreground px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider shadow-[2px_2px_0px_rgba(0,0,0,1)]">
-                      {tag}
+            <div className="p-6 space-y-6 bg-red-50/30">
+              {unassignedTasks.map((task) => (
+                <div key={task.id} className={cn(
+                  "bg-white border-2 border-foreground rounded-2xl p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)] relative transition-all hover:-translate-y-1",
+                  task.priority === "Critical" ? "border-red-600 ring-2 ring-red-100" : ""
+                )}>
+                  <div className="flex justify-between items-start mb-4">
+                    <span className={cn("px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-widest", getPriorityStyles(task.priority))}>
+                      {task.priority}
                     </span>
-                  ))}
-                </div>
-
-                <div className="space-y-4 mb-6">
-                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
-                    <span className="flex items-center gap-2"><Users size={14} className="text-primary"/> Volunteers Required</span>
-                    <span className="text-primary">{task.requiredVolunteers}</span>
+                    <button className="text-foreground/40 hover:text-foreground transition-colors"><MoreVertical size={20} /></button>
                   </div>
-                  <Progress value={task.progress} className="h-3 border-2 border-foreground rounded-full bg-accent" />
-                </div>
-
-                {/* AI Suggestion Box */}
-                <div className="bg-primary/5 border-2 border-dashed border-primary/50 p-4 rounded-xl mb-6 flex gap-4 items-center">
-                  <div className="bg-primary/10 p-2 rounded-lg text-primary">
-                    <Zap size={20} />
+                  
+                  <h3 className="text-xl font-black mb-2 uppercase leading-tight text-black">{task.title}</h3>
+                  <p className="text-sm font-bold text-foreground/70 mb-4 line-clamp-2">{task.desc}</p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {task.tags.map(tag => (
+                      <span key={tag} className="bg-accent border-2 border-foreground px-2 py-1 rounded text-[10px] font-black uppercase tracking-wider shadow-[2px_2px_0px_rgba(0,0,0,1)] text-black">
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                  <div>
-                    <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">AI Suggestion</p>
-                    <p className="text-xs font-bold">{task.aiSuggestion}</p>
-                  </div>
-                  <button className="ml-auto bg-white border-2 border-foreground text-[10px] font-black uppercase px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-black hover:text-white transition-all whitespace-nowrap">
-                    Apply
-                  </button>
-                </div>
 
-                <div className="flex items-center justify-between border-t-2 border-foreground/5 pt-4">
-                  <span className="text-[10px] font-black uppercase text-foreground/40 flex items-center gap-2">
-                    <Clock size={14} /> Pending for {task.sla}
-                  </span>
-                  <button 
-                    onClick={() => handleAssignClick(task)}
-                    className="bg-yellow-400 text-black border-2 border-foreground px-4 py-2 rounded-xl font-black text-xs uppercase tracking-widest shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all"
-                  >
-                    Assign Team
-                  </button>
+                  <div className="space-y-4 mb-6">
+                    <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-black">
+                      <span className="flex items-center gap-2"><Users size={14} className="text-primary"/> Volunteers Required</span>
+                      <span className="text-primary">{task.requiredVolunteers}</span>
+                    </div>
+                    <Progress value={task.progress} className="h-3 border-2 border-foreground rounded-full bg-accent" />
+                  </div>
+
+                  {/* AI Suggestion Box */}
+                  <div className="bg-primary/5 border-2 border-dashed border-primary/50 p-4 rounded-xl mb-6 flex gap-4 items-center">
+                    <div className="bg-primary/10 p-2 rounded-lg text-primary">
+                      <Zap size={20} />
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">AI Suggestion</p>
+                      <p className="text-xs font-bold text-black">{task.aiSuggestion}</p>
+                    </div>
+                    <button 
+                      onClick={() => handleApplySuggestion(task.title)}
+                      className="bg-white border-2 border-foreground text-[10px] font-black uppercase px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-black hover:text-white transition-all active:translate-y-0.5 active:shadow-none"
+                    >
+                      Apply
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t-2 border-foreground/5 pt-4">
+                    <span className="text-[10px] font-black uppercase text-foreground/40 flex items-center gap-2">
+                      <Clock size={14} /> {task.sla}
+                    </span>
+                    <button 
+                      onClick={() => handleAssignClick(task)}
+                      className="bg-primary text-white border-2 border-foreground px-4 py-2 rounded-xl font-black text-xs uppercase tracking-widest shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all active:scale-95"
+                    >
+                      Assign Team
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
-          {/* B. IN PROGRESS TASKS */}
-          <div className="space-y-6">
-            <div className="flex items-center justify-between mb-4">
+          {/* B. IN PROGRESS TASKS SECTION */}
+          <div className="bg-white border-4 border-foreground rounded-3xl shadow-[12px_12px_0px_rgba(0,0,0,1)] overflow-hidden">
+            <div className="p-6 border-b-4 border-foreground bg-yellow-400 text-black flex justify-between items-center">
               <h2 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
-                <Clock className="text-yellow-500" /> In Progress
-                <span className="bg-black text-white text-[10px] px-2 py-1 rounded border-2 border-foreground">{inProgressTasks.length}</span>
+                <Clock size={24} /> In Progress
               </h2>
+              <span className="bg-black text-white text-xs font-black px-3 py-1 rounded-full border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                {inProgressTasks.length} active
+              </span>
             </div>
-
-            {inProgressTasks.map((task) => (
-              <div key={task.id} className="bg-white border-4 border-foreground rounded-2xl p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)]">
-                <div className="flex justify-between items-start mb-4">
-                  <span className={cn("px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-widest", getPriorityStyles(task.priority))}>
-                    {task.priority}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <div className="flex -space-x-3">
-                      {task.volunteers.map((v, i) => (
-                        <Avatar key={i} className="border-2 border-foreground w-8 h-8">
-                          <AvatarImage src={v.avatar} />
-                          <AvatarFallback className="bg-primary text-white text-[10px] font-black">{v.name[0]}</AvatarFallback>
-                        </Avatar>
-                      ))}
-                      <div className="w-8 h-8 rounded-full bg-accent border-2 border-foreground flex items-center justify-center text-[10px] font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] relative z-10">+4</div>
+            <div className="p-6 space-y-6 bg-yellow-50/30">
+              {inProgressTasks.map((task) => (
+                <div key={task.id} className="bg-white border-2 border-foreground rounded-2xl p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all">
+                  <div className="flex justify-between items-start mb-4">
+                    <span className={cn("px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-widest", getPriorityStyles(task.priority))}>
+                      {task.priority}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <div className="flex -space-x-3">
+                        {task.volunteers.map((v, i) => (
+                          <Avatar key={i} className="border-2 border-foreground w-8 h-8">
+                            <AvatarImage src={v.avatar} />
+                            <AvatarFallback className="bg-primary text-white text-[10px] font-black">{v.name[0]}</AvatarFallback>
+                          </Avatar>
+                        ))}
+                        <div className="w-8 h-8 rounded-full bg-accent border-2 border-foreground flex items-center justify-center text-[10px] font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] relative z-10 text-black">+4</div>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <h3 className="text-xl font-black mb-2 uppercase leading-tight">{task.title}</h3>
-                
-                <div className="mb-6">
-                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest mb-2">
-                    <span>Task Flow Progress</span>
-                    <span className="text-primary">{task.progress}%</span>
+                  <h3 className="text-xl font-black mb-2 uppercase leading-tight text-black">{task.title}</h3>
+                  
+                  <div className="mb-6">
+                    <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest mb-2 text-black">
+                      <span>Task Flow Progress</span>
+                      <span className="text-primary">{task.progress}%</span>
+                    </div>
+                    <Progress value={task.progress} className="h-4 border-2 border-foreground rounded-full bg-accent" />
+                    <div className="flex justify-between text-[8px] font-black uppercase mt-2 opacity-50 text-black">
+                      <span>Unassigned</span>
+                      <span>Assigned</span>
+                      <span className="text-primary opacity-100">In Progress</span>
+                      <span>Completed</span>
+                    </div>
                   </div>
-                  <Progress value={task.progress} className="h-4 border-2 border-foreground rounded-full bg-accent" />
-                  <div className="flex justify-between text-[8px] font-black uppercase mt-2 opacity-50">
-                    <span>Unassigned</span>
-                    <span>Assigned</span>
-                    <span className="text-primary opacity-100">In Progress</span>
-                    <span>Completed</span>
+
+                  {/* AI Insight Section */}
+                  <div className="bg-primary text-white border-2 border-foreground p-4 rounded-xl mb-6 shadow-[4px_4px_0px_rgba(0,0,0,1)] relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 p-2 opacity-20 group-hover:scale-110 transition-transform">
+                      <Target size={40} />
+                    </div>
+                    <p className="text-[10px] font-black uppercase tracking-widest mb-1 text-yellow-400 flex items-center gap-2">
+                      <Sparkles size={14} /> AI Intelligence
+                    </p>
+                    <p className="text-xs font-bold leading-tight">{task.aiInsight}</p>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <button 
+                      onClick={() => handleUpdateLog(task.id)}
+                      className="flex-1 bg-white border-2 border-foreground py-2 rounded-xl font-black text-xs uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-none transition-all active:scale-95 text-black"
+                    >
+                      Update Log
+                    </button>
+                    <button className="flex-1 bg-white border-2 border-foreground py-2 rounded-xl font-black text-xs uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-none transition-all active:scale-95 text-black">
+                      View Details
+                    </button>
                   </div>
                 </div>
-
-                {/* AI Insight Section */}
-                <div className="bg-primary text-white border-2 border-foreground p-4 rounded-xl mb-6 shadow-[4px_4px_0px_rgba(0,0,0,1)] relative overflow-hidden">
-                  <div className="absolute top-0 right-0 p-2 opacity-20">
-                    <Target size={40} />
-                  </div>
-                  <p className="text-[10px] font-black uppercase tracking-widest mb-1 text-yellow-300 flex items-center gap-2">
-                    <Sparkles size={14} /> AI Intelligence
-                  </p>
-                  <p className="text-xs font-bold leading-tight">{task.aiInsight}</p>
-                </div>
-
-                <div className="flex gap-3">
-                  <button className="flex-1 bg-white border-2 border-foreground py-2 rounded-xl font-black text-xs uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all">Update Log</button>
-                  <button className="flex-1 bg-white border-2 border-foreground py-2 rounded-xl font-black text-xs uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all">View Details</button>
-                </div>
-              </div>
-            ))}
-
-            {/* Smart Suggestions Feed */}
-            <div className="bg-yellow-400 border-4 border-foreground p-6 rounded-2xl shadow-[8px_8px_0px_rgba(0,0,0,1)] mt-10">
-              <h4 className="text-lg font-black uppercase tracking-tight mb-4 flex items-center gap-2">
-                <Zap size={20} /> AI Ops Center
-              </h4>
-              <div className="space-y-4">
-                <div className="bg-white border-2 border-foreground p-4 rounded-xl flex justify-between items-center">
-                  <p className="text-xs font-bold italic line-clamp-1">"Resource bottleneck detected in Zone 4..."</p>
-                  <button className="bg-black text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-lg border-2 border-foreground">Resolve</button>
-                </div>
-                <div className="bg-white border-2 border-foreground p-4 rounded-xl flex justify-between items-center">
-                  <p className="text-xs font-bold italic line-clamp-1">"Team Echo is 15% faster today. Replicate?"</p>
-                  <button className="bg-black text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-lg border-2 border-foreground">Review</button>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
 
         {/* 4. ISSUE → TASK CONVERSION (Bottom Section) */}
-        <div className="bg-primary border-4 border-foreground rounded-3xl p-10 shadow-[12px_12px_0px_rgba(0,0,0,1)] text-white relative overflow-hidden">
+        <div className="bg-primary border-4 border-foreground rounded-3xl p-10 shadow-[8px_8px_0px_rgba(0,0,0,1)] text-white relative overflow-hidden mb-12">
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none" />
-          <div className="relative z-10 flex flex-col lg:flex-row justify-between items-center gap-8">
-            <div className="text-center lg:text-left">
+          <div className="relative z-10 flex flex-col lg:flex-row justify-between items-center gap-8 text-center lg:text-left">
+            <div>
               <h2 className="text-4xl font-black uppercase tracking-tighter mb-4">Convert Issues to Impact</h2>
               <p className="text-xl font-bold opacity-90 max-w-xl">Need to convert a community reported issue into an actionable task? Let AI help you triage.</p>
             </div>
             <div className="flex flex-wrap justify-center gap-4">
-              <button className="bg-yellow-400 text-black border-4 border-foreground px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all">
+              <button 
+                onClick={handleCreateTask}
+                className="bg-yellow-400 text-black border-4 border-foreground px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all active:scale-95"
+              >
                 Launch Task Creator
               </button>
-              <button className="bg-white text-black border-4 border-foreground px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all">
+              <button 
+                onClick={() => toast("Opening AI Insight Hub...")}
+                className="bg-white text-black border-4 border-foreground px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all active:scale-95"
+              >
                 View AI Suggestions
               </button>
             </div>
@@ -350,28 +384,28 @@ const TaskManagement = () => {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50" size={20} />
               <input 
                 type="text" 
-                placeholder="Search volunteers by name, skill, or distance..."
-                className="w-full pl-12 pr-4 py-4 bg-accent border-2 border-foreground rounded-xl font-black text-sm focus:outline-none shadow-[4px_4px_0px_rgba(0,0,0,1)]"
+                placeholder="Search volunteers by name, skill..."
+                className="w-full pl-12 pr-4 py-4 bg-accent border-2 border-foreground rounded-xl font-black text-sm focus:outline-none shadow-[4px_4px_0px_rgba(0,0,0,1)] text-black"
               />
             </div>
 
-            <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2">
+            <div className="space-y-4 max-h-[350px] overflow-y-auto pr-2 custom-scrollbar">
               <h4 className="text-[10px] font-black uppercase tracking-widest text-foreground/50 mb-2">Recommended Volunteers</h4>
               {potentialVolunteers.map((vol, i) => (
-                <div key={i} className="flex items-center justify-between p-4 bg-white border-2 border-foreground rounded-2xl hover:bg-primary/5 transition-colors group cursor-pointer">
+                <div key={i} className="flex items-center justify-between p-4 bg-white border-2 border-foreground rounded-2xl hover:bg-primary/5 transition-colors group cursor-pointer shadow-[4px_4px_0px_rgba(0,0,0,1)] mb-2">
                   <div className="flex items-center gap-4">
                     <div className="w-6 h-6 border-2 border-foreground bg-accent rounded flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
-                      {/* Checkbox mock */}
+                      <Plus size={14} />
                     </div>
                     <Avatar className="border-2 border-foreground">
                       <AvatarFallback className="font-black bg-primary text-white">{vol.name[0]}</AvatarFallback>
                     </Avatar>
                     <div>
-                      <p className="font-black uppercase text-sm">{vol.name}</p>
+                      <p className="font-black uppercase text-sm text-black">{vol.name}</p>
                       <div className="flex gap-2 mt-1">
-                        <span className="text-[10px] font-black uppercase flex items-center gap-1"><MapPin size={10}/> {vol.distance}</span>
+                        <span className="text-[10px] font-black uppercase flex items-center gap-1 text-black/60"><MapPin size={10}/> {vol.distance}</span>
                         {vol.skills.map(skill => (
-                          <span key={skill} className="bg-accent px-2 py-0.5 rounded text-[8px] font-black uppercase border border-foreground/10">{skill}</span>
+                          <span key={skill} className="bg-accent px-2 py-0.5 rounded text-[8px] font-black uppercase border border-foreground/10 text-black">{skill}</span>
                         ))}
                       </div>
                     </div>
@@ -400,13 +434,16 @@ const TaskManagement = () => {
               <Button 
                 variant="outline" 
                 onClick={() => setIsAssignModalOpen(false)}
-                className="border-2 border-foreground font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-[2px_2px_0px_rgba(0,0,0,1)]"
+                className="border-2 border-foreground font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-[2px_2px_0px_rgba(0,0,0,1)] text-black"
               >
                 Cancel
               </Button>
               <Button 
-                className="bg-primary text-white border-2 border-foreground font-black uppercase tracking-widest shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all px-8"
-                onClick={() => setIsAssignModalOpen(false)}
+                className="bg-primary text-white border-2 border-foreground font-black uppercase tracking-widest shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all px-8 active:scale-95"
+                onClick={() => {
+                  setIsAssignModalOpen(false);
+                  toast.success(`Team successfully assigned to ${selectedTask?.id}`);
+                }}
               >
                 Assign Instantly
               </Button>

@@ -30,6 +30,7 @@ import StatusUpdates from "./pages/dashboard/StatusUpdates.tsx";
 import NgoDashboard from "./pages/dashboard/NgoDashboard.tsx";
 import NgoIssues from "./pages/dashboard/NgoIssues.tsx";
 import DataSources from "./pages/dashboard/DataSources.tsx";
+import VolunteerPool from "./pages/dashboard/VolunteerPool.tsx";
 
 const queryClient = new QueryClient();
 
@@ -62,6 +63,7 @@ const App = () => (
               <Route path="/dashboard/matching" element={<MatchingEngine />} />
               <Route path="/dashboard/volunteers" element={<Volunteers />} />
               <Route path="/dashboard/tasks" element={<TaskManagement />} />
+              <Route path="/dashboard/volunteers" element={<VolunteerPool />} />
               <Route path="/dashboard/ngo" element={<NgoDashboard />} />
               <Route path="/dashboard/ngo/issues" element={<NgoIssues />} />
               <Route path="/dashboard/data-sources" element={<DataSources />} />
