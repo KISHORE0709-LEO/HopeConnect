@@ -161,7 +161,7 @@ const Login = () => {
             } else if (selectedRole === 'NGO') {
                 navigate("/dashboard/ngo");
             } else {
-                navigate("/dashboard");
+                navigate("/dashboard/volunteer");
             }
         }
     };

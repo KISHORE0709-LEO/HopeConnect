@@ -49,7 +49,7 @@ const Navbar = () => {
     ];
 
     const volunteerLinks: NavLinkItem[] = [
-        { name: "Dashboard", path: "/dashboard", icon: <LayoutDashboard size={18} className="mr-2" /> },
+        { name: "Dashboard", path: "/dashboard/volunteer", icon: <LayoutDashboard size={18} className="mr-2" /> },
         { name: "Opportunities", path: "/dashboard/opportunities", icon: <Search size={18} className="mr-2" /> },
         { name: "My Missions", path: "/dashboard/missions", icon: <Target size={18} className="mr-2" /> },
         { name: "Activity Log", path: "/dashboard/activity", icon: <History size={18} className="mr-2" /> },
