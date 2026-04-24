@@ -21,7 +21,7 @@ import MainDashboard from "./pages/dashboard/MainDashboard.tsx";
 import ImpactDashboard from "./pages/dashboard/ImpactDashboard.tsx";
 import CommunityMap from "./pages/dashboard/CommunityMap.tsx";
 import MatchingEngine from "./pages/dashboard/MatchingEngine.tsx";
-import VolunteerDirectory from "./pages/dashboard/VolunteerDirectory.tsx";
+import Volunteers from "./pages/dashboard/Volunteers.tsx";
 import TaskManagement from "./pages/dashboard/TaskManagement.tsx";
 import MemberDashboard from "./pages/dashboard/MemberDashboard.tsx";
 import ReportIssue from "./pages/dashboard/ReportIssue.tsx";
@@ -61,9 +61,9 @@ const App = () => (
               <Route path="/dashboard/impact" element={<ImpactDashboard />} />
               <Route path="/dashboard/map" element={<CommunityMap />} />
               <Route path="/dashboard/matching" element={<MatchingEngine />} />
-              <Route path="/dashboard/directory" element={<VolunteerDirectory />} />
+              <Route path="/dashboard/volunteers" element={<Volunteers />} />
               <Route path="/dashboard/tasks" element={<TaskManagement />} />
-              <Route path="/dashboard/volunteers" element={<VolunteerPool />} />
+              <Route path="/dashboard/volunteer-pool" element={<VolunteerPool />} />
               <Route path="/dashboard/ngo" element={<NgoDashboard />} />
               <Route path="/dashboard/ngo/issues" element={<NgoIssues />} />
               <Route path="/dashboard/data-sources" element={<DataSources />} />
