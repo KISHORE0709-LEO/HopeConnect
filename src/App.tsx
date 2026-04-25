@@ -32,6 +32,10 @@ import NgoDashboard from "./pages/dashboard/NgoDashboard.tsx";
 import NgoIssues from "./pages/dashboard/NgoIssues.tsx";
 import DataSources from "./pages/dashboard/DataSources.tsx";
 import VolunteerPool from "./pages/dashboard/VolunteerPool.tsx";
+import VolunteerDashboard from "./pages/dashboard/VolunteerDashboard.tsx";
+import Opportunities from "./pages/dashboard/Opportunities.tsx";
+import MyMissions from "./pages/dashboard/MyMissions.tsx";
+import ActivityLog from "./pages/dashboard/ActivityLog.tsx";
 
 const queryClient = new QueryClient();
 
@@ -55,12 +59,16 @@ const App = () => (
 
               {/* Protected Routes */}
               <Route path="/dashboard" element={<MainDashboard />} />
+              <Route path="/dashboard/volunteer" element={<VolunteerDashboard />} />
               <Route path="/dashboard/member" element={<MemberDashboard />} />
               <Route path="/dashboard/report" element={<ReportIssue />} />
               <Route path="/dashboard/my-requests" element={<MyRequests />} />
               <Route path="/dashboard/updates" element={<StatusUpdates />} />
               <Route path="/dashboard/impact" element={<ImpactDashboard />} />
               <Route path="/dashboard/map" element={<CommunityMap />} />
+              <Route path="/dashboard/opportunities" element={<Opportunities />} />
+              <Route path="/dashboard/missions" element={<MyMissions />} />
+              <Route path="/dashboard/activity" element={<ActivityLog />} />
               <Route path="/dashboard/matching" element={<MatchingEngine />} />
               <Route path="/dashboard/volunteers" element={<Volunteers />} />
               <Route path="/dashboard/insights" element={<OperationalInsights />} />
