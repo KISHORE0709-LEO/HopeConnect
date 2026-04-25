@@ -1,5 +1,8 @@
 import React, { useState } from "react";
-import { useAuth, AppUser, Role } from "@/context/AuthContext";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase";
+import { useAuth, Role } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import {
   Building2, Heart, Users, ArrowLeft, MapPin, Calendar, CheckCircle2, Loader2,
@@ -72,6 +75,22 @@ const ErrorBanner = ({ message }: { message: string }) => (
   </div>
 );
 
+// Used when email already exists — sign in then create the new role profile
+const signupExistingUser = async (email: string, password: string, name: string, role: Role, orgName?: string) => {
+  const result = await signInWithEmailAndPassword(auth, email, password);
+  const roleRef = doc(db, "users", result.user.uid, "roles", role);
+  await setDoc(roleRef, {
+    uid: result.user.uid,
+    name: result.user.displayName ?? name,
+    email,
+    role,
+    avatarUrl: result.user.photoURL ?? "",
+    createdAt: new Date().toISOString(),
+    ...(orgName ? { orgName } : {}),
+  }, { merge: true });
+  sessionStorage.setItem("activeRole", role);
+};
+
 // ════════════════════════════════════════════════════════════
 const Login = () => {
   const { loginWithGoogle, loginWithEmail, signupWithEmail, currentUser } = useAuth();
@@ -129,14 +148,23 @@ const Login = () => {
 
     try {
       if (isLoginMode) {
-        await loginWithEmail(email, password);
+        await loginWithEmail(email, password, selectedRole);
       } else {
         const name = (form.elements.namedItem("name") as HTMLInputElement)?.value ?? email;
         const orgName = (form.elements.namedItem("orgName") as HTMLInputElement)?.value;
-        await signupWithEmail(email, password, name, selectedRole, {
-          ...(orgName ? { orgName } : {}),
-          ...(selectedSkills.length ? { skills: selectedSkills } : {}),
-        });
+        try {
+          await signupWithEmail(email, password, name, selectedRole, {
+            ...(orgName ? { orgName } : {}),
+            ...(selectedSkills.length ? { skills: selectedSkills } : {}),
+          });
+        } catch (e: unknown) {
+          if ((e as Error).message === "EMAIL_EXISTS") {
+            // Email already registered — sign in and this will create the new role profile
+            await signupExistingUser(email, password, name, selectedRole, orgName);
+          } else {
+            throw e;
+          }
+        }
       }
       goToDashboard(selectedRole);
     } catch (e: unknown) {
