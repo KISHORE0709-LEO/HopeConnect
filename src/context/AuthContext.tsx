@@ -25,7 +25,10 @@ interface AuthContextType {
   isLoggedIn: boolean;
   currentUser: AppUser | null;
   loading: boolean;
-  loginWithGoogle: (role: Role) => Promise<void>;
+  // Step 1: OAuth only — returns raw Firebase user for extra-details collection
+  googleSignInOnly: () => Promise<{ uid: string; name: string; email: string; avatarUrl: string }>;
+  // Step 2: Save profile after extra details collected
+  saveGoogleProfile: (uid: string, role: Role, extra?: Record<string, unknown>) => Promise<void>;
   loginWithEmail: (email: string, password: string, role: Role) => Promise<void>;
   signupWithEmail: (email: string, password: string, name: string, role: Role, extra?: Record<string, unknown>) => Promise<void>;
   logout: () => Promise<void>;
@@ -33,41 +36,30 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Store each role as users/{uid}/roles/{role} — same email can have NGO + VOLUNTEER + COMMUNITY
-const saveRoleProfile = async (user: User, role: Role, extra?: Record<string, unknown>) => {
+const saveRoleProfile = async (user: User | { uid: string; displayName?: string | null; email?: string | null; photoURL?: string | null }, role: Role, extra?: Record<string, unknown>) => {
   const roleRef = doc(db, "users", user.uid, "roles", role);
-  const snap = await getDoc(roleRef);
-  if (!snap.exists()) {
-    await setDoc(roleRef, {
-      uid: user.uid,
-      name: user.displayName ?? "User",
-      email: user.email,
-      role,
-      avatarUrl: user.photoURL ?? "",
-      createdAt: new Date().toISOString(),
-      ...extra,
-    });
-  }
-  // Base identity doc
+  await setDoc(roleRef, {
+    uid: user.uid,
+    name: (user as User).displayName ?? "User",
+    email: (user as User).email ?? "",
+    role,
+    avatarUrl: (user as User).photoURL ?? "",
+    createdAt: new Date().toISOString(),
+    ...extra,
+  }, { merge: true });
   await setDoc(doc(db, "users", user.uid), {
     uid: user.uid,
-    email: user.email,
-    name: user.displayName ?? "User",
-    avatarUrl: user.photoURL ?? "",
+    email: (user as User).email ?? "",
+    name: (user as User).displayName ?? "User",
+    avatarUrl: (user as User).photoURL ?? "",
   }, { merge: true });
 };
 
-const fetchRoleProfile = async (user: User, role: Role): Promise<AppUser | null> => {
-  const snap = await getDoc(doc(db, "users", user.uid, "roles", role));
+const fetchRoleProfile = async (uid: string, role: Role): Promise<AppUser | null> => {
+  const snap = await getDoc(doc(db, "users", uid, "roles", role));
   if (!snap.exists()) return null;
   const data = snap.data();
-  return {
-    uid: user.uid,
-    name: data.name,
-    email: data.email,
-    role: data.role as Role,
-    avatarUrl: data.avatarUrl,
-  };
+  return { uid, name: data.name, email: data.email, role: data.role as Role, avatarUrl: data.avatarUrl };
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -79,7 +71,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (user) {
         const lastRole = sessionStorage.getItem("activeRole") as Role | null;
         if (lastRole) {
-          const appUser = await fetchRoleProfile(user, lastRole);
+          const appUser = await fetchRoleProfile(user.uid, lastRole);
           setCurrentUser(appUser);
         } else {
           setCurrentUser(null);
@@ -92,36 +84,42 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return unsub;
   }, []);
 
-  const loginWithGoogle = async (role: Role) => {
+  // Step 1: Just do OAuth, return basic info — don't save yet
+  const googleSignInOnly = async () => {
     const result = await signInWithPopup(auth, googleProvider);
-    await saveRoleProfile(result.user, role);
+    return {
+      uid: result.user.uid,
+      name: result.user.displayName ?? "User",
+      email: result.user.email ?? "",
+      avatarUrl: result.user.photoURL ?? "",
+    };
+  };
+
+  // Step 2: Called after extra details form is filled
+  const saveGoogleProfile = async (uid: string, role: Role, extra?: Record<string, unknown>) => {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Not authenticated");
+    await saveRoleProfile(user, role, extra);
     sessionStorage.setItem("activeRole", role);
-    const appUser = await fetchRoleProfile(result.user, role);
+    const appUser = await fetchRoleProfile(uid, role);
     setCurrentUser(appUser);
   };
 
   const loginWithEmail = async (email: string, password: string, role: Role) => {
     const result = await signInWithEmailAndPassword(auth, email, password);
-    const appUser = await fetchRoleProfile(result.user, role);
+    const appUser = await fetchRoleProfile(result.user.uid, role);
     if (!appUser) throw new Error("No account found for this role. Please sign up first.");
     sessionStorage.setItem("activeRole", role);
     setCurrentUser(appUser);
   };
 
-  const signupWithEmail = async (
-    email: string,
-    password: string,
-    name: string,
-    role: Role,
-    extra?: Record<string, unknown>
-  ) => {
+  const signupWithEmail = async (email: string, password: string, name: string, role: Role, extra?: Record<string, unknown>) => {
     let firebaseUser: User;
     try {
       const result = await createUserWithEmailAndPassword(auth, email, password);
       firebaseUser = result.user;
       await updateProfile(firebaseUser, { displayName: name });
     } catch (e: unknown) {
-      // Email already exists — sign in and add new role profile
       if ((e as { code?: string }).code === "auth/email-already-in-use") {
         throw new Error("EMAIL_EXISTS");
       }
@@ -129,7 +127,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
     await saveRoleProfile(firebaseUser, role, { name, ...extra });
     sessionStorage.setItem("activeRole", role);
-    const appUser = await fetchRoleProfile(firebaseUser, role);
+    const appUser = await fetchRoleProfile(firebaseUser.uid, role);
     setCurrentUser(appUser);
   };
 
@@ -140,7 +138,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn: !!currentUser, currentUser, loading, loginWithGoogle, loginWithEmail, signupWithEmail, logout }}>
+    <AuthContext.Provider value={{ isLoggedIn: !!currentUser, currentUser, loading, googleSignInOnly, saveGoogleProfile, loginWithEmail, signupWithEmail, logout }}>
       {!loading && children}
     </AuthContext.Provider>
   );

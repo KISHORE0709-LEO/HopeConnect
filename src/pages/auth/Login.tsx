@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
-import { useAuth, Role } from "@/context/AuthContext";
+import { useAuth, Role, AppUser } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import {
   Building2, Heart, Users, ArrowLeft, MapPin, Calendar, CheckCircle2, Loader2,
@@ -93,7 +93,7 @@ const signupExistingUser = async (email: string, password: string, name: string,
 
 // ════════════════════════════════════════════════════════════
 const Login = () => {
-  const { loginWithGoogle, loginWithEmail, signupWithEmail, currentUser } = useAuth();
+  const { googleSignInOnly, saveGoogleProfile, loginWithEmail, signupWithEmail } = useAuth();
   const navigate = useNavigate();
 
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
@@ -127,13 +127,42 @@ const Login = () => {
     setGoogleLoading(true);
     setError("");
     try {
-      await loginWithGoogle(selectedRole);
-      // currentUser will be set by onAuthStateChanged, read from context
-      goToDashboard(selectedRole);
+      const user = await googleSignInOnly();
+      setGoogleUser(user as AppUser);
     } catch (e: unknown) {
       setError((e as Error).message ?? "Google sign-in failed.");
     } finally {
       setGoogleLoading(false);
+    }
+  };
+
+  const handleGoogleDetailsSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!selectedRole || !googleUser) return;
+    setSubmitLoading(true);
+    setError("");
+    const form = e.currentTarget;
+    try {
+      const extra: Record<string, unknown> = {};
+      if (selectedRole === "NGO") {
+        const orgName = (form.elements.namedItem("orgName") as HTMLInputElement)?.value;
+        const agreed = (form.elements.namedItem("agreed") as HTMLInputElement)?.checked;
+        if (!agreed) { setError("Please agree to the terms to continue."); setSubmitLoading(false); return; }
+        if (orgName) extra.orgName = orgName;
+      }
+      if (selectedRole === "VOLUNTEER") {
+        const location = (form.elements.namedItem("location") as HTMLInputElement)?.value;
+        const availability = (form.elements.namedItem("availability") as HTMLInputElement)?.value;
+        if (selectedSkills.length) extra.skills = selectedSkills;
+        if (location) extra.location = location;
+        if (availability) extra.availability = availability;
+      }
+      await saveGoogleProfile(googleUser.uid, selectedRole, extra);
+      goToDashboard(selectedRole);
+    } catch (e: unknown) {
+      setError((e as Error).message ?? "Failed to save profile.");
+    } finally {
+      setSubmitLoading(false);
     }
   };
 
@@ -215,14 +244,75 @@ const Login = () => {
     </div>
   );
 
+  // ── GOOGLE EXTRA DETAILS FORMS ────────────────────────────
+  const renderGoogleDetailsForm = () => {
+    if (!googleUser) return null;
+    return (
+      <form onSubmit={handleGoogleDetailsSubmit} className="space-y-5">
+        <GoogleIdentityPill user={googleUser} onReset={() => setGoogleUser(null)} />
+        {error && <ErrorBanner message={error} />}
+        {selectedRole === "NGO" && (
+          <>
+            <div>
+              <label className="block text-base font-bold mb-2">Organization Name</label>
+              <input name="orgName" type="text" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="e.g. Red Cross" />
+            </div>
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input name="agreed" type="checkbox" className="w-5 h-5 rounded border-2 border-foreground accent-primary" />
+              <span className="text-sm font-bold text-foreground/80">I confirm this is an official NGO account</span>
+            </label>
+          </>
+        )}
+        {selectedRole === "VOLUNTEER" && (
+          <>
+            <div>
+              <label className="block text-base font-bold mb-3">My Skills <span className="text-foreground/50 font-medium">(Select multiple)</span></label>
+              <div className="flex flex-wrap gap-2">
+                {SKILLS.map(skill => (
+                  <button key={skill} type="button" onClick={() => toggleSkill(skill)}
+                    className={cn("px-4 py-2 rounded-full text-sm font-black border-2 border-foreground transition-all shadow-pop-sm cursor-pointer hover:bg-accent",
+                      selectedSkills.includes(skill) ? "bg-primary text-primary-foreground scale-105" : "bg-background text-foreground/80")}>
+                    {selectedSkills.includes(skill) && <CheckCircle2 size={16} className="inline mr-1" />}
+                    {skill}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-base font-bold mb-2">Location</label>
+                <div className="relative">
+                  <MapPin className="absolute left-4 top-4 text-foreground/60" size={24} />
+                  <input name="location" type="text" className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="City, State" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-base font-bold mb-2">Availability</label>
+                <div className="relative">
+                  <Calendar className="absolute left-4 top-4 text-foreground/60" size={24} />
+                  <input name="availability" type="text" className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="Weekends, Evenings…" />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+        <button type="submit" disabled={submitLoading}
+          className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all mt-2 disabled:opacity-60">
+          {submitLoading ? <Loader2 size={22} className="animate-spin mx-auto" /> : "Complete Setup"}
+        </button>
+      </form>
+    );
+  };
+
   // ── NGO FORM ──────────────────────────────────────────────
   const renderNGOForm = () => (
     <div className="space-y-5">
+      <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
+        <Building2 className="text-blue-500" size={32} />
+        {googleUser ? "Complete NGO Setup" : isLoginMode ? "NGO Admin Sign In" : "NGO Admin Access"}
+      </h2>
+      {googleUser ? renderGoogleDetailsForm() : (
       <form onSubmit={handleEmailSubmit} className="space-y-5">
-        <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-          <Building2 className="text-blue-500" size={32} />
-          {isLoginMode ? "NGO Admin Sign In" : "NGO Admin Access"}
-        </h2>
         <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
         {error && <ErrorBanner message={error} />}
         <OrSeparator label={isLoginMode ? "or sign in with email" : "or sign up with email"} />
@@ -251,18 +341,20 @@ const Login = () => {
           {submitLoading ? <Loader2 size={22} className="animate-spin mx-auto" /> : isLoginMode ? "Sign In" : "Create NGO Account"}
         </button>
       </form>
-      {renderModeToggle()}
+      )}
+      {!googleUser && renderModeToggle()}
     </div>
   );
 
   // ── VOLUNTEER FORM ────────────────────────────────────────
   const renderVolunteerForm = () => (
     <div className="space-y-5">
+      <h2 className="text-3xl font-bold mb-2 flex items-center gap-3">
+        <Heart className="text-green-500" size={32} />
+        {googleUser ? "Complete Volunteer Setup" : isLoginMode ? "Volunteer Sign In" : "Volunteer Onboarding"}
+      </h2>
+      {googleUser ? renderGoogleDetailsForm() : (
       <form onSubmit={handleEmailSubmit} className="space-y-5">
-        <h2 className="text-3xl font-bold mb-2 flex items-center gap-3">
-          <Heart className="text-green-500" size={32} />
-          {isLoginMode ? "Volunteer Sign In" : "Volunteer Onboarding"}
-        </h2>
         <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
         {error && <ErrorBanner message={error} />}
         <OrSeparator label={isLoginMode ? "or sign in with email" : "or sign up with email"} />
@@ -318,7 +410,8 @@ const Login = () => {
           {submitLoading ? <Loader2 size={22} className="animate-spin mx-auto" /> : isLoginMode ? "Sign In" : "Complete Onboarding"}
         </button>
       </form>
-      {renderModeToggle()}
+      )}
+      {!googleUser && renderModeToggle()}
     </div>
   );
 
@@ -330,7 +423,15 @@ const Login = () => {
           <Users className="text-yellow-500" size={32} />
           {isLoginMode ? "Community Sign In" : "Community Member"}
         </h2>
-        <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
+        <GoogleSignInButton onClick={async () => {
+          setGoogleLoading(true); setError("");
+          try {
+            const user = await googleSignInOnly();
+            await saveGoogleProfile(user.uid, "COMMUNITY");
+            goToDashboard("COMMUNITY");
+          } catch (e: unknown) { setError((e as Error).message ?? "Google sign-in failed."); }
+          finally { setGoogleLoading(false); }
+        }} loading={googleLoading} />
         {error && <ErrorBanner message={error} />}
         <OrSeparator label={isLoginMode ? "or sign in with email" : "or sign up with email"} />
         {!isLoginMode && (

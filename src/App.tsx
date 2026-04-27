@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Route, createRoutesFromElements } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -39,50 +39,48 @@ import ActivityLog from "./pages/dashboard/ActivityLog.tsx";
 
 const queryClient = new QueryClient();
 
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route element={<Layout />}>
+      <Route path="/" element={<Index />} />
+      <Route path="/how-it-works" element={<HowItWorks />} />
+      <Route path="/impact" element={<Impact />} />
+      <Route path="/join-us" element={<JoinUs />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/legal" element={<Legal />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/dashboard" element={<MainDashboard />} />
+      <Route path="/dashboard/volunteer" element={<VolunteerDashboard />} />
+      <Route path="/dashboard/member" element={<MemberDashboard />} />
+      <Route path="/dashboard/report" element={<ReportIssue />} />
+      <Route path="/dashboard/my-requests" element={<MyRequests />} />
+      <Route path="/dashboard/updates" element={<StatusUpdates />} />
+      <Route path="/dashboard/impact" element={<ImpactDashboard />} />
+      <Route path="/dashboard/map" element={<CommunityMap />} />
+      <Route path="/dashboard/opportunities" element={<Opportunities />} />
+      <Route path="/dashboard/missions" element={<MyMissions />} />
+      <Route path="/dashboard/activity" element={<ActivityLog />} />
+      <Route path="/dashboard/matching" element={<MatchingEngine />} />
+      <Route path="/dashboard/volunteers" element={<Volunteers />} />
+      <Route path="/dashboard/insights" element={<OperationalInsights />} />
+      <Route path="/dashboard/tasks" element={<TaskManagement />} />
+      <Route path="/dashboard/volunteer-pool" element={<VolunteerPool />} />
+      <Route path="/dashboard/ngo" element={<NgoDashboard />} />
+      <Route path="/dashboard/ngo/issues" element={<NgoIssues />} />
+      <Route path="/dashboard/data-sources" element={<DataSources />} />
+      <Route path="*" element={<NotFound />} />
+    </Route>
+  ),
+  { future: { v7_startTransition: true, v7_relativeSplatPath: true } }
+);
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              {/* Public Routes */}
-              <Route path="/" element={<Index />} />
-              <Route path="/how-it-works" element={<HowItWorks />} />
-              <Route path="/impact" element={<Impact />} />
-              <Route path="/join-us" element={<JoinUs />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/legal" element={<Legal />} />
-              <Route path="/login" element={<Login />} />
-
-              {/* Protected Routes */}
-              <Route path="/dashboard" element={<MainDashboard />} />
-              <Route path="/dashboard/volunteer" element={<VolunteerDashboard />} />
-              <Route path="/dashboard/member" element={<MemberDashboard />} />
-              <Route path="/dashboard/report" element={<ReportIssue />} />
-              <Route path="/dashboard/my-requests" element={<MyRequests />} />
-              <Route path="/dashboard/updates" element={<StatusUpdates />} />
-              <Route path="/dashboard/impact" element={<ImpactDashboard />} />
-              <Route path="/dashboard/map" element={<CommunityMap />} />
-              <Route path="/dashboard/opportunities" element={<Opportunities />} />
-              <Route path="/dashboard/missions" element={<MyMissions />} />
-              <Route path="/dashboard/activity" element={<ActivityLog />} />
-              <Route path="/dashboard/matching" element={<MatchingEngine />} />
-              <Route path="/dashboard/volunteers" element={<Volunteers />} />
-              <Route path="/dashboard/insights" element={<OperationalInsights />} />
-              <Route path="/dashboard/tasks" element={<TaskManagement />} />
-              <Route path="/dashboard/volunteer-pool" element={<VolunteerPool />} />
-              <Route path="/dashboard/ngo" element={<NgoDashboard />} />
-              <Route path="/dashboard/ngo/issues" element={<NgoIssues />} />
-              <Route path="/dashboard/data-sources" element={<DataSources />} />
-
-              {/* Catch-all */}
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
+        <RouterProvider router={router} />
       </TooltipProvider>
     </AuthProvider>
   </QueryClientProvider>
