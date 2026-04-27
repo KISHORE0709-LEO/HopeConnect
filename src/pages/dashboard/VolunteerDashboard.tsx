@@ -256,27 +256,26 @@ const VolunteerDashboard = () => {
             </div>
 
             {/* Skill Insight Card */}
-            <div className="bg-[#1a1c2c] text-white border-2 border-foreground rounded-[2rem] shadow-pop-lg p-8 relative overflow-hidden group">
-               {/* Decorative Circle from Image 1 */}
-               <div className="absolute top-1/2 right-0 w-64 h-64 bg-primary/20 rounded-full translate-x-1/4 -translate-y-1/2 blur-2xl group-hover:scale-110 transition-transform duration-700 pointer-events-none" />
-               <div className="absolute top-1/2 right-0 w-48 h-48 border-2 border-white/10 rounded-full translate-x-1/4 -translate-y-1/2 pointer-events-none" />
-               
+            <div className="bg-card border-2 border-foreground rounded-3xl shadow-pop p-8 space-y-6 relative overflow-hidden group">
+               <div className="absolute -top-8 -right-8 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
+               <div className="absolute -bottom-6 -left-8 w-32 h-32 bg-yellow-300/10 rounded-full blur-2xl pointer-events-none" />
+
                <div className="relative z-10 space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 rounded-full text-[10px] font-black uppercase tracking-widest text-primary">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 border border-primary/30 rounded-full text-[10px] font-black uppercase tracking-widest text-primary">
                     <Zap size={14} className="fill-current text-primary" /> Skill Insight
                   </div>
-                  
+
                   <h3 className="text-3xl font-black tracking-tight leading-tight">
                     You're leveling up in <br />
                     <span className="text-primary-foreground">Logistics Management</span>
                   </h3>
-                  
+
                   <p className="text-sm font-bold opacity-60 leading-relaxed max-w-md">
                     Complete 2 more missions in this category to earn the 'Local Coordinator' badge and unlock advanced missions.
                   </p>
-                  
+
                   <div className="pt-4">
-                    <button className="px-8 py-4 bg-white text-[#1a1c2c] border-2 border-white rounded-2xl font-black uppercase text-xs tracking-widest shadow-[4px_4px_0px_rgba(var(--primary),1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
+                    <button className="px-8 py-4 bg-white text-[#1a1c2c] border-2 border-foreground rounded-2xl font-black uppercase text-xs tracking-widest shadow-[4px_4px_0px_rgba(var(--primary),1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
                       Explore Advanced Tasks
                     </button>
                   </div>
