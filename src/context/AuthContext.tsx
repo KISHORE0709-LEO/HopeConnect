@@ -19,6 +19,8 @@ export interface AppUser {
   email: string;
   role: Role;
   avatarUrl?: string;
+  // role-specific extra data stored in the role doc
+  extra?: Record<string, any>;
 }
 
 interface AuthContextType {
@@ -32,6 +34,7 @@ interface AuthContextType {
   loginWithEmail: (email: string, password: string, role: Role) => Promise<void>;
   signupWithEmail: (email: string, password: string, name: string, role: Role, extra?: Record<string, unknown>) => Promise<void>;
   logout: () => Promise<void>;
+  updateRoleProfile: (uid: string, role: Role, updates: Partial<AppUser> | Record<string, unknown>) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -59,7 +62,14 @@ const fetchRoleProfile = async (uid: string, role: Role): Promise<AppUser | null
   const snap = await getDoc(doc(db, "users", uid, "roles", role));
   if (!snap.exists()) return null;
   const data = snap.data();
-  return { uid, name: data.name, email: data.email, role: data.role as Role, avatarUrl: data.avatarUrl };
+  const { name, email, avatarUrl } = data as any;
+  // keep any additional fields in `extra`
+  const extra = { ...data };
+  delete extra.name;
+  delete extra.email;
+  delete extra.avatarUrl;
+  delete extra.role;
+  return { uid, name: name ?? "User", email: email ?? "", role: role, avatarUrl: avatarUrl ?? "", extra };
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -137,8 +147,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setCurrentUser(null);
   };
 
+  const updateRoleProfile = async (uid: string, role: Role, updates: Partial<AppUser> | Record<string, unknown>) => {
+    const roleRef = doc(db, "users", uid, "roles", role);
+    await setDoc(roleRef, { ...updates }, { merge: true });
+    // refresh current user
+    const appUser = await fetchRoleProfile(uid, role);
+    setCurrentUser(appUser);
+  };
+
   return (
-    <AuthContext.Provider value={{ isLoggedIn: !!currentUser, currentUser, loading, googleSignInOnly, saveGoogleProfile, loginWithEmail, signupWithEmail, logout }}>
+    <AuthContext.Provider value={{ isLoggedIn: !!currentUser, currentUser, loading, googleSignInOnly, saveGoogleProfile, loginWithEmail, signupWithEmail, logout, updateRoleProfile }}>
       {!loading && children}
     </AuthContext.Provider>
   );

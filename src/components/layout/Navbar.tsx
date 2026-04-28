@@ -180,12 +180,12 @@ const Navbar = () => {
                                         </div>
                                     )}
                                 </div>
-                                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background">
+                                <Link to="/dashboard/profile" className="flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-foreground shadow-pop-sm bg-background">
                                     <div className="h-8 w-8 rounded-full border-2 border-foreground overflow-hidden">
                                         <img src={currentUser?.avatarUrl} alt={currentUser?.name} className="h-full w-full object-cover" />
                                     </div>
                                     <span className="text-sm font-bold text-foreground truncate max-w-[100px]">{currentUser?.name.split(' ')[0]}</span>
-                                </div>
+                                </Link>
                                 <Button variant="default" className="px-5 h-11 text-base border-2 border-foreground shadow-pop-sm font-bold" onClick={handleLogout}>
                                     <LogOut size={18} className="mr-2" />
                                     Logout

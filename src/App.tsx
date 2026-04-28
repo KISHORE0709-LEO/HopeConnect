@@ -36,6 +36,7 @@ import VolunteerDashboard from "./pages/dashboard/VolunteerDashboard.tsx";
 import Opportunities from "./pages/dashboard/Opportunities.tsx";
 import MyMissions from "./pages/dashboard/MyMissions.tsx";
 import ActivityLog from "./pages/dashboard/ActivityLog.tsx";
+import Profile from "./pages/dashboard/Profile.tsx";
 
 const queryClient = new QueryClient();
 
@@ -60,6 +61,7 @@ const router = createBrowserRouter(
       <Route path="/dashboard/opportunities" element={<Opportunities />} />
       <Route path="/dashboard/missions" element={<MyMissions />} />
       <Route path="/dashboard/activity" element={<ActivityLog />} />
+      <Route path="/dashboard/profile" element={<Profile />} />
       <Route path="/dashboard/matching" element={<MatchingEngine />} />
       <Route path="/dashboard/volunteers" element={<Volunteers />} />
       <Route path="/dashboard/insights" element={<OperationalInsights />} />
