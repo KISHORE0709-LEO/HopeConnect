@@ -6,6 +6,7 @@ import { useAuth, Role, AppUser } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import {
   Building2, Heart, Users, ArrowLeft, MapPin, Calendar, CheckCircle2, Loader2,
+  Eye, EyeOff, Upload, ShieldCheck, ChevronDown, ChevronUp, Info, Plus
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -103,9 +104,34 @@ const Login = () => {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [submitLoading, setSubmitLoading] = useState(false);
   const [error, setError] = useState("");
-  const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
 
-  const SKILLS = ["Healthcare", "Logistics", "Teaching", "Counseling", "Tech Support", "Manual Labor"];
+  // Volunteer Extended State
+  const [skillsList, setSkillsList] = useState(["Healthcare", "Logistics", "Teaching", "Counseling", "Tech Support", "Manual Labor"]);
+  const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+  const [customSkillInput, setCustomSkillInput] = useState("");
+
+  const [experienceLevel, setExperienceLevel] = useState("");
+
+  const INTERESTS = ["Environment", "Education", "Healthcare", "Animal Welfare", "Disaster Relief", "Community Development"];
+  const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
+
+  const [availDays, setAvailDays] = useState<string[]>([]);
+  const [availTimes, setAvailTimes] = useState<string[]>([]);
+
+  const [commitmentType, setCommitType] = useState("");
+
+  const [willingToTravel, setWillingToTravel] = useState(false);
+  const [travelDistance, setTravelDistance] = useState("Within 5 km");
+
+  const [showVerification, setShowVerification] = useState(false);
+  const [verificationFile, setVerificationFile] = useState<File | null>(null);
+
+  const [bio, setBio] = useState("");
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [termsAgreed, setTermsAgreed] = useState(false);
+
 
   const goToDashboard = (role: Role) => navigate(ROLE_REDIRECT[role]);
 
@@ -152,10 +178,15 @@ const Login = () => {
       }
       if (selectedRole === "VOLUNTEER") {
         const location = (form.elements.namedItem("location") as HTMLInputElement)?.value;
-        const availability = (form.elements.namedItem("availability") as HTMLInputElement)?.value;
         if (selectedSkills.length) extra.skills = selectedSkills;
         if (location) extra.location = location;
-        if (availability) extra.availability = availability;
+        extra.experienceLevel = experienceLevel;
+        extra.interests = selectedInterests;
+        extra.availability = { days: availDays, times: availTimes };
+        extra.commitmentType = commitmentType;
+        extra.travelPreferences = { willingToTravel, distance: willingToTravel ? travelDistance : null };
+        extra.bio = bio;
+        extra.isVerified = !!verificationFile;
       }
       await saveGoogleProfile(googleUser.uid, selectedRole, extra);
       goToDashboard(selectedRole);
@@ -175,20 +206,48 @@ const Login = () => {
     const email = (form.elements.namedItem("email") as HTMLInputElement)?.value;
     const password = (form.elements.namedItem("password") as HTMLInputElement)?.value;
 
+    if (!isLoginMode && selectedRole === "VOLUNTEER") {
+      const confirmPassword = (form.elements.namedItem("confirmPassword") as HTMLInputElement)?.value;
+      if (password !== confirmPassword) {
+        setError("Passwords do not match.");
+        setSubmitLoading(false);
+        return;
+      }
+      if (password.length < 8 || !/\d/.test(password) || !/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        setError("Password must be at least 8 chars, 1 number, and 1 special character.");
+        setSubmitLoading(false);
+        return;
+      }
+    }
+
     try {
       if (isLoginMode) {
         await loginWithEmail(email, password, selectedRole);
       } else {
         const name = (form.elements.namedItem("name") as HTMLInputElement)?.value ?? email;
         const orgName = (form.elements.namedItem("orgName") as HTMLInputElement)?.value;
+        const locationCityState = (form.elements.namedItem("location") as HTMLInputElement)?.value;
+        
+        let extraData: Record<string, any> = {};
+        if (selectedRole === "NGO" && orgName) extraData.orgName = orgName;
+        if (selectedRole === "VOLUNTEER") {
+           extraData = {
+             skills: selectedSkills,
+             experienceLevel,
+             interests: selectedInterests,
+             availability: { days: availDays, times: availTimes },
+             commitmentType,
+             location: locationCityState,
+             travelPreferences: { willingToTravel, distance: willingToTravel ? travelDistance : null },
+             bio,
+             isVerified: !!verificationFile
+           };
+        }
+
         try {
-          await signupWithEmail(email, password, name, selectedRole, {
-            ...(orgName ? { orgName } : {}),
-            ...(selectedSkills.length ? { skills: selectedSkills } : {}),
-          });
+          await signupWithEmail(email, password, name, selectedRole, extraData);
         } catch (e: unknown) {
           if ((e as Error).message === "EMAIL_EXISTS") {
-            // Email already registered — sign in and this will create the new role profile
             await signupExistingUser(email, password, name, selectedRole, orgName);
           } else {
             throw e;
@@ -203,8 +262,66 @@ const Login = () => {
     }
   };
 
-  const toggleSkill = (skill: string) =>
-    setSelectedSkills(prev => prev.includes(skill) ? prev.filter(s => s !== skill) : [...prev, skill]);
+  const handleSkipForNow = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (!selectedRole) return;
+    const form = e.currentTarget.closest("form");
+    if (!form) return;
+    
+    const name = (form.elements.namedItem("name") as HTMLInputElement)?.value;
+    const email = (form.elements.namedItem("email") as HTMLInputElement)?.value;
+    const password = (form.elements.namedItem("password") as HTMLInputElement)?.value;
+    const confirmPassword = (form.elements.namedItem("confirmPassword") as HTMLInputElement)?.value;
+
+    if (!name || !email || !password || !confirmPassword) {
+      setError("Please fill in required fields: Name, Email, and Passwords to skip.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    if (!termsAgreed) {
+      setError("You must agree to the Terms & Privacy Policy to continue.");
+      return;
+    }
+
+    setSubmitLoading(true);
+    setError("");
+
+    try {
+      try {
+        await signupWithEmail(email, password, name, selectedRole, {});
+      } catch (e: unknown) {
+        if ((e as Error).message === "EMAIL_EXISTS") {
+          await signupExistingUser(email, password, name, selectedRole);
+        } else {
+          throw e;
+        }
+      }
+      goToDashboard(selectedRole);
+    } catch (e: unknown) {
+      setError((e as Error).message ?? "Authentication failed.");
+    } finally {
+      setSubmitLoading(false);
+    }
+  };
+
+  const toggleSkill = (skill: string) => setSelectedSkills(prev => prev.includes(skill) ? prev.filter(s => s !== skill) : [...prev, skill]);
+  const handleAddCustomSkill = () => {
+    if (customSkillInput.trim() && !skillsList.includes(customSkillInput.trim())) {
+      const newSkill = customSkillInput.trim();
+      setSkillsList([...skillsList, newSkill]);
+      setSelectedSkills([...selectedSkills, newSkill]);
+      setCustomSkillInput("");
+    }
+  };
+
+  const toggleInterest = (interest: string) => setSelectedInterests(prev => prev.includes(interest) ? prev.filter(i => i !== interest) : [...prev, interest]);
+  const toggleAvailDay = (day: string) => setAvailDays(prev => prev.includes(day) ? prev.filter(d => d !== day) : [...prev, day]);
+  const toggleAvailTime = (time: string) => setAvailTimes(prev => prev.includes(time) ? prev.filter(t => t !== time) : [...prev, time]);
 
   const renderModeToggle = () => (
     <div className="mt-8 text-center text-lg sm:text-xl">
@@ -232,7 +349,7 @@ const Login = () => {
           { role: "COMMUNITY" as Role, icon: <Users size={36} />, color: "yellow", title: "Community Member", desc: "Quickly report incidents, see local alerts, and request help seamlessly." },
         ].map(({ role, icon, color, title, desc }) => (
           <button key={role} onClick={() => handleRoleSelect(role)}
-            className="group flex flex-col items-center p-8 sm:p-10 bg-card rounded-3xl border-2 border-foreground shadow-pop hover:-translate-y-2 hover:shadow-pop-sm active:translate-y-0 transition-all text-left text-foreground bg-white dark:bg-zinc-900 focus:outline-none">
+            className={`group flex flex-col items-center p-8 sm:p-10 bg-card rounded-3xl border-2 border-foreground shadow-pop hover:-translate-y-2 hover:shadow-pop-sm active:translate-y-0 transition-all text-left text-foreground bg-white dark:bg-zinc-900 focus:outline-none`} >
             <div className={`h-20 w-20 bg-${color}-100 dark:bg-${color}-900/30 text-${color}-600 dark:text-${color}-400 rounded-full flex items-center justify-center mb-6 border-2 border-foreground shadow-pop-sm group-hover:scale-110 transition-transform duration-300`}>
               {icon}
             </div>
@@ -264,11 +381,22 @@ const Login = () => {
           </>
         )}
         {selectedRole === "VOLUNTEER" && (
-          <>
+          <div className="space-y-6">
             <div>
-              <label className="block text-base font-bold mb-3">My Skills <span className="text-foreground/50 font-medium">(Select multiple)</span></label>
-              <div className="flex flex-wrap gap-2">
-                {SKILLS.map(skill => (
+              <label className="block text-base font-bold mb-2">Experience Level</label>
+              <div className="flex gap-4">
+                {["Beginner", "Intermediate", "Expert"].map(level => (
+                  <label key={level} className="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="googleExpLevel" value={level} checked={experienceLevel === level} onChange={() => setExperienceLevel(level)} className="w-4 h-4 accent-primary" />
+                    <span className="font-bold">{level}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="block text-base font-bold mb-3">My Skills</label>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {skillsList.map(skill => (
                   <button key={skill} type="button" onClick={() => toggleSkill(skill)}
                     className={cn("px-4 py-2 rounded-full text-sm font-black border-2 border-foreground transition-all shadow-pop-sm cursor-pointer hover:bg-accent",
                       selectedSkills.includes(skill) ? "bg-primary text-primary-foreground scale-105" : "bg-background text-foreground/80")}>
@@ -277,24 +405,19 @@ const Login = () => {
                   </button>
                 ))}
               </div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-base font-bold mb-2">Location</label>
-                <div className="relative">
-                  <MapPin className="absolute left-4 top-4 text-foreground/60" size={24} />
-                  <input name="location" type="text" className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="City, State" />
-                </div>
-              </div>
-              <div>
-                <label className="block text-base font-bold mb-2">Availability</label>
-                <div className="relative">
-                  <Calendar className="absolute left-4 top-4 text-foreground/60" size={24} />
-                  <input name="availability" type="text" className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="Weekends, Evenings…" />
-                </div>
+              <div className="flex gap-2">
+                <input type="text" value={customSkillInput} onChange={e => setCustomSkillInput(e.target.value)} placeholder="+ Add Custom Skill" className="flex-1 px-4 py-2 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm text-sm" />
+                <button type="button" onClick={handleAddCustomSkill} className="px-4 py-2 bg-foreground text-background font-black rounded-xl hover:bg-foreground/80 transition-all border-2 border-foreground">Add</button>
               </div>
             </div>
-          </>
+            <div>
+              <label className="block text-base font-bold mb-2">Location</label>
+              <div className="relative mb-3">
+                <MapPin className="absolute left-4 top-4 text-foreground/60" size={24} />
+                <input name="location" type="text" className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="City, State" />
+              </div>
+            </div>
+          </div>
         )}
         <button type="submit" disabled={submitLoading}
           className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all mt-2 disabled:opacity-60">
@@ -348,36 +471,95 @@ const Login = () => {
 
   // ── VOLUNTEER FORM ────────────────────────────────────────
   const renderVolunteerForm = () => (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <h2 className="text-3xl font-bold mb-2 flex items-center gap-3">
         <Heart className="text-green-500" size={32} />
         {googleUser ? "Complete Volunteer Setup" : isLoginMode ? "Volunteer Sign In" : "Volunteer Onboarding"}
       </h2>
       {googleUser ? renderGoogleDetailsForm() : (
-      <form onSubmit={handleEmailSubmit} className="space-y-5">
+      <form onSubmit={handleEmailSubmit} className="space-y-6">
         <GoogleSignInButton onClick={handleGoogleSignIn} loading={googleLoading} />
         {error && <ErrorBanner message={error} />}
         <OrSeparator label={isLoginMode ? "or sign in with email" : "or sign up with email"} />
+        
         {!isLoginMode && (
-          <div>
-            <label className="block text-base font-bold mb-2">Full Name</label>
-            <input name="name" type="text" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="Jane Doe" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-base font-bold mb-2">Full Name <span className="text-red-500">*</span></label>
+              <input name="name" type="text" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="Jane Doe" />
+            </div>
+            <div>
+              <label className="block text-base font-bold mb-2">Email <span className="text-red-500">*</span></label>
+              <input name="email" type="email" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="jane@example.com" />
+            </div>
           </div>
         )}
-        <div>
-          <label className="block text-base font-bold mb-2">Email</label>
-          <input name="email" type="email" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="jane@example.com" />
-        </div>
-        <div>
-          <label className="block text-base font-bold mb-2">Password</label>
-          <input name="password" type="password" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
-        </div>
-        {!isLoginMode && (
-          <>
+
+        {isLoginMode && (
+           <div>
+             <label className="block text-base font-bold mb-2">Email</label>
+             <input name="email" type="email" required className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="jane@example.com" />
+           </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-base font-bold mb-2">Password { !isLoginMode && <span className="text-red-500">*</span> }</label>
+            <div className="relative">
+              <input name="password" type={showPassword ? "text" : "password"} required className="w-full px-5 py-4 pr-12 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
+              <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-4 text-foreground/60 hover:text-foreground">
+                {showPassword ? <EyeOff size={24} /> : <Eye size={24} />}
+              </button>
+            </div>
+            {!isLoginMode && <p className="text-xs text-foreground/60 font-bold mt-2 flex items-center gap-1"><Info size={14}/> Min 8 chars, 1 number, 1 special char</p>}
+          </div>
+          {!isLoginMode && (
             <div>
-              <label className="block text-base font-bold mb-3">My Skills <span className="text-foreground/50 font-medium">(Select multiple)</span></label>
-              <div className="flex flex-wrap gap-2">
-                {SKILLS.map(skill => (
+              <label className="block text-base font-bold mb-2">Confirm Password <span className="text-red-500">*</span></label>
+              <div className="relative">
+                <input name="confirmPassword" type={showConfirmPassword ? "text" : "password"} required className="w-full px-5 py-4 pr-12 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
+                <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-4 top-4 text-foreground/60 hover:text-foreground">
+                  {showConfirmPassword ? <EyeOff size={24} /> : <Eye size={24} />}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {!isLoginMode && (
+          <div className="space-y-8 mt-4 pt-6 border-t-2 border-foreground/20">
+            
+            {/* Experience & Commitment */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label className="block text-base font-bold mb-3">Experience Level</label>
+                <div className="flex flex-wrap gap-4">
+                  {["Beginner", "Intermediate", "Expert"].map(level => (
+                    <label key={level} className="flex items-center gap-2 cursor-pointer group">
+                      <input type="radio" name="expLevel" value={level} checked={experienceLevel === level} onChange={() => setExperienceLevel(level)} className="w-5 h-5 border-2 border-foreground accent-primary" />
+                      <span className="font-bold group-hover:text-primary transition-colors">{level}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="block text-base font-bold mb-3">Commitment Type</label>
+                <div className="flex flex-wrap gap-4">
+                  {["One-time", "Part-time", "Full-time"].map(type => (
+                    <label key={type} className="flex items-center gap-2 cursor-pointer group">
+                      <input type="radio" name="commitType" value={type} checked={commitmentType === type} onChange={() => setCommitType(type)} className="w-5 h-5 border-2 border-foreground accent-primary" />
+                      <span className="font-bold group-hover:text-primary transition-colors">{type}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Skills & Interests */}
+            <div>
+              <label className="block text-base font-bold mb-3">My Skills</label>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {skillsList.map(skill => (
                   <button key={skill} type="button" onClick={() => toggleSkill(skill)}
                     className={cn("px-4 py-2 rounded-full text-sm font-black border-2 border-foreground transition-all shadow-pop-sm cursor-pointer hover:bg-accent",
                       selectedSkills.includes(skill) ? "bg-primary text-primary-foreground scale-105" : "bg-background text-foreground/80")}>
@@ -386,29 +568,119 @@ const Login = () => {
                   </button>
                 ))}
               </div>
+              <div className="flex max-w-sm gap-2">
+                <input type="text" value={customSkillInput} onChange={e => setCustomSkillInput(e.target.value)} onKeyDown={(e) => { if(e.key === 'Enter') { e.preventDefault(); handleAddCustomSkill(); }}} placeholder="+ Add Custom Skill" className="flex-1 px-4 py-2 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm text-sm" />
+                <button type="button" onClick={handleAddCustomSkill} className="px-4 py-2 bg-foreground text-background font-black rounded-xl hover:bg-foreground/80 transition-all border-2 border-foreground flex items-center gap-1"><Plus size={16}/> Add</button>
+              </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-base font-bold mb-2">Location</label>
-                <div className="relative">
-                  <MapPin className="absolute left-4 top-4 text-foreground/60" size={24} />
-                  <input type="text" className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="City, State" />
+
+            <div>
+              <label className="block text-base font-bold mb-3">Interests</label>
+              <div className="flex flex-wrap gap-2">
+                {INTERESTS.map(interest => (
+                  <button key={interest} type="button" onClick={() => toggleInterest(interest)}
+                    className={cn("px-4 py-2 rounded-xl text-sm font-black border-2 border-foreground transition-all shadow-pop-sm cursor-pointer hover:bg-accent",
+                      selectedInterests.includes(interest) ? "bg-yellow-400 text-yellow-950 scale-105" : "bg-background text-foreground/80")}>
+                    {selectedInterests.includes(interest) && <CheckCircle2 size={16} className="inline mr-1" />}
+                    {interest}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Location & Availability */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-base font-bold mb-2">Location</label>
+                  <div className="relative">
+                    <MapPin className="absolute left-4 top-4 text-foreground/60" size={24} />
+                    <input name="location" type="text" className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="City, State" />
+                  </div>
+                </div>
+                <div>
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <input type="checkbox" checked={willingToTravel} onChange={() => setWillingToTravel(!willingToTravel)} className="w-5 h-5 rounded border-2 border-foreground accent-primary" />
+                    <span className="font-bold group-hover:text-primary transition-colors">Willing to travel</span>
+                  </label>
+                  {willingToTravel && (
+                    <div className="mt-3">
+                      <select value={travelDistance} onChange={e => setTravelDistance(e.target.value)} className="w-full px-5 py-3 rounded-xl border-2 border-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm appearance-none cursor-pointer">
+                        {["Within 5 km", "Within 10 km", "Within 25 km", "No limit"].map(dist => <option key={dist} value={dist}>{dist}</option>)}
+                      </select>
+                    </div>
+                  )}
                 </div>
               </div>
-              <div>
+
+              <div className="space-y-4">
                 <label className="block text-base font-bold mb-2">Availability</label>
-                <div className="relative">
-                  <Calendar className="absolute left-4 top-4 text-foreground/60" size={24} />
-                  <input type="text" className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="Weekends, Evenings…" />
+                <div className="flex gap-2">
+                  {["Weekdays", "Weekends"].map(day => (
+                    <button key={day} type="button" onClick={() => toggleAvailDay(day)} className={cn("flex-1 py-2 rounded-xl font-bold border-2 border-foreground transition-all shadow-pop-sm", availDays.includes(day) ? "bg-primary text-primary-foreground" : "bg-background hover:bg-accent text-foreground/80")}>{day}</button>
+                  ))}
+                </div>
+                <div className="flex gap-2">
+                  {["Morning", "Afternoon", "Evening"].map(time => (
+                    <button key={time} type="button" onClick={() => toggleAvailTime(time)} className={cn("flex-1 py-2 rounded-xl text-sm font-bold border-2 border-foreground transition-all shadow-pop-sm", availTimes.includes(time) ? "bg-green-500 text-green-950" : "bg-background hover:bg-accent text-foreground/80")}>{time}</button>
+                  ))}
                 </div>
               </div>
             </div>
-          </>
+
+            {/* Verification (Optional) */}
+            <div className="border-2 border-foreground rounded-2xl p-4 bg-accent/20">
+              <button type="button" onClick={() => setShowVerification(!showVerification)} className="w-full flex items-center justify-between font-bold text-lg focus:outline-none group">
+                <span className="flex items-center gap-2"><ShieldCheck className="text-blue-500" /> ID Verification <span className="text-sm font-medium text-foreground/60">(Optional)</span></span>
+                {showVerification ? <ChevronUp className="group-hover:text-primary" /> : <ChevronDown className="group-hover:text-primary" />}
+              </button>
+              {showVerification && (
+                <div className="mt-4 pt-4 border-t-2 border-foreground/10 space-y-4 animate-in fade-in slide-in-from-top-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-sm">Status:</span>
+                    <span className={cn("px-3 py-1 rounded-full text-xs font-black border-2", verificationFile ? "bg-green-100 text-green-800 border-green-500" : "bg-yellow-100 text-yellow-800 border-yellow-500")}>
+                      {verificationFile ? "Verified" : "Not Verified"}
+                    </span>
+                  </div>
+                  <label className="flex items-center justify-center gap-2 w-full py-6 border-2 border-dashed border-foreground/40 rounded-xl bg-background cursor-pointer hover:bg-accent/50 hover:border-foreground transition-all group">
+                    <Upload size={20} className="text-foreground/60 group-hover:text-primary transition-colors" />
+                    <span className="font-bold text-foreground/80 group-hover:text-foreground transition-colors">{verificationFile ? verificationFile.name : "Upload Government ID"}</span>
+                    <input type="file" accept="image/*,.pdf" className="hidden" onChange={(e) => setVerificationFile(e.target.files?.[0] || null)} />
+                  </label>
+                  <p className="text-xs text-foreground/60 font-bold text-center">Uploading an ID increases trust and allows you to match with sensitive tasks.</p>
+                </div>
+              )}
+            </div>
+
+            {/* Short Bio */}
+            <div>
+              <label className="block text-base font-bold mb-2">Short Bio <span className="text-foreground/50 font-medium">(Optional)</span></label>
+              <textarea value={bio} onChange={e => setBio(e.target.value)} rows={3} className="w-full px-5 py-4 rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm resize-none" placeholder="Tell us about yourself, your motivation, or past volunteering experience..." />
+            </div>
+
+            {/* Terms */}
+            <div className="pt-2">
+              <label className="flex items-center gap-3 cursor-pointer group">
+                <input type="checkbox" checked={termsAgreed} onChange={() => setTermsAgreed(!termsAgreed)} className="w-6 h-6 rounded border-2 border-foreground accent-primary" />
+                <span className="font-bold text-foreground/80 group-hover:text-foreground transition-colors">I agree to the <a href="#" className="text-primary hover:underline">Terms of Service</a> & <a href="#" className="text-primary hover:underline">Privacy Policy</a> <span className="text-red-500">*</span></span>
+              </label>
+            </div>
+
+          </div>
         )}
-        <button type="submit" disabled={submitLoading}
-          className="w-full bg-primary text-primary-foreground text-xl font-black py-4 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all mt-2 disabled:opacity-60">
-          {submitLoading ? <Loader2 size={22} className="animate-spin mx-auto" /> : isLoginMode ? "Sign In" : "Complete Onboarding"}
-        </button>
+
+        <div className="flex flex-col sm:flex-row gap-4 mt-8">
+          <button type="submit" disabled={submitLoading || (!isLoginMode && !termsAgreed)}
+            className="flex-1 bg-primary text-primary-foreground text-xl font-black py-4 px-6 rounded-xl border-2 border-foreground shadow-pop hover:-translate-y-1 active:translate-y-0 transition-all disabled:opacity-60">
+            {submitLoading ? <Loader2 size={22} className="animate-spin mx-auto" /> : isLoginMode ? "Sign In" : "Complete Onboarding"}
+          </button>
+          {!isLoginMode && (
+             <button type="button" disabled={submitLoading} onClick={handleSkipForNow}
+               className="flex-none bg-card text-foreground text-lg font-bold py-4 px-6 rounded-xl border-2 border-foreground shadow-pop-sm hover:-translate-y-1 hover:bg-accent active:translate-y-0 transition-all disabled:opacity-60">
+               Skip for now
+             </button>
+          )}
+        </div>
       </form>
       )}
       {!googleUser && renderModeToggle()}
