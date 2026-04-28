@@ -6,6 +6,10 @@ import {
   signOut,
   onAuthStateChanged,
   updateProfile,
+  sendPasswordResetEmail,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
   User,
 } from "firebase/auth";
 import { doc, setDoc, getDoc } from "firebase/firestore";
@@ -31,10 +35,11 @@ interface AuthContextType {
   googleSignInOnly: () => Promise<{ uid: string; name: string; email: string; avatarUrl: string }>;
   // Step 2: Save profile after extra details collected
   saveGoogleProfile: (uid: string, role: Role, extra?: Record<string, unknown>) => Promise<void>;
-  loginWithEmail: (email: string, password: string, role: Role) => Promise<void>;
+  loginWithEmail: (email: string, password: string, role: Role, rememberMe?: boolean) => Promise<void>;
   signupWithEmail: (email: string, password: string, name: string, role: Role, extra?: Record<string, unknown>) => Promise<void>;
   logout: () => Promise<void>;
   updateRoleProfile: (uid: string, role: Role, updates: Partial<AppUser> | Record<string, unknown>) => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -115,10 +120,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setCurrentUser(appUser);
   };
 
-  const loginWithEmail = async (email: string, password: string, role: Role) => {
+  const loginWithEmail = async (email: string, password: string, role: Role, rememberMe: boolean = false) => {
+    // Set persistence before signing in
+    const persistence = rememberMe ? browserLocalPersistence : browserSessionPersistence;
+    await setPersistence(auth, persistence);
+
     const result = await signInWithEmailAndPassword(auth, email, password);
     const appUser = await fetchRoleProfile(result.user.uid, role);
-    if (!appUser) throw new Error("No account found for this role. Please sign up first.");
+    if (!appUser) {
+      await signOut(auth); // Sign out if role mismatch
+      throw new Error(`You are not registered as a ${role.toLowerCase()}.`);
+    }
     sessionStorage.setItem("activeRole", role);
     setCurrentUser(appUser);
   };
@@ -155,8 +167,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setCurrentUser(appUser);
   };
 
+  const resetPassword = async (email: string) => {
+    await sendPasswordResetEmail(auth, email);
+  };
+
   return (
-    <AuthContext.Provider value={{ isLoggedIn: !!currentUser, currentUser, loading, googleSignInOnly, saveGoogleProfile, loginWithEmail, signupWithEmail, logout, updateRoleProfile }}>
+    <AuthContext.Provider value={{ isLoggedIn: !!currentUser, currentUser, loading, googleSignInOnly, saveGoogleProfile, loginWithEmail, signupWithEmail, logout, updateRoleProfile, resetPassword }}>
       {!loading && children}
     </AuthContext.Provider>
   );

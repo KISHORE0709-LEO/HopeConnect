@@ -136,6 +136,15 @@ const Login = () => {
   const goToDashboard = (role: Role) => navigate(ROLE_REDIRECT[role]);
 
   const handleRoleSelect = (role: Role) => {
+    if (role === "NGO") {
+      navigate("/auth/ngo");
+      return;
+    }
+    if (role === "COMMUNITY") {
+      navigate("/auth/community");
+      return;
+    }
+    
     setIsAnimating(true);
     setError("");
     setGoogleUser(null);

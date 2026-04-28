@@ -15,6 +15,9 @@ import JoinUs from "./pages/public/JoinUs.tsx";
 import About from "./pages/public/About.tsx";
 import Legal from "./pages/public/Legal.tsx";
 import Login from "./pages/auth/Login.tsx";
+import NgoAuth from "./pages/auth/NgoAuth.tsx";
+import CommunityAuth from "./pages/auth/CommunityAuth.tsx";
+import { ProtectedRoute } from "./components/auth/ProtectedRoute.tsx";
 
 // Protected Dashboard pages
 import MainDashboard from "./pages/dashboard/MainDashboard.tsx";
@@ -50,12 +53,14 @@ const router = createBrowserRouter(
       <Route path="/about" element={<About />} />
       <Route path="/legal" element={<Legal />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/auth/ngo" element={<NgoAuth />} />
+      <Route path="/auth/community" element={<CommunityAuth />} />
       <Route path="/dashboard" element={<MainDashboard />} />
       <Route path="/dashboard/volunteer" element={<VolunteerDashboard />} />
-      <Route path="/dashboard/member" element={<MemberDashboard />} />
-      <Route path="/dashboard/report" element={<ReportIssue />} />
-      <Route path="/dashboard/my-requests" element={<MyRequests />} />
-      <Route path="/dashboard/updates" element={<StatusUpdates />} />
+      <Route path="/dashboard/member" element={<ProtectedRoute allowedRoles={["COMMUNITY"]}><MemberDashboard /></ProtectedRoute>} />
+      <Route path="/dashboard/report" element={<ProtectedRoute allowedRoles={["COMMUNITY"]}><ReportIssue /></ProtectedRoute>} />
+      <Route path="/dashboard/my-requests" element={<ProtectedRoute allowedRoles={["COMMUNITY"]}><MyRequests /></ProtectedRoute>} />
+      <Route path="/dashboard/updates" element={<ProtectedRoute allowedRoles={["COMMUNITY"]}><StatusUpdates /></ProtectedRoute>} />
       <Route path="/dashboard/impact" element={<ImpactDashboard />} />
       <Route path="/dashboard/map" element={<CommunityMap />} />
       <Route path="/dashboard/opportunities" element={<Opportunities />} />
@@ -65,11 +70,11 @@ const router = createBrowserRouter(
       <Route path="/dashboard/matching" element={<MatchingEngine />} />
       <Route path="/dashboard/volunteers" element={<Volunteers />} />
       <Route path="/dashboard/insights" element={<OperationalInsights />} />
-      <Route path="/dashboard/tasks" element={<TaskManagement />} />
-      <Route path="/dashboard/volunteer-pool" element={<VolunteerPool />} />
-      <Route path="/dashboard/ngo" element={<NgoDashboard />} />
-      <Route path="/dashboard/ngo/issues" element={<NgoIssues />} />
-      <Route path="/dashboard/data-sources" element={<DataSources />} />
+      <Route path="/dashboard/tasks" element={<ProtectedRoute allowedRoles={["NGO"]}><TaskManagement /></ProtectedRoute>} />
+      <Route path="/dashboard/volunteer-pool" element={<ProtectedRoute allowedRoles={["NGO"]}><VolunteerPool /></ProtectedRoute>} />
+      <Route path="/dashboard/ngo" element={<ProtectedRoute allowedRoles={["NGO"]}><NgoDashboard /></ProtectedRoute>} />
+      <Route path="/dashboard/ngo/issues" element={<ProtectedRoute allowedRoles={["NGO"]}><NgoIssues /></ProtectedRoute>} />
+      <Route path="/dashboard/data-sources" element={<ProtectedRoute allowedRoles={["NGO"]}><DataSources /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
     </Route>
   ),
