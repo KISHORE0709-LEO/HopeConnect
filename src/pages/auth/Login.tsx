@@ -172,9 +172,15 @@ const Login = () => {
       const extra: Record<string, unknown> = {};
       if (selectedRole === "NGO") {
         const orgName = (form.elements.namedItem("orgName") as HTMLInputElement)?.value;
+        const orgTypeVal = (form.elements.namedItem("orgType") as HTMLSelectElement)?.value;
+        const regVal = (form.elements.namedItem("registration") as HTMLInputElement)?.value;
+        const webVal = (form.elements.namedItem("website") as HTMLInputElement)?.value;
         const agreed = (form.elements.namedItem("agreed") as HTMLInputElement)?.checked;
         if (!agreed) { setError("Please agree to the terms to continue."); setSubmitLoading(false); return; }
         if (orgName) extra.orgName = orgName;
+        if (orgTypeVal) extra.orgType = orgTypeVal;
+        if (regVal) extra.registration = regVal;
+        if (webVal) extra.website = webVal;
       }
       if (selectedRole === "VOLUNTEER") {
         const location = (form.elements.namedItem("location") as HTMLInputElement)?.value;
@@ -229,7 +235,15 @@ const Login = () => {
         const locationCityState = (form.elements.namedItem("location") as HTMLInputElement)?.value;
         
         let extraData: Record<string, any> = {};
-        if (selectedRole === "NGO" && orgName) extraData.orgName = orgName;
+        if (selectedRole === "NGO") {
+          const orgTypeVal = (form.elements.namedItem("orgType") as HTMLSelectElement)?.value;
+          const regVal = (form.elements.namedItem("registration") as HTMLInputElement)?.value;
+          const webVal = (form.elements.namedItem("website") as HTMLInputElement)?.value;
+          if (orgName) extraData.orgName = orgName;
+          if (orgTypeVal) extraData.orgType = orgTypeVal;
+          if (regVal) extraData.registration = regVal;
+          if (webVal) extraData.website = webVal;
+        }
         if (selectedRole === "VOLUNTEER") {
            extraData = {
              skills: selectedSkills,
@@ -369,16 +383,31 @@ const Login = () => {
         <GoogleIdentityPill user={googleUser} onReset={() => setGoogleUser(null)} />
         {error && <ErrorBanner message={error} />}
         {selectedRole === "NGO" && (
-          <>
+          <div className="space-y-4">
             <div>
-              <label className="block text-base font-bold mb-2">Organization Name</label>
+              <label className="block text-base font-bold mb-2">Organization Name <span className="text-red-500">*</span></label>
               <input name="orgName" type="text" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="e.g. Red Cross" />
+            </div>
+            <div>
+              <label className="block text-base font-bold mb-2">Organization Type</label>
+              <select name="orgType" className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm appearance-none">
+                <option value="">Select Type...</option>
+                {["Education", "Health", "Disaster Relief", "Animal Welfare", "Community Development", "Other"].map(t => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-base font-bold mb-2">Registration ID / License Number <span className="text-red-500">*</span></label>
+              <input name="registration" type="text" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="e.g. REG-12345" />
+            </div>
+            <div>
+              <label className="block text-base font-bold mb-2">Website (Optional)</label>
+              <input name="website" type="text" className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="https://" />
             </div>
             <label className="flex items-center gap-3 cursor-pointer">
               <input name="agreed" type="checkbox" className="w-5 h-5 rounded border-2 border-foreground accent-primary" />
-              <span className="text-sm font-bold text-foreground/80">I confirm this is an official NGO account</span>
+              <span className="text-sm font-bold text-foreground/80">I confirm this is an official NGO account <span className="text-red-500">*</span></span>
             </label>
-          </>
+          </div>
         )}
         {selectedRole === "VOLUNTEER" && (
           <div className="space-y-6">
@@ -454,9 +483,26 @@ const Login = () => {
           <input name="password" type="password" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="••••••••" />
         </div>
         {!isLoginMode && (
-          <div>
-            <label className="block text-base font-bold mb-2">Organization Name</label>
-            <input name="orgName" type="text" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="e.g. Red Cross" />
+          <div className="space-y-4">
+            <div>
+              <label className="block text-base font-bold mb-2">Organization Name <span className="text-red-500">*</span></label>
+              <input name="orgName" type="text" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="e.g. Red Cross" />
+            </div>
+            <div>
+              <label className="block text-base font-bold mb-2">Organization Type</label>
+              <select name="orgType" className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm appearance-none">
+                <option value="">Select Type...</option>
+                {["Education", "Health", "Disaster Relief", "Animal Welfare", "Community Development", "Other"].map(t => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-base font-bold mb-2">Registration ID / License Number <span className="text-red-500">*</span></label>
+              <input name="registration" type="text" required className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="e.g. REG-12345" />
+            </div>
+            <div>
+              <label className="block text-base font-bold mb-2">Website (Optional)</label>
+              <input name="website" type="text" className="w-full px-5 py-4 text-base rounded-xl border-2 border-foreground bg-input/50 focus:outline-none focus:ring-2 focus:ring-primary font-bold shadow-pop-sm" placeholder="https://" />
+            </div>
           </div>
         )}
         <button type="submit" disabled={submitLoading}
