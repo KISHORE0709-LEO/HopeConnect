@@ -1,24 +1,33 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { 
   AlertTriangle, CheckCircle2, Clock, MapPin, Search, Filter,
-  Users, Activity, Zap, BarChart2, Plus, Megaphone,
-  UserPlus, FileWarning, Calendar, ChevronRight, Crosshair, 
-  TrendingUp, TrendingDown, Target, ShieldAlert, Bell
+  Activity, Zap, BarChart2, Megaphone,
+  UserPlus, Calendar, Crosshair, 
+  TrendingUp, Target, ShieldAlert, Bell, Loader2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer 
 } from "recharts";
+import { db } from "@/lib/firebase";
+import { collection, onSnapshot, query, updateDoc, addDoc, doc, getDocs, where } from "firebase/firestore";
+import { toast } from "sonner";
 
-// ── Mock Data ─────────────────────────────────────────────────────────
-const issues = [
-  { id: "ISS-091", title: "Large Pothole on Main St", category: "Infrastructure", icon: <AlertTriangle size={20} />, location: "MG Road, Zone 3", time: "10 mins ago", priority: "Critical", status: "Pending", desc: "A massive pothole causing traffic buildup and minor accidents since morning. Emergency repairs required.", lat: 12.9716, lng: 77.5946, img: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&q=80&w=800" },
-  { id: "ISS-090", title: "Garbage Dump Overflow", category: "Sanitation", icon: <FileWarning size={20} />, location: "Park Avenue", time: "1 hour ago", priority: "High", status: "Verified", desc: "Garbage bins are overflowing near the community park, causing terrible smell and hygiene issues.", lat: 12.9720, lng: 77.5950, img: "https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&q=80&w=800" },
-  { id: "ISS-089", title: "Broken Streetlight", category: "Safety", icon: <Zap size={20} />, location: "Lake View Rd", time: "2 hours ago", priority: "Low", status: "In Progress", desc: "Streetlight 45 is flickering and completely off sometimes, making the road unsafe at night.", lat: 12.9730, lng: 77.5960, img: "https://images.unsplash.com/photo-1579201948842-1264eb783510?auto=format&fit=crop&q=80&w=800" },
-  { id: "ISS-088", title: "Stray Dog Pack Menace", category: "Animal Control", icon: <AlertTriangle size={20} />, location: "Market Square", time: "3 hours ago", priority: "High", status: "Pending", desc: "A pack of aggressive stray dogs chasing two-wheelers in the market area.", lat: 12.9740, lng: 77.5970, img: "" },
-  { id: "ISS-087", title: "Water Pipe Leakage", category: "Water Supply", icon: <Activity size={20} />, location: "Station Road", time: "5 hours ago", priority: "Critical", status: "Verified", desc: "Major clean drinking water pipe burst, thousand of liters wasting on the road.", lat: 12.9750, lng: 77.5980, img: "https://images.unsplash.com/photo-1542037104859-99bbcc2cd99a?auto=format&fit=crop&q=80&w=800" },
-];
+// ── Types ─────────────────────────────────────────────────────────────
+interface Report {
+  id: string;
+  title: string;
+  desc: string;
+  category: string;
+  location: string;
+  urgency: string; 
+  status: string;
+  createdAt: any;
+  lat: number;
+  lng: number;
+}
 
+// ── Mock Data for non-dynamic sections ────────────────────────────────
 const volunteers = [
   { name: "Rahul S.", distance: "0.2 km", availability: "Available", statusColor: "bg-green-500", rating: 4.9 },
   { name: "Priya M.", distance: "1.5 km", availability: "In Transit", statusColor: "bg-yellow-500", rating: 4.7 },
@@ -44,28 +53,143 @@ const recentActivity = [
 
 // ── Helpers ───────────────────────────────────────────────────────────
 const getPriorityStyles = (p: string) => {
-  switch(p) {
-    case "Critical": return "bg-red-600 text-white border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
-    case "High": return "bg-orange-500 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
-    case "Medium": return "bg-yellow-400 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
-    default: return "bg-blue-300 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+  const urgency = p?.toLowerCase() || 'low';
+  switch(urgency) {
+    case "high": 
+    case "critical": 
+      return "bg-red-600 text-white border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "medium": 
+      return "bg-yellow-400 text-black border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "low": 
+    default: 
+      return "bg-green-500 text-white border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]";
   }
 };
 
 const getStatusStyles = (s: string) => {
-  switch(s) {
-    case "Pending": return "text-orange-900 bg-orange-200 border-orange-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
-    case "Verified": return "text-blue-900 bg-blue-200 border-blue-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
-    case "In Progress": return "text-purple-900 bg-purple-200 border-purple-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
-    case "Resolved": return "text-green-900 bg-green-300 border-green-600 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+  const status = s?.toLowerCase() || 'pending';
+  switch(status) {
+    case "pending": return "text-orange-900 bg-orange-200 border-orange-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "verified": return "text-blue-900 bg-blue-200 border-blue-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "in progress": return "text-purple-900 bg-purple-200 border-purple-500 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
+    case "completed": 
+    case "resolved": return "text-green-900 bg-green-300 border-green-600 border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
     default: return "text-foreground bg-accent border-foreground border-2 shadow-[2px_2px_0px_rgba(0,0,0,1)]";
   }
 };
 
+const formatTime = (createdAt: any) => {
+  if (!createdAt) return "Just now";
+  if (createdAt.seconds) {
+    return new Date(createdAt.seconds * 1000).toLocaleDateString();
+  }
+  return "Just now";
+};
+
 export default function NgoDashboard() {
-  const [selectedIssue, setSelectedIssue] = useState(issues[0]);
+  const [reports, setReports] = useState<Report[]>([]);
+  const [selectedIssue, setSelectedIssue] = useState<Report | null>(null);
   const [activeTab, setActiveTab] = useState("Details");
-  const [isHoveringMap, setIsHoveringMap] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch real-time reports from Firestore
+  useEffect(() => {
+    const q = query(collection(db, "reports"));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const fetchedReports: Report[] = [];
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        fetchedReports.push({
+          id: doc.id,
+          title: data.title || "Untitled Report",
+          desc: data.description || data.desc || "No description provided.",
+          category: data.category || "General",
+          location: data.location || "Unknown location",
+          urgency: data.urgency || "low",
+          status: data.status || "pending",
+          createdAt: data.createdAt || null,
+          lat: data.lat || 0,
+          lng: data.lng || 0,
+        });
+      });
+
+      // Sort: urgency (high > medium > low), then timestamp (newest first)
+      const urgencyScore: Record<string, number> = { high: 3, critical: 3, medium: 2, low: 1 };
+      fetchedReports.sort((a, b) => {
+        const scoreA = urgencyScore[a.urgency.toLowerCase()] || 1;
+        const scoreB = urgencyScore[b.urgency.toLowerCase()] || 1;
+        if (scoreA !== scoreB) return scoreB - scoreA;
+        
+        // Sort by date (descending)
+        const dateA = a.createdAt?.seconds ? a.createdAt.seconds : 0;
+        const dateB = b.createdAt?.seconds ? b.createdAt.seconds : 0;
+        return dateB - dateA;
+      });
+
+      setReports(fetchedReports);
+      
+      // Update selected issue reference or select first if null
+      if (fetchedReports.length > 0) {
+        setSelectedIssue((prev) => fetchedReports.find(r => r.id === prev?.id) || fetchedReports[0]);
+      } else {
+        setSelectedIssue(null);
+      }
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  const handleVerify = async () => {
+    if (!selectedIssue) return;
+    try {
+      await updateDoc(doc(db, "reports", selectedIssue.id), { status: "verified" });
+      toast.success("Report verified successfully!");
+    } catch (e: any) {
+      toast.error("Failed to verify: " + e.message);
+    }
+  };
+
+  const handleAssignTask = async () => {
+    if (!selectedIssue) return;
+    if (selectedIssue.status.toLowerCase() !== "verified") {
+      toast.error("You can only assign tasks for verified reports.");
+      return;
+    }
+    try {
+      await addDoc(collection(db, "tasks"), {
+        reportId: selectedIssue.id,
+        title: selectedIssue.title,
+        location: selectedIssue.location,
+        urgency: selectedIssue.urgency,
+        status: "open",
+        createdAt: new Date()
+      });
+      toast.success("Task created for volunteers!");
+    } catch (e: any) {
+      toast.error("Failed to assign task: " + e.message);
+    }
+  };
+
+  const handleComplete = async () => {
+    if (!selectedIssue) return;
+    try {
+      // Update report status
+      await updateDoc(doc(db, "reports", selectedIssue.id), { status: "completed" });
+      
+      // Update related tasks
+      const q = query(collection(db, "tasks"), where("reportId", "==", selectedIssue.id));
+      const querySnapshot = await getDocs(q);
+      const updatePromises = querySnapshot.docs.map(taskDoc => 
+        updateDoc(doc(db, "tasks", taskDoc.id), { status: "done" })
+      );
+      await Promise.all(updatePromises);
+      
+      toast.success("Report and related tasks marked as completed!");
+    } catch (e: any) {
+      toast.error("Failed to complete: " + e.message);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background pb-20 relative overflow-hidden">
@@ -107,11 +231,11 @@ export default function NgoDashboard() {
         {/* ── 1. Top Summary Cards (Clean & Neat) ── */}
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
           {[
-            { label: "New Alerts", val: "24", icon: <Bell className="text-primary-foreground" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-primary", textWhite: true },
-            { label: "Verifications", val: "12", icon: <ShieldAlert className="text-black" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-yellow-400", isYellow: true },
-            { label: "Active Ops", val: "45", icon: <Activity className="text-primary-foreground" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-primary", textWhite: true },
-            { label: "Resolved", val: "18", icon: <CheckCircle2 className="text-black" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-yellow-400", isYellow: true },
-            { label: "Critical Priority", val: "3", icon: <AlertTriangle className="text-white" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-red-600", textWhite: true, highlight: true },
+            { label: "New Alerts", val: reports.filter(r => r.status.toLowerCase() === 'pending').length.toString(), icon: <Bell className="text-primary-foreground" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-primary", textWhite: true },
+            { label: "Verifications", val: reports.filter(r => r.status.toLowerCase() === 'verified').length.toString(), icon: <ShieldAlert className="text-black" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-yellow-400", isYellow: true },
+            { label: "Active Ops", val: reports.filter(r => r.status.toLowerCase() === 'in progress').length.toString(), icon: <Activity className="text-primary-foreground" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-primary", textWhite: true },
+            { label: "Completed", val: reports.filter(r => r.status.toLowerCase() === 'completed').length.toString(), icon: <CheckCircle2 className="text-black" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-yellow-400", isYellow: true },
+            { label: "Critical Priority", val: reports.filter(r => r.urgency.toLowerCase() === 'high' || r.urgency.toLowerCase() === 'critical').length.toString(), icon: <AlertTriangle className="text-white" size={24} />, border: "border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]", bg: "bg-red-600", textWhite: true, highlight: true },
           ].map((stat, i) => (
             <div key={i} className={cn(
               "group relative border-2 border-foreground p-6 rounded-2xl shadow-pop-sm flex flex-col justify-between transition-all hover:-translate-y-[1px] hover:shadow-none",
@@ -131,20 +255,19 @@ export default function NgoDashboard() {
         </div>
 
         {/* ── 2. Priority Alerts Banner (Refined) ── */}
-        <div className="bg-red-50 border-2 border-red-500 rounded-2xl p-4 shadow-pop-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center border-2 border-red-500 shrink-0">
-              <Zap size={20} className="text-red-600" />
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-red-800">Cluster Detected: Pipeline Burst</h3>
-              <p className="text-sm font-medium text-red-700/80">Multiple reports linked in MG Road causing severe traffic blocks.</p>
+        {reports.filter(r => r.urgency.toLowerCase() === 'high').length > 0 && (
+          <div className="bg-red-50 border-2 border-red-500 rounded-2xl p-4 shadow-pop-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center border-2 border-red-500 shrink-0">
+                <Zap size={20} className="text-red-600" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-red-800">Critical Needs Detected</h3>
+                <p className="text-sm font-medium text-red-700/80">There are {reports.filter(r => r.urgency.toLowerCase() === 'high').length} high-urgency reports pending your action.</p>
+              </div>
             </div>
           </div>
-          <button className="px-5 py-2 bg-red-500 text-white rounded-xl font-bold shadow-sm hover:bg-red-600 transition-colors whitespace-nowrap border-2 border-red-700 text-sm">
-            View Cluster
-          </button>
-        </div>
+        )}
 
         {/* ── Main Grid Layout ── */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
@@ -157,8 +280,8 @@ export default function NgoDashboard() {
               <div className="p-6 border-b-4 border-foreground bg-primary text-primary-foreground flex flex-col sm:flex-row gap-4 justify-between items-center relative">
                 <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none" />
                 <div className="flex items-center gap-3 w-full sm:w-auto relative z-10">
-                  <h2 className="text-2xl font-black uppercase tracking-tight text-white">Field Reports</h2>
-                  <span className="bg-yellow-400 text-black px-4 py-1.5 rounded-full text-xs font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] border-2 border-black">124 Live</span>
+                  <h2 className="text-2xl font-black uppercase tracking-tight text-white">Priority Needs</h2>
+                  <span className="bg-yellow-400 text-black px-4 py-1.5 rounded-full text-xs font-black shadow-[2px_2px_0px_rgba(0,0,0,1)] border-2 border-black">{reports.length} Live</span>
                 </div>
                 
                 <div className="flex w-full sm:w-auto gap-3 relative z-10">
@@ -178,68 +301,81 @@ export default function NgoDashboard() {
 
               {/* Refined Table List */}
               <div className="flex-1 overflow-y-auto w-full custom-scrollbar bg-background">
-                <table className="w-full text-left whitespace-nowrap border-collapse">
-                  <thead className="bg-blue-50 sticky top-0 z-20 shadow-sm border-b-2 border-foreground">
-                    <tr className="font-black text-black uppercase tracking-widest text-[10px]">
-                      <th className="p-4 px-6 pt-5 pb-3">Identity</th>
-                      <th className="p-4 pt-5 pb-3">Location</th>
-                      <th className="p-4 pt-5 pb-3 text-center">Status</th>
-                      <th className="p-4 pt-5 pb-3 hidden md:table-cell text-right">Age</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y-2 divide-foreground/20">
-                    {issues.map(iss => {
-                      const isSelected = selectedIssue.id === iss.id;
-                      return (
-                      <tr 
-                        key={iss.id} 
-                        onClick={() => setSelectedIssue(iss)}
-                        className={cn(
-                          "cursor-pointer transition-all border-l-4",
-                          isSelected 
-                            ? "bg-accent/50 border-l-primary" 
-                            : "hover:bg-accent/20 border-l-transparent"
-                        )}
-                      >
-                        <td className="p-4 px-6">
-                          <div className="flex items-center gap-4">
-                            <div className={cn(
-                              "w-12 h-12 rounded-xl border-2 border-foreground flex items-center justify-center shrink-0 shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-colors",
-                              isSelected ? "bg-primary text-white" : "bg-white text-black"
-                            )}>
-                              {iss.icon}
-                            </div>
-                            <div className="overflow-hidden">
-                              <p className={cn("font-black text-base truncate w-[160px] md:w-[200px]", isSelected ? "text-primary" : "text-foreground")}>{iss.title}</p>
-                              <p className="text-[10px] font-bold text-foreground/60 tracking-wider uppercase mt-1">{iss.id} • {iss.category}</p>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="p-4">
-                          <div className="inline-flex items-center gap-2 text-xs font-black uppercase text-foreground bg-accent border-2 border-foreground px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,0.5)]">
-                            <MapPin size={14} className="text-primary"/>
-                            {iss.location}
-                          </div>
-                        </td>
-                        <td className="p-4">
-                          <div className="flex flex-col items-center justify-center gap-2">
-                             <span className={cn("px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest", getPriorityStyles(iss.priority))}>
-                               {iss.priority}
-                             </span>
-                             <span className={cn("px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest", getStatusStyles(iss.status))}>
-                               {iss.status}
-                             </span>
-                          </div>
-                        </td>
-                        <td className="p-4 hidden md:table-cell text-right">
-                          <div className="inline-flex items-center gap-1.5 font-bold text-black text-[11px] bg-yellow-400 px-3 py-1.5 rounded-lg border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]">
-                             <Clock size={14} /> {iss.time}
-                          </div>
-                        </td>
+                {loading ? (
+                  <div className="flex flex-col items-center justify-center h-full text-foreground/50 gap-4">
+                    <Loader2 size={32} className="animate-spin text-primary" />
+                    <p className="font-bold tracking-widest uppercase">Fetching Reports...</p>
+                  </div>
+                ) : reports.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center h-full text-foreground/50">
+                    <CheckCircle2 size={48} className="mb-4 text-green-500" />
+                    <p className="font-bold text-lg">No active reports</p>
+                    <p className="text-sm">The community is quiet.</p>
+                  </div>
+                ) : (
+                  <table className="w-full text-left whitespace-nowrap border-collapse">
+                    <thead className="bg-blue-50 sticky top-0 z-20 shadow-sm border-b-2 border-foreground">
+                      <tr className="font-black text-black uppercase tracking-widest text-[10px]">
+                        <th className="p-4 px-6 pt-5 pb-3">Identity</th>
+                        <th className="p-4 pt-5 pb-3">Location</th>
+                        <th className="p-4 pt-5 pb-3 text-center">Status</th>
+                        <th className="p-4 pt-5 pb-3 hidden md:table-cell text-right">Age</th>
                       </tr>
-                    )})}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y-2 divide-foreground/20">
+                      {reports.map(iss => {
+                        const isSelected = selectedIssue?.id === iss.id;
+                        return (
+                        <tr 
+                          key={iss.id} 
+                          onClick={() => setSelectedIssue(iss)}
+                          className={cn(
+                            "cursor-pointer transition-all border-l-4",
+                            isSelected 
+                              ? "bg-accent/50 border-l-primary" 
+                              : "hover:bg-accent/20 border-l-transparent"
+                          )}
+                        >
+                          <td className="p-4 px-6">
+                            <div className="flex items-center gap-4">
+                              <div className={cn(
+                                "w-12 h-12 rounded-xl border-2 border-foreground flex items-center justify-center shrink-0 shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-colors",
+                                isSelected ? "bg-primary text-white" : "bg-white text-black"
+                              )}>
+                                <AlertTriangle size={20} />
+                              </div>
+                              <div className="overflow-hidden">
+                                <p className={cn("font-black text-base truncate w-[160px] md:w-[200px]", isSelected ? "text-primary" : "text-foreground")}>{iss.title}</p>
+                                <p className="text-[10px] font-bold text-foreground/60 tracking-wider uppercase mt-1">{iss.id.slice(0,8)} • {iss.category}</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="p-4">
+                            <div className="inline-flex items-center gap-2 text-xs font-black uppercase text-foreground bg-accent border-2 border-foreground px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_rgba(0,0,0,0.5)]">
+                              <MapPin size={14} className="text-primary"/>
+                              {iss.location}
+                            </div>
+                          </td>
+                          <td className="p-4">
+                            <div className="flex flex-col items-center justify-center gap-2">
+                               <span className={cn("px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest", getPriorityStyles(iss.urgency))}>
+                                 {iss.urgency}
+                               </span>
+                               <span className={cn("px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest", getStatusStyles(iss.status))}>
+                                 {iss.status}
+                               </span>
+                            </div>
+                          </td>
+                          <td className="p-4 hidden md:table-cell text-right">
+                            <div className="inline-flex items-center gap-1.5 font-bold text-black text-[11px] bg-yellow-400 px-3 py-1.5 rounded-lg border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+                               <Clock size={14} /> {formatTime(iss.createdAt)}
+                            </div>
+                          </td>
+                        </tr>
+                      )})}
+                    </tbody>
+                  </table>
+                )}
               </div>
             </div>
 
@@ -289,80 +425,91 @@ export default function NgoDashboard() {
               {activeTab === "Details" ? (
                 // ── Issue Details Engine ──
                 <div className="space-y-6 animate-in slide-in-from-right-4 fade-in duration-300">
-                  
-                  {/* Mega Hero Issue Block */}
-                  <div className="w-full bg-yellow-400 border-2 border-foreground rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] overflow-hidden relative group">
-                    <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20" />
-                    <div className="p-5 relative z-10">
-                      <div className="flex items-center gap-2 mb-3">
-                         <span className="px-3 py-1 bg-black text-yellow-400 rounded-lg text-xs font-black uppercase tracking-widest border border-yellow-400 shadow-[2px_2px_0px_rgba(255,255,0,0.5)]">{selectedIssue.category}</span>
-                         <span className={cn("px-3 py-1 bg-white text-black border-2 border-black rounded-lg text-[10px] font-black uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)]", getPriorityStyles(selectedIssue.priority))}>{selectedIssue.priority} Priority</span>
-                      </div>
-                      <h2 className="text-3xl font-black leading-none text-black tracking-tighter uppercase">{selectedIssue.title}</h2>
-                      <div className="flex items-center gap-4 mt-3 text-xs font-bold text-black/80 bg-yellow-500/50 p-2 rounded-lg border-2 border-dashed border-black">
-                        <span className="flex items-center gap-1.5"><Clock size={16} /> Reported {selectedIssue.time}</span>
-                        <span className="flex items-center gap-1.5"><MapPin size={16} /> LLL: {selectedIssue.lat.toFixed(3)}, {selectedIssue.lng.toFixed(3)}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Description Box */}
-                  <div className="bg-primary/5 text-foreground border-l-8 border-primary p-5 rounded-r-xl shadow-sm">
-                     <p className="text-base font-semibold leading-relaxed">
-                       {selectedIssue.desc}
-                     </p>
-                  </div>
-
-                  {/* Duplicate Detection AI Bonus */}
-                  <div className="flex items-center justify-between p-4 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-[4px_4px_0px_rgba(0,0,0,1)] relative overflow-hidden group hover:scale-[1.01] transition-transform">
-                    <div className="flex items-center gap-3 text-primary-foreground z-10">
-                      <div className="bg-white/20 p-2 rounded-xl border-2 border-white/30 backdrop-blur-sm"><Zap size={20} className="text-white" /></div>
-                      <div>
-                        <p className="font-black uppercase tracking-widest text-sm text-yellow-300 shadow-yellow-900 drop-shadow-md">AI Intelligence</p>
-                        <p className="text-xs font-bold opacity-90 text-white mt-1">5 similar robust reports clustered nearby</p>
-                      </div>
-                    </div>
-                    <button className="z-10 px-4 py-2 bg-yellow-400 text-black font-black uppercase text-xs rounded-xl border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:-translate-y-[1px] transition-transform">Review Merge</button>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div>
-                    <h4 className="text-[10px] font-black uppercase text-foreground/50 mb-3 tracking-widest">Execute Status Link</h4>
-                    <div className="grid grid-cols-2 gap-3">
-                       <button className="py-3 border-2 border-foreground bg-white text-black font-black rounded-xl hover:bg-black hover:text-white transition-colors shadow-[2px_2px_0px_rgba(0,0,0,1)] uppercase text-xs">Acknowledge</button>
-                       <button className="py-3 border-2 border-foreground bg-white text-black font-black rounded-xl hover:bg-black hover:text-white transition-colors shadow-[2px_2px_0px_rgba(0,0,0,1)] uppercase text-xs">Initiate Fix</button>
-                       <button className="py-3 border-2 border-foreground bg-yellow-400 text-black font-black rounded-xl flex items-center justify-center gap-2 col-span-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-yellow-500 transition-all uppercase tracking-widest text-sm">
-                         <CheckCircle2 size={18} /> Rescind & Resolve
-                       </button>
-                    </div>
-                  </div>
-
-                  {/* Nearby Commandos (Volunteers) */}
-                  <div className="pt-4 border-t-2 border-foreground/10">
-                     <h4 className="text-[10px] font-black uppercase text-foreground/50 mb-4 flex justify-between items-center tracking-widest">
-                       <span>Available Resources</span>
-                     </h4>
-                     <div className="space-y-3">
-                        {volunteers.map((vol, i) => (
-                          <div key={i} className="flex justify-between items-center bg-background border-2 border-foreground p-3 rounded-xl hover:shadow-[4px_4px_0px_rgba(0,0,0,0.2)] transition-shadow">
-                            <div className="flex items-center gap-4">
-                               <div className="w-10 h-10 rounded-xl bg-primary text-primary-foreground border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] flex items-center justify-center text-sm font-black">{vol.name[0]}</div>
-                               <div>
-                                 <p className="font-black text-sm uppercase tracking-wide">{vol.name}</p>
-                                 <div className="flex items-center gap-2 mt-1">
-                                    <span className="text-[10px] font-bold bg-accent border border-foreground/10 px-2 py-0.5 rounded text-foreground/70">{vol.distance}</span>
-                                    <div className="flex items-center gap-1 font-black text-[9px] uppercase"><div className={cn("w-2 h-2 rounded-full border border-foreground", vol.statusColor)} /> {vol.availability}</div>
-                                 </div>
-                               </div>
-                            </div>
-                            <button className="px-5 py-2 bg-primary text-primary-foreground border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] text-xs font-black uppercase rounded-lg hover:-translate-y-[1px] hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] transition-all">
-                              Assign
-                            </button>
+                  {selectedIssue ? (
+                    <>
+                      {/* Mega Hero Issue Block */}
+                      <div className="w-full bg-yellow-400 border-2 border-foreground rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] overflow-hidden relative group">
+                        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20" />
+                        <div className="p-5 relative z-10">
+                          <div className="flex items-center gap-2 mb-3">
+                             <span className="px-3 py-1 bg-black text-yellow-400 rounded-lg text-xs font-black uppercase tracking-widest border border-yellow-400 shadow-[2px_2px_0px_rgba(255,255,0,0.5)]">{selectedIssue.category}</span>
+                             <span className={cn("px-3 py-1 bg-white text-black border-2 border-black rounded-lg text-[10px] font-black uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)]", getPriorityStyles(selectedIssue.urgency))}>{selectedIssue.urgency} Priority</span>
                           </div>
-                        ))}
-                     </div>
-                  </div>
+                          <h2 className="text-3xl font-black leading-none text-black tracking-tighter uppercase">{selectedIssue.title}</h2>
+                          <div className="flex items-center gap-4 mt-3 text-xs font-bold text-black/80 bg-yellow-500/50 p-2 rounded-lg border-2 border-dashed border-black">
+                            <span className="flex items-center gap-1.5"><Clock size={16} /> Reported {formatTime(selectedIssue.createdAt)}</span>
+                            <span className="flex items-center gap-1.5"><MapPin size={16} /> LLL: {selectedIssue.lat ? selectedIssue.lat.toFixed(3) : '0.000'}, {selectedIssue.lng ? selectedIssue.lng.toFixed(3) : '0.000'}</span>
+                          </div>
+                        </div>
+                      </div>
 
+                      {/* Description Box */}
+                      <div className="bg-primary/5 text-foreground border-l-8 border-primary p-5 rounded-r-xl shadow-sm">
+                         <p className="text-base font-semibold leading-relaxed">
+                           {selectedIssue.desc}
+                         </p>
+                      </div>
+
+                      {/* Duplicate Detection AI Bonus */}
+                      <div className="flex items-center justify-between p-4 bg-primary text-primary-foreground border-2 border-foreground rounded-2xl shadow-[4px_4px_0px_rgba(0,0,0,1)] relative overflow-hidden group hover:scale-[1.01] transition-transform">
+                        <div className="flex items-center gap-3 text-primary-foreground z-10">
+                          <div className="bg-white/20 p-2 rounded-xl border-2 border-white/30 backdrop-blur-sm"><Zap size={20} className="text-white" /></div>
+                          <div>
+                            <p className="font-black uppercase tracking-widest text-sm text-yellow-300 shadow-yellow-900 drop-shadow-md">AI Intelligence</p>
+                            <p className="text-xs font-bold opacity-90 text-white mt-1">Checking for similar clustered reports...</p>
+                          </div>
+                        </div>
+                        <button className="z-10 px-4 py-2 bg-yellow-400 text-black font-black uppercase text-xs rounded-xl border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:-translate-y-[1px] transition-transform">Review Merge</button>
+                      </div>
+
+                      {/* Action Buttons mapped from request */}
+                      <div>
+                        <h4 className="text-[10px] font-black uppercase text-foreground/50 mb-3 tracking-widest">Execute Status Link</h4>
+                        <div className="grid grid-cols-2 gap-3">
+                           <button onClick={handleVerify} disabled={selectedIssue.status.toLowerCase() === 'verified' || selectedIssue.status.toLowerCase() === 'completed'} className={cn("py-3 border-2 border-foreground bg-white text-black font-black rounded-xl hover:bg-black hover:text-white transition-colors shadow-[2px_2px_0px_rgba(0,0,0,1)] uppercase text-xs disabled:opacity-50 disabled:cursor-not-allowed", selectedIssue.status.toLowerCase() === 'verified' ? "bg-green-100" : "")}>
+                             {selectedIssue.status.toLowerCase() === 'verified' || selectedIssue.status.toLowerCase() === 'completed' ? "Verified ✅" : "Verify"}
+                           </button>
+                           <button onClick={handleAssignTask} disabled={selectedIssue.status.toLowerCase() !== 'verified'} className="py-3 border-2 border-foreground bg-white text-black font-black rounded-xl hover:bg-black hover:text-white transition-colors shadow-[2px_2px_0px_rgba(0,0,0,1)] uppercase text-xs disabled:opacity-50 disabled:cursor-not-allowed text-center">
+                             Assign Task
+                           </button>
+                           <button onClick={handleComplete} disabled={selectedIssue.status.toLowerCase() === 'completed'} className="py-3 border-2 border-foreground bg-yellow-400 text-black font-black rounded-xl flex items-center justify-center gap-2 col-span-2 shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:bg-yellow-500 transition-all uppercase tracking-widest text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                             <CheckCircle2 size={18} /> {selectedIssue.status.toLowerCase() === 'completed' ? "Completed ✅" : "Mark as Completed"}
+                           </button>
+                        </div>
+                      </div>
+
+                      {/* Nearby Commandos (Volunteers) */}
+                      <div className="pt-4 border-t-2 border-foreground/10">
+                         <h4 className="text-[10px] font-black uppercase text-foreground/50 mb-4 flex justify-between items-center tracking-widest">
+                           <span>Available Resources</span>
+                         </h4>
+                         <div className="space-y-3">
+                            {volunteers.map((vol, i) => (
+                              <div key={i} className="flex justify-between items-center bg-background border-2 border-foreground p-3 rounded-xl hover:shadow-[4px_4px_0px_rgba(0,0,0,0.2)] transition-shadow">
+                                <div className="flex items-center gap-4">
+                                   <div className="w-10 h-10 rounded-xl bg-primary text-primary-foreground border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] flex items-center justify-center text-sm font-black">{vol.name[0]}</div>
+                                   <div>
+                                     <p className="font-black text-sm uppercase tracking-wide">{vol.name}</p>
+                                     <div className="flex items-center gap-2 mt-1">
+                                        <span className="text-[10px] font-bold bg-accent border border-foreground/10 px-2 py-0.5 rounded text-foreground/70">{vol.distance}</span>
+                                        <div className="flex items-center gap-1 font-black text-[9px] uppercase"><div className={cn("w-2 h-2 rounded-full border border-foreground", vol.statusColor)} /> {vol.availability}</div>
+                                     </div>
+                                   </div>
+                                </div>
+                                <button className="px-5 py-2 bg-primary text-primary-foreground border-2 border-foreground shadow-[2px_2px_0px_rgba(0,0,0,1)] text-xs font-black uppercase rounded-lg hover:-translate-y-[1px] hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] transition-all">
+                                  Assign
+                                </button>
+                              </div>
+                            ))}
+                         </div>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center h-[500px] text-foreground/50">
+                      <Target size={48} className="mb-4 text-foreground/20" />
+                      <p className="font-bold text-lg">Select an issue to view details</p>
+                    </div>
+                  )}
                 </div>
               ) : (
                 // ── Intelligence & Activity Engine ──
