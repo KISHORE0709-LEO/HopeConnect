@@ -152,36 +152,31 @@ const MyMissions = () => {
           {/* Right Column */}
           <div className="xl:col-span-5 space-y-5">
 
-            {/* Next Steps AI (match Skill Insight styling) */}
-            <div className="bg-card border-2 border-foreground rounded-3xl shadow-pop p-8 space-y-6 relative overflow-hidden group">
-               <div className="absolute -top-8 -right-8 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
-               <div className="absolute -bottom-6 -left-8 w-32 h-32 bg-yellow-300/10 rounded-full blur-2xl pointer-events-none" />
+            {/* Next Steps AI (converted from dark -> card style) */}
+            <div className="bg-card text-foreground border-2 border-foreground rounded-2xl shadow-pop p-8 space-y-6 relative group">
+              <div className="flex items-center gap-2 text-primary">
+                <Sparkles size={18} className="fill-current text-primary" />
+                <span className="text-sm font-black uppercase tracking-widest text-primary">Next Steps AI</span>
+              </div>
 
-               <div className="relative z-10 space-y-6">
-                  <div className="flex items-center gap-2 text-primary">
-                    <Sparkles size={16} className="fill-current text-primary" />
-                    <span className="text-[11px] font-black uppercase tracking-widest text-primary">Next Steps AI</span>
+              <blockquote className="bg-white/5 border border-foreground/10 rounded-xl p-4 text-base font-bold italic leading-relaxed text-foreground/80">
+                "You have a tutoring session starting in 2 hours. I recommend reviewing the latest math curriculum notes before you head out."
+              </blockquote>
+
+              <div className="space-y-3">
+                {aiSteps.map((step, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-5 h-5 rounded-full bg-primary/30 border-2 border-primary flex items-center justify-center shrink-0">
+                      <CheckCircle2 size={12} className="text-primary" />
+                    </div>
+                    <span className="text-base font-bold text-foreground/80">{step}</span>
                   </div>
+                ))}
+              </div>
 
-                  <blockquote className="bg-white/10 border border-white/10 rounded-xl p-4 text-sm font-bold italic leading-relaxed text-foreground/80">
-                    "You have a tutoring session starting in 2 hours. I recommend reviewing the latest math curriculum notes before you head out."
-                  </blockquote>
-
-                  <div className="space-y-3">
-                    {aiSteps.map((step, i) => (
-                      <div key={i} className="flex items-center gap-3">
-                        <div className="w-5 h-5 rounded-full bg-primary/30 border-2 border-primary flex items-center justify-center shrink-0">
-                          <CheckCircle2 size={12} className="text-primary" />
-                        </div>
-                        <span className="text-sm font-bold text-foreground/80">{step}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <button className="w-full py-3.5 bg-primary text-primary-foreground border-2 border-foreground rounded-xl font-black uppercase text-xs tracking-widest shadow-pop-sm hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center justify-center gap-2">
-                    <MessageSquare size={16} /> Ask Assistant
-                  </button>
-               </div>
+              <button className="w-full py-3.5 bg-primary text-primary-foreground border-2 border-foreground rounded-xl font-black uppercase text-sm tracking-widest shadow-pop-sm hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center justify-center gap-2">
+                <MessageSquare size={16} /> Ask Assistant
+              </button>
             </div>
 
             {/* Monthly Impact */}
@@ -200,23 +195,6 @@ const MyMissions = () => {
               </div>
               <Progress value={80} className="h-2.5 border border-foreground/20 rounded-full overflow-hidden bg-foreground/5" />
               <p className="text-xs font-bold text-foreground/50">80% of your monthly goal reached.</p>
-            </div>
-
-            {/* Mission History */}
-            <div className="bg-card border-2 border-foreground rounded-2xl shadow-pop p-6 relative">
-              <button className="absolute -top-3 -right-3 w-9 h-9 bg-foreground text-background border-2 border-foreground rounded-full flex items-center justify-center shadow-pop-sm hover:shadow-none hover:translate-x-[1px] hover:translate-y-[1px] transition-all">
-                <Plus size={18} />
-              </button>
-              <div className="flex flex-col items-center text-center gap-3 py-2">
-                <BadgeCheck size={36} className="text-foreground/20" />
-                <div>
-                  <p className="font-black uppercase text-sm">Mission History</p>
-                  <p className="text-xs font-bold text-foreground/50 mt-0.5">Check your legacy of impact</p>
-                </div>
-                <button className="mt-2 px-6 py-2.5 bg-foreground text-background border-2 border-foreground rounded-xl font-black uppercase text-xs tracking-widest shadow-pop-sm hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
-                  View All Completed
-                </button>
-              </div>
             </div>
 
           </div>

@@ -148,33 +148,56 @@ const ActivityLog = () => {
           <div className="xl:col-span-4 space-y-10">
             
             {/* Monthly Recap */}
-            <div className="bg-[#1a1c2c] text-white border-2 border-foreground rounded-[2rem] shadow-pop p-8 space-y-8 relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -mr-8 -mt-8 blur-3xl" />
-               
-               <div className="relative z-10 space-y-6">
-                  <h3 className="text-xl font-black uppercase tracking-tight">Monthly Recap</h3>
-                  
-                  <div className="space-y-4">
-                     <div className="flex justify-between items-center py-3 border-b-2 border-white/5">
-                        <span className="text-xs font-bold opacity-60 uppercase tracking-widest">Missions Done</span>
-                        <span className="text-lg font-black">12</span>
-                     </div>
-                     <div className="flex justify-between items-center py-3 border-b-2 border-white/5">
-                        <span className="text-xs font-bold opacity-60 uppercase tracking-widest">Hours Verified</span>
-                        <span className="text-lg font-black">48.0</span>
-                     </div>
-                     <div className="flex justify-between items-center py-3 border-b-2 border-white/5">
-                        <span className="text-xs font-bold opacity-60 uppercase tracking-widest">Efficiency Rate</span>
-                        <span className="text-lg font-black text-green-400">94%</span>
-                     </div>
+            <div className="bg-card text-foreground border-2 border-foreground rounded-[2rem] shadow-pop p-4 sm:p-6 lg:p-8 relative overflow-hidden">
+              <div className="absolute top-4 right-4 w-20 h-20 bg-primary/8 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <TrendingUp size={20} className="text-primary" />
+                    <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight">Monthly Recap</h3>
+                  </div>
+                  <button className="text-xs font-black uppercase tracking-widest text-primary/80">Details</button>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-background/5">
+                    <div className="p-2 rounded-lg bg-primary/10">
+                      <History size={18} className="text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-2xl sm:text-3xl font-black">12</p>
+                      <p className="text-[10px] sm:text-xs font-black uppercase tracking-widest opacity-70">Missions</p>
+                    </div>
                   </div>
 
-                  <div className="pt-4 p-6 bg-white/5 rounded-2xl border border-white/10">
-                     <p className="text-xs font-bold leading-relaxed opacity-80 italic text-center">
-                       "You've contributed 15% more hours this month compared to September. You're making a real difference!"
-                     </p>
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-background/5">
+                    <div className="p-2 rounded-lg bg-primary/10">
+                      <Clock size={18} className="text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-2xl sm:text-3xl font-black">48.0</p>
+                      <p className="text-[10px] sm:text-xs font-black uppercase tracking-widest opacity-70">Hours Verified</p>
+                    </div>
                   </div>
-               </div>
+
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-background/5">
+                    <div className="p-2 rounded-lg bg-primary/10">
+                      <CheckCircle2 size={18} className="text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-2xl sm:text-3xl font-black text-primary">94%</p>
+                      <p className="text-[10px] sm:text-xs font-black uppercase tracking-widest opacity-70">Efficiency</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <p className="text-sm sm:text-[13px] text-foreground/70 leading-relaxed">
+                    You&apos;ve contributed <span className="font-black">15% more hours</span> this month compared to September. You&apos;re making a real difference!
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Achievement Preview */}

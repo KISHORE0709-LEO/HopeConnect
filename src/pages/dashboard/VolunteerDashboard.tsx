@@ -261,21 +261,21 @@ const VolunteerDashboard = () => {
                <div className="absolute -bottom-6 -left-8 w-32 h-32 bg-yellow-300/10 rounded-full blur-2xl pointer-events-none" />
 
                <div className="relative z-10 space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 border border-primary/30 rounded-full text-[10px] font-black uppercase tracking-widest text-primary">
-                    <Zap size={14} className="fill-current text-primary" /> Skill Insight
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 border border-primary/30 rounded-full text-sm font-black uppercase tracking-widest text-primary">
+                    <Zap size={16} className="fill-current text-primary" /> Skill Insight
                   </div>
 
-                  <h3 className="text-3xl font-black tracking-tight leading-tight">
+                  <h3 className="text-4xl font-black tracking-tight leading-tight">
                     You're leveling up in <br />
                     <span className="text-primary-foreground">Logistics Management</span>
                   </h3>
 
-                  <p className="text-sm font-bold opacity-60 leading-relaxed max-w-md">
+                  <p className="text-base font-bold opacity-60 leading-relaxed max-w-md">
                     Complete 2 more missions in this category to earn the 'Local Coordinator' badge and unlock advanced missions.
                   </p>
 
                   <div className="pt-4">
-                    <button className="px-8 py-4 bg-white text-[#1a1c2c] border-2 border-foreground rounded-2xl font-black uppercase text-xs tracking-widest shadow-[4px_4px_0px_rgba(var(--primary),1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
+                    <button className="px-8 py-4 bg-white text-[#1a1c2c] border-2 border-foreground rounded-2xl font-black uppercase text-sm tracking-widest shadow-[4px_4px_0px_rgba(var(--primary),1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
                       Explore Advanced Tasks
                     </button>
                   </div>

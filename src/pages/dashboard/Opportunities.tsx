@@ -214,22 +214,19 @@ const Opportunities = () => {
                </div>
             </div>
 
-            {/* AI Insight Card (match Skill Insight styling) */}
-            <div className="bg-card border-2 border-foreground rounded-3xl shadow-pop p-8 space-y-6 relative overflow-hidden group">
-               <div className="absolute -top-8 -right-8 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
-               <div className="absolute -bottom-6 -left-8 w-32 h-32 bg-yellow-300/10 rounded-full blur-2xl pointer-events-none" />
-
+            {/* AI Insight Card (dark / original look, keep larger text) */}
+            <div className="bg-[#1a1c2c] text-white border-2 border-foreground rounded-3xl shadow-pop p-8 relative overflow-hidden group">
                <div className="relative z-10 space-y-6">
                   <div className="flex items-center gap-3 text-primary">
                     <Zap size={24} className="fill-current text-primary" />
-                    <span className="text-[10px] font-black uppercase tracking-widest">AI Insight</span>
+                    <span className="text-sm font-black uppercase tracking-widest">AI Insight</span>
                   </div>
 
-                  <h3 className="text-2xl font-black leading-tight">
+                  <h3 className="text-3xl font-black leading-tight">
                     Your impact is trending upward.
                   </h3>
 
-                  <p className="text-sm font-bold opacity-60 leading-relaxed">
+                  <p className="text-base font-bold opacity-60 leading-relaxed">
                     Accepting a mission today will complete your "Community Catalyst" achievement streak.
                   </p>
 
