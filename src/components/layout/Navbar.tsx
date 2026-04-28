@@ -79,12 +79,21 @@ const Navbar = () => {
         navigate("/");
     };
 
+    const dashboardHome = () => {
+        if (!isLoggedIn) return '/';
+        const role = currentUser?.role;
+        if (role === 'NGO') return '/dashboard/ngo';
+        if (role === 'VOLUNTEER') return '/dashboard/volunteer';
+        if (role === 'COMMUNITY') return '/dashboard/member';
+        return '/dashboard';
+    };
+
     return (
         <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
             <div className="container-tight flex items-center h-20 gap-4 mt-2 px-4 sm:px-6 lg:px-8 mx-auto">
                 {/* Logo Section - Anchor Left */}
                 <div className="flex-1 flex items-center justify-start">
-                    <Link to={isLoggedIn ? (currentUser?.role === 'COMMUNITY' ? '/dashboard/member' : currentUser?.role === 'NGO' ? '/dashboard/ngo' : '/dashboard') : "/"} className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
+                    <Link to={dashboardHome()} className="flex items-center gap-3 shrink-0 group transition-all hover:opacity-90">
                         <img
                             src="/favicon.ico"
                             alt="HopeConnect Logo"
